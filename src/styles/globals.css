@@ -1,0 +1,84 @@
+/*
+ * @veo/ui — globals.css
+ * Tokens extraídos do Figma via MCP (get_variable_defs)
+ * Importar no app consumidor: import '@veo/ui/styles'
+ *
+ * Valores em RGB separado (sem #) para compatibilidade
+ * com o modificador de opacidade do Tailwind: bg-brand/15
+ */
+
+/* ─── LIGHT MODE — padrão ─── */
+:root {
+  /* Backgrounds — Figma: Backgrounds/* */
+  --bg-base:        248 250 255;  /* #f8faff    Figma: Backgrounds/bg-base     */
+  --bg-surface:     255 255 255;  /* #ffffff    Figma: Backgrounds/bg-surface  */
+  --bg-surface-2:   241 245 253;  /* #f1f5fd                                   */
+  --bg-surface-3:   226 232 244;  /* #e2e8f4                                   */
+  --bg-overlay:     255 255 255;  /* #ffffff    Figma: Backgrounds/bg-overlay  */
+
+  /* Text — Figma: Text/* */
+  --text-primary:   13  26  54;   /* #0d1a36    Figma: Text/text-primary       */
+  --text-secondary: 46  72  120;  /* #2e4878                                   */
+  --text-muted:     90  106 138;  /* #5a6a8a    Figma: Text/text-muted         */
+  --text-disabled:  180 191 218;  /* #b4bfda    Figma: Text/text-disabled      */
+  --text-brand:     26  58  143;  /* #1a3a8f    Figma: Text/text-brand         */
+  --text-on-brand:  255 255 255;
+
+  /* Borders — Figma: Borders/* */
+  --border-default: 226 232 244;  /* #e2e8f4    Figma: Borders/border-default  */
+  --border-strong:  180 191 218;  /* #b4bfda                                   */
+  --border-brand:   47  111 237;  /* #2f6fed    Figma: Borders/border-brand    */
+
+  /* Brand — Figma: Brand/* */
+  --brand-default:  47  111 237;  /* #2f6fed    Figma: Brand/brand-default     */
+  --brand-hover:    35  80  200;  /* #2350c8                                   */
+  --brand-subtle:   232 242 255;  /* #e8f2ff                                   */
+
+  /* Accent */
+  --accent-default: 0   150 170;  /* #0096aa                                   */
+  --accent-subtle:  237 252 253;  /* #edfcfd                                   */
+
+  /* Status */
+  --status-success: 22  163 74;   /* #16a34a    Figma: Green/500               */
+  --status-warning: 217 119 6;    /* #d97706                                   */
+  --status-error:   220 38  38;   /* #dc2626                                   */
+  --status-info:    26  80  204;  /* #1a50cc                                   */
+}
+
+/* ─── DARK MODE — classe .dark na raiz do HTML ─── */
+.dark {
+  /* Backgrounds */
+  --bg-base:        5   8   16;   /* #050810  */
+  --bg-surface:     10  15  28;   /* #0a0f1c  */
+  --bg-surface-2:   17  24  40;   /* #111828  */
+  --bg-surface-3:   26  36  56;   /* #1a2438  */
+  --bg-overlay:     8   13  30;   /* #08101e  */
+
+  /* Text */
+  --text-primary:   238 242 255;  /* #eef2ff  */
+  --text-secondary: 176 188 218;  /* #b0bcda  */
+  --text-muted:     120 136 170;  /* #7888aa  */
+  --text-disabled:  51  68  102;  /* #334466  */
+  --text-brand:     77  142 255;  /* #4d8eff  */
+  --text-on-brand:  255 255 255;
+
+  /* Borders — usar com /7 e /13 via Tailwind: border-default/7 */
+  --border-default: 255 255 255;
+  --border-strong:  255 255 255;
+  --border-brand:   47  111 237;
+
+  /* Brand */
+  --brand-default:  47  111 237;
+  --brand-hover:    35  80  200;
+  --brand-subtle:   47  111 237;  /* usar com /12: bg-brand-subtle/12 */
+
+  /* Accent */
+  --accent-default: 0   194 209;  /* #00c2d1  */
+  --accent-subtle:  0   194 209;  /* usar com /12 */
+
+  /* Status */
+  --status-success: 52  211 153;  /* #34d399  Figma: Green/400  */
+  --status-warning: 251 191 36;   /* #fbbf24  Figma: Amber/400  */
+  --status-error:   248 113 113;  /* #f87171                    */
+  --status-info:    77  142 255;  /* #4d8eff                    */
+}
