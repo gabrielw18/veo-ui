@@ -1,410 +1,714 @@
-# CLAUDE.md — @veo/ui Design System
-> Fonte da verdade para desenvolvimento. Ler sempre antes de implementar qualquer componente.
+# @veo/ui — Guia de Desenvolvimento
+
+> Fonte única de verdade para convenções, padrões e regras do design system.
+> **Leia antes de criar qualquer componente.**
 
 ---
 
-## Visão geral
+## Stack
 
-`@veo/ui` é um design system independente em Vue 3, consumido pelo Autoveo (SaaS para revendas de veículos) e futuros projetos. Os tokens visuais vêm do Figma via MCP.
-
----
-
-## Stack obrigatória
-
-| Camada       | Tecnologia                          |
-|--------------|-------------------------------------|
-| Framework    | Vue 3 `<script setup lang="ts">`    |
-| Linguagem    | TypeScript strict mode              |
-| Estilização  | Tailwind CSS + preset `@veo/ui/tailwind` |
-| Variantes    | `class-variance-authority` — `cva()` |
-| Ícones       | `@solar-icons/vue` (peerDependency) |
-| Build        | Vite library mode                   |
-
-**Nunca usar React.** O MCP Figma gera React — toda conversão para Vue 3 SFC é obrigatória.
+| Ferramenta | Versão | Uso |
+|---|---|---|
+| Vue 3 | `^3.5` | `<script setup>` + Composition API |
+| TypeScript | `^5.7` | strict mode |
+| Vite | `^6` | dev server + build |
+| SCSS | via `sass` | estilização exclusiva dos componentes |
+| Tailwind CSS | `^3.4` | apenas no playground/layout dev |
+| @solar-icons/vue | `latest` | biblioteca de ícones padrão |
+| ESLint | `^9` | flat config + typescript-eslint + eslint-plugin-vue + eslint-plugin-import |
 
 ---
 
-## Estrutura do projeto
+## Estrutura de pastas
 
 ```
-C:\projects\veo-ui\
-├── index.ts                          ← barrel principal (todos os exports)
-├── package.json                      ← @veo/ui, peerDeps: vue + @solar-icons/vue
-├── vite.config.ts                    ← library mode, external: ['vue', '@solar-icons/vue']
-├── tsconfig.json                     ← strict, moduleResolution: Bundler
-├── CLAUDE.md                         ← este arquivo — fonte da verdade
-│
-├── src/
-│   ├── styles/
-│   │   └── globals.css               ← CSS vars :root (light) + .dark
-│   │
-│   ├── composables/
-│   │   └── useId.ts                  ← useVeoId() para acessibilidade
-│   │
-│   └── components/
-│       ├── primitives/
-│       │   ├── Icon/                 ✅ VeoIcon — wrapper @solar-icons/vue
-│       │   ├── Spinner/              ✅ VeoSpinner
-│       │   ├── Badge/                ✅ VeoBadge
-│       │   ├── Button/               ✅ VeoButton
-│       │   ├── Input/                ✅ VeoInput
-│       │   ├── Avatar/               ✅ VeoAvatar
-│       │   ├── Divider/              ✅ VeoDivider
-│       │   ├── MenuSection/          ✅ VeoMenuSection
-│       │   ├── SubmenuItem/          ✅ VeoSubmenuItem
-│       │   └── MenuItem/             ✅ VeoMenuItem
-│       │
-│       └── layout/
-│           ├── Card/                 ✅ VeoCard
-│           ├── Modal/                ⬜ próximo
-│           ├── Drawer/               ⬜ próximo
-│           ├── Tooltip/              ⬜ próximo
-│           └── Toast/                ⬜ próximo
-│
-└── tailwind/
-    └── preset.ts                     ← todos os tokens do Figma
-```
-
-### Estrutura de cada componente
-
-```
-ComponentName/
-  ComponentName.vue        ← template + lógica
-  ComponentName.types.ts   ← interfaces e types (quando necessário)
-  index.ts                 ← re-export default + types
+src/
+├── components/
+│   ├── primitives/     ← átomos: Button, Badge, Input, Icon, IconBox, Avatar…
+│   │   └── Button/
+│   │       ├── Button.vue        ← script + template + <style lang="scss">
+│   │       ├── Button.types.ts   ← tipos locais do componente
+│   │       └── index.ts          ← re-export público
+│   ├── ui/             ← componentes de interface: MenuItem, Dropdown, Tooltip…
+│   │   └── MenuItem/
+│   │       ├── MenuItem.vue
+│   │       ├── MenuItem.types.ts
+│   │       ├── MenuItem.stories.ts
+│   │       └── index.ts
+│   └── layout/         ← moléculas/organismos: Card, Modal, Drawer, Toast…
+│       └── Card/
+│           ├── Card.vue
+│           └── index.ts
+├── composables/        ← lógica reutilizável (useModal, useToast…)
+├── constants/          ← enums e constantes (Variant, Size…)
+├── types/              ← tipos TypeScript globais e compartilhados
+└── styles/
+    ├── _variables.scss   ← design tokens + pontos de override (!default)
+    ├── _typography.scss  ← mixins de text styles do Figma
+    ├── _mixins.scss      ← mixins utilitários (focus, truncate, flex…)
+    ├── _theme.scss       ← template para projetos consumidores customizarem
+    └── globals.scss      ← reset + @tailwind (só importado em main.ts)
 ```
 
 ---
 
-## Prefixo
+## Regra de comentários
 
-Todos os componentes exportados com prefixo `Veo`:
-`VeoBadge`, `VeoButton`, `VeoCard`, etc.
+**Não comente o que o código já diz.** Comentários existem para explicar *por quê*, não *o quê*.
+
+```ts
+// ❌ Óbvio — remover
+/** Visual color variant of the badge. */
+variant?: BadgeVariant
+
+// ❌ Óbvio — remover
+showBullet?: boolean // shows or hides the bullet
+
+// ✅ Não-óbvio — manter
+// Primitives são intencionalmente single-word (Badge, Button…)
+'vue/multi-word-component-names': 'off'
+
+// ✅ Exceção ao token scale — manter
+font-size: 0.8125rem; // 13px — fora do token scale (xs=12, sm=14)
+```
+
+Regra prática: se um dev experiente lê a linha e a mensagem é redundante, delete o comentário.
 
 ---
 
-## Tokens Figma → Tailwind
+## Estrutura de um `.vue`
 
-### Cores semânticas — usar sempre nos componentes
+A ordem dos blocos é obrigatória e enforçada pelo ESLint (`vue/block-order`):
+
+```vue
+<script setup lang="ts">
+// 1. Vue core
+import { computed, ref } from 'vue'
+
+// 2. Externos (pacotes npm)
+import { SomeIcon } from '@solar-icons/vue'
+
+// 3. Internos (@/…)
+import { VeoButton } from '@/components/primitives/Button'
+
+// 4. Locais (./…)
+import type { BadgeProps } from './Badge.types'
+
+// lógica do componente
+</script>
+
+<template>
+  <!-- markup -->
+</template>
+
+<style lang="scss">
+/* estilos inline — sem @use, variáveis e mixins injetados pelo Vite */
+</style>
+```
+
+### Ordem de imports
+
+Enforçada pelo `eslint-plugin-import` (regra `import/order`):
+
+| Grupo | Exemplos |
+|---|---|
+| `builtin` | `node:path`, `node:fs` |
+| `external` | `vue`, `vite`, `@solar-icons/vue` |
+| `internal` | `@/components/…`, `@/composables/…` |
+| `parent` | `../foo` |
+| `sibling` | `./foo` |
+| `index` | `./` |
+| `type` | `import type { … }` |
+
+- Linha em branco obrigatória entre grupos.
+- Grupos em ordem alfabética.
+- `import type` sempre com a sintaxe inline (`import { type Foo }`) ou no grupo `type`.
+
+---
+
+## Stories como contrato vivo do componente
+
+As stories são a documentação executável do componente — devem sempre refletir o estado atual da API. **Qualquer mudança no componente exige atualização das stories afetadas.**
+
+### Regras de stories
+
+- **`Playground`** — story sem `render`, usa os `args` do `meta`. Sempre o primeiro export.
+- **`AllVariants` / `AllStates`** — mostra todas as variantes/estados em uma única view.
+- **Contexto de exibição** — componentes com largura intrínseca definida (ex: `MenuItem`) devem usar `decorators` no `meta` para garantir o contexto correto em todas as stories, incluindo o Playground:
+
+```ts
+decorators: [
+  () => ({ template: '<div style="width: 220px;"><story /></div>' }),
+],
+```
+
+Isso evita repetir o wrapper em cada story individual.
+
+- **Largura do componente** — se o componente tem `min-width` fixo (ex: MenuItem com 220px), o decorator do `meta` define esse contexto. As stories de multi-itens não precisam repetir `width` no wrapper.
+
+### O que atualizar ao mudar um componente
+
+| Mudança no componente | O que atualizar nas stories |
+|---|---|
+| Nova prop | Adicionar ao `argTypes` + `args` + story que demonstra o uso |
+| Prop removida | Remover de `argTypes`, `args` e todas as stories que a usavam |
+| Novo estado/variante | Adicionar à story `AllStates` / `AllVariants` |
+| Mudança de default | Atualizar `args` do `meta` |
+| Mudança visual (layout, espaçamento) | Re-validar com Playwright e ajustar se necessário |
+
+---
+
+## Pixel-perfect com Figma MCP + Playwright
+
+O fluxo obrigatório ao implementar componentes a partir do Figma é:
+
+### 1. Extrair dados do Figma MCP antes de implementar
+
+Sempre chame `get_design_context` (e `get_screenshot` para referência visual) **antes** de escrever qualquer CSS. Os dados retornados são a fonte de verdade para valores exatos — não faça suposições.
 
 ```
-bg-bg-base / bg-bg-surface / bg-bg-surface2 / bg-bg-surface3 / bg-bg-overlay
-text-primary / text-secondary / text-muted / text-disabled / text-brand / text-onBrand
-border-default / border-strong / border-brand
-bg-brand / bg-brand-hover / bg-brand-subtle
-bg-accent / bg-accent-subtle
-bg-status-success / bg-status-warning / bg-status-error / bg-status-info
+get_design_context(fileKey, nodeId)   ← layout, cores, bordas, espaçamentos
+get_screenshot(fileKey, nodeId)       ← referência visual
 ```
 
-**Nunca usar cores primitivas** (ex: `text-blue-500`) nos componentes. Sempre usar tokens semânticos (ex: `text-brand`).
+### 2. Mapear dados do Figma para tokens `--veo-*`
 
-### Tabela de mapeamento completa
+O Figma expõe os valores como tokens semânticos com fallback hex. Sempre use o token `--veo-*` equivalente — **nunca o valor hex**.
 
-| Token Figma                     | Classe Tailwind               |
-|---------------------------------|-------------------------------|
-| `Backgrounds/bg-surface`        | `bg-bg-surface`               |
-| `Backgrounds/bg-overlay`        | `bg-bg-overlay`               |
-| `Text/text-primary`             | `text-primary`                |
-| `Text/text-muted`               | `text-muted`                  |
-| `Text/text-disabled`            | `text-disabled`               |
-| `Text/text-brand`               | `text-brand`                  |
-| `Brand/brand-default`           | `bg-brand`                    |
-| `Borders/border-default`        | `border-default`              |
-| `Borders/border-brand`          | `border-brand`                |
-| `Transparents/Blue 500 15`      | `bg-blue-500/15`              |
-| `Transparents/Green 500 15`     | `bg-green-500/15`             |
-| `Transparents/Amber 400 15`     | `bg-amber-400/15`             |
-| `Radius/sm = 6px`               | `rounded-sm`                  |
-| `Radius/md = 8px`               | `rounded-md`                  |
-| `Radius/lg = 12px`              | `rounded-lg`                  |
-| `Size/xxxs = 9px` (Mono)        | `text-mono-xxs`               |
-| `Size/xxs = 11px` (Mono)        | `text-mono-xs`                |
-| `Size/xs = 12px` (Body)         | `text-label-sm` / `text-body-xs` |
-| `Size/sm = 14px` (Body)         | `text-body` / `text-label-lg` |
-| `Family/Body-UI`                | `font-body` (DM Sans)         |
-| `Family/Mono-Data`              | `font-mono` (JetBrains Mono)  |
-| `Weight/Regular`                | `font-regular`                |
-| `Weight/Medium`                 | `font-medium`                 |
-| `Weight/Semi Bold`              | `font-semibold`               |
+| Figma (fill / stroke) | Token CSS |
+|---|---|
+| `var(--Backgrounds-bg-base, #F8FAFF)` | `var(--veo-bg-base)` |
+| `var(--Backgrounds-bg-surface, #FFFFFF)` | `var(--veo-bg-surface)` |
+| `var(--Borders-border-default, #E2E8F4)` | `var(--veo-border-default)` |
+| `var(--Borders-border-strong, …)` | `var(--veo-border-strong)` |
+| `var(--Text-text-primary, #0D1A36)` | `var(--veo-text-primary)` |
+| `var(--Text-text-secondary, #2E4878)` | `var(--veo-text-secondary)` |
+| `var(--Brand-brand-default, #2F6FED)` | `var(--veo-brand-default)` |
+| `var(--Status-success, #16A34A)` | `var(--veo-status-success)` |
+
+**Exemplo real** — Avatar initials no Figma:
+```
+fill: var(--Backgrounds-bg-base, #F8FAFF)
+stroke-width: 2px
+stroke: var(--Borders-border-default, #E2E8F4)
+```
+Implementação correta:
+```scss
+background-color: var(--veo-bg-base);
+border: 2px solid var(--veo-border-default);
+```
+
+### 3. Verificar dimensões e sobreposições com os dados do nó
+
+Para valores de layout (posições, margens negativas, tamanhos), extraia diretamente do `get_design_context`. Exemplo para AvatarStack — posições absolutas no Figma revelam o overlap real:
+
+```
+// lg (38px): left[0] = 0px, left[1] = 24.29% × 140px = ~34px → overlap = 38-34 = 4px
+// md (32px): left[0] = 0px, left[1] = 30px → overlap = 32-30 = 2px
+// sm (24px): left[0] = 0px, left[1] = 23px → overlap = 24-23 = 1px
+```
+
+### 4. Validar no browser com Playwright
+
+Após implementar, use o **Playwright MCP** para comparar com o screenshot do Figma:
+
+```
+# Storybook rodando em localhost:6006
+browser_navigate → story do componente
+browser_take_screenshot → comparar visualmente com get_screenshot do Figma
+```
+
+Ajuste até a renderização no browser bater com o design. Só marque como pronto após essa validação.
+
+---
+
+## Regras de componente
+
+### 1. Composition API com `<script setup lang="ts">`
+
+Sempre. Sem exceções. Nunca Options API.
+
+```vue
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { ButtonProps } from './Button.types'
+
+const props = withDefaults(defineProps<ButtonProps>(), {
+  variant: 'primary',
+  size: 'md',
+  disabled: false,
+})
+</script>
+```
+
+---
+
+### 2. SCSS inline no `<style lang="scss">` + BEM com prefixo `veo-`
+
+- Escreva o SCSS **diretamente no bloco `<style lang="scss">`** do `.vue`.
+  - O Vite injeta variáveis e mixins automaticamente via `additionalData`. Arquivos `.scss` externos importados com `@use` não recebem essa injeção, então não use `@use 'Component.scss'` dentro do `<style>`.
+- Prefixo `veo-` em todos os blocos BEM.
+- Modificadores com **hífen simples**: `.-sm`, `.-primary`, `.-loading`.
+- Use `&` para elementos (`&__icon`) e `&.-modifier` para modificadores.
+
+```vue
+<!-- Button.vue -->
+<style lang="scss">
+// ✅ Estilos aqui — variáveis e mixins disponíveis sem @use
+.veo-button {
+.veo-button {
+  // Block
+  display: inline-flex;
+  align-items: center;
+  gap: var(--veo-space-2);
+  border-radius: var(--veo-radius-md);
+  transition: all var(--veo-transition-fast);
+
+  // Elements
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-weight: var(--veo-font-weight-medium);
+  }
+
+  // Modificadores de tamanho  ← hífen simples
+  &.-sm  { padding: var(--veo-space-1) var(--veo-space-3); font-size: var(--veo-font-size-sm); }
+  &.-md  { padding: var(--veo-space-2) var(--veo-space-4); font-size: var(--veo-font-size-md); }
+  &.-lg  { padding: var(--veo-space-3) var(--veo-space-5); font-size: var(--veo-font-size-lg); }
+
+  // Modificadores de variante
+  &.-primary  { background-color: var(--veo-brand-default); color: var(--veo-text-on-brand); }
+  &.-ghost    { background-color: transparent; border: 1px solid var(--veo-border-default); }
+
+  // Estados compostos
+  &.-sm.-icon-only { padding: var(--veo-space-1); }
+
+  // Estados
+  &.-loading  { pointer-events: none; opacity: 0.7; }
+  &.-disabled,
+  &:disabled  { pointer-events: none; opacity: 0.4; }
+}
+```
+
+---
+
+### 3. Design Tokens — nunca valores crus
+
+**Nunca** use hex, px ou valores literais. Sempre referencie os tokens CSS.
+
+```scss
+// ✅ Correto
+color: var(--veo-color-primary);
+padding: var(--veo-space-4);
+border-radius: var(--veo-radius-md);
+font-size: var(--veo-font-size-sm);
+transition: color var(--veo-transition-fast);
+
+// ❌ Errado
+color: #2563eb;
+padding: 16px;
+border-radius: 6px;
+```
+
+> Os tokens estão em `src/styles/_variables.scss` e são injetados automaticamente
+> em todos os componentes via `vite.config.ts` — sem necessidade de `@use` manual.
+
+---
+
+### 4. Tipos colocados com o componente
+
+Cada componente tem seu `Button.types.ts` local. Tipos globais ficam em `src/types/`.
+
+```typescript
+// Button.types.ts
+import type { Size, Variant } from '@/types'
+
+export type ButtonVariant = Variant | 'ghost' | 'link'
+
+export interface ButtonProps {
+  variant?: ButtonVariant
+  size?: Size
+  label?: string
+  leadingIcon?: string
+  trailingIcon?: string
+  disabled?: boolean
+  loading?: boolean
+  block?: boolean
+  // Se href → renderiza <a>; se to → renderiza <router-link>
+  href?: string
+  to?: string | object
+}
+```
+
+---
+
+### 5. classList via computed
+
+Nunca ternários inline no template. Sempre um `computed` para as classes.
+
+```typescript
+// ✅ Correto
+const classList = computed(() => [
+  `veo-button`,
+  props.variant && `-${props.variant}`,
+  props.size    && `-${props.size}`,
+  props.block   && '-block',
+  props.loading && '-loading',
+  (props.disabled || props.loading) && '-disabled',
+].filter(Boolean))
+```
+
+```vue
+<button :class="classList">...</button>
+```
+
+---
+
+### 6. Variantes e tamanhos via constantes + enums
+
+Nunca magic strings espalhadas. Use os enums de `src/constants/`.
+
+```typescript
+// src/constants/index.ts
+export enum Variant {
+  Primary   = 'primary',
+  Secondary = 'secondary',
+  Success   = 'success',
+  Danger    = 'danger',
+  Warning   = 'warning',
+  Ghost     = 'ghost',
+}
+
+export enum Size {
+  Sm = 'sm',
+  Md = 'md',
+  Lg = 'lg',
+}
+```
+
+```typescript
+// Uso nos defaults
+import { Variant, Size } from '@/constants'
+
+const props = withDefaults(defineProps<ButtonProps>(), {
+  variant: Variant.Primary,
+  size: Size.Md,
+})
+```
+
+---
+
+### 7. Componente dinâmico para href/to
+
+Botões e links seguem o padrão de componente dinâmico:
+
+```typescript
+const tag = computed(() => {
+  if (props.to)   return resolveComponent('RouterLink')
+  if (props.href) return 'a'
+  return 'button'
+})
+```
+
+```vue
+<component :is="tag" v-bind="attrs" :class="classList">
+  <slot>{{ label }}</slot>
+</component>
+```
+
+---
+
+### 8. Slots com fallback para props
+
+Todo slot deve ter fallback via prop equivalente.
+
+```vue
+<!-- ✅ -->
+<slot>{{ label }}</slot>
+
+<!-- Named slots -->
+<slot name="leading">
+  <VeoIcon v-if="leadingIcon" :name="leadingIcon" />
+</slot>
+```
+
+---
+
+### 9. Composables para lógica complexa
+
+Se um componente precisar de lógica com mais de ~20 linhas, extraia para um composable.
+
+```typescript
+// composables/useDisclosure.ts
+export function useDisclosure(initial = false) {
+  const isOpen = ref(initial)
+  const open   = () => { isOpen.value = true }
+  const close  = () => { isOpen.value = false }
+  const toggle = () => { isOpen.value = !isOpen.value }
+  return { isOpen, open, close, toggle }
+}
+```
+
+---
+
+### 10. Emits tipados
+
+```typescript
+// types.ts
+export interface ModalEmits {
+  (e: 'open'):  void
+  (e: 'close'): void
+  (e: 'confirm', value: unknown): void
+}
+
+// Component.vue
+const emit = defineEmits<ModalEmits>()
+```
+
+---
+
+### 11. Acessibilidade obrigatória
+
+- Elementos interativos: `@include focus-visible-ring` no SCSS.
+- Inputs: sempre `id` + `<label for="">`.
+- Ícones decorativos: `aria-hidden="true"`.
+- Estado desabilitado: `:disabled` no elemento nativo ou `aria-disabled="true"`.
+- Modais/Drawers: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`.
+- Loading states: `aria-busy="true"`.
+
+---
+
+### 12. Export público
+
+```typescript
+// Button/index.ts
+export { default as VeoButton } from './Button.vue'
+export type { ButtonProps, ButtonVariant } from './Button.types'
+
+// src/index.ts — public API do pacote, ordem alfabética
+export * from './components/primitives/Button'
+export * from './components/primitives/Badge'
+// ...
+```
+
+---
+
+## Customização por projeto
+
+Os tokens são **defaults** que podem ser sobrescritos por projeto consumidor.
+
+### Opção A — SCSS (compile-time)
+Defina as variáveis `!default` antes de importar:
+```scss
+// theme.scss do projeto consumidor
+$veo-brand-default: #F05A28;
+$veo-font-body:     'Inter', sans-serif;
+$veo-radius-base:   4px; // todos os raios derivam daqui
+@use '@veo/ui/styles';
+```
+
+### Opção B — CSS Custom Properties (runtime)
+Funciona com o CSS pré-compilado:
+```css
+:root {
+  --veo-brand-default: #F05A28;
+  --veo-brand-hover:   #D44E20;
+  --veo-brand-subtle:  #FFF0EB;
+  --veo-font-body:     'Inter', sans-serif;
+  --veo-radius-md:     4px;
+}
+```
+
+### Variáveis `!default` disponíveis
+| Variável SCSS | Padrão | Descrição |
+|---|---|---|
+| `$veo-brand-default` | `#2F6FED` | Cor primária |
+| `$veo-brand-hover` | `#2350C8` | Hover da cor primária |
+| `$veo-brand-subtle` | `#E8F2FF` | Background sutil brand |
+| `$veo-brand-text` | `#1A3A8F` | Texto em contexto brand |
+| `$veo-accent-default` | `#0096AA` | Cor de destaque secundária |
+| `$veo-font-display` | `'Montserrat'` | Fonte de headings |
+| `$veo-font-body` | `'DM Sans'` | Fonte de corpo/UI |
+| `$veo-font-mono` | `'JetBrains Mono'` | Fonte mono/dados |
+| `$veo-radius-base` | `8px` | Raio base (outros derivam via calc) |
+
+> Use `src/styles/_theme.scss` como template de override.
+
+---
+
+## Tokens de referência rápida
+
+> Prefixo: `--veo-` em todos os tokens.
+
+### Cores semânticas
+| Token | Light | Dark |
+|---|---|---|
+| `--veo-brand-default` | `#2F6FED` | `#2F6FED` |
+| `--veo-text-primary` | `#0D1A36` | `#EEF2FF` |
+| `--veo-text-secondary` | `#2E4878` | `#B0BCDA` |
+| `--veo-text-muted` | `#5A6A8A` | `#7888AA` |
+| `--veo-bg-base` | `#F8FAFF` | `#050810` |
+| `--veo-bg-surface` | `#FFFFFF` | `#0A0F1C` |
+| `--veo-border-default` | `#E2E8F4` | `rgba(#fff, 7%)` |
+| `--veo-status-success` | `#16A34A` | `#34D399` |
+| `--veo-status-error` | `#DC2626` | `#F87171` |
+| `--veo-status-warning` | `#D97706` | `#FBBF24` |
+| `--veo-status-info` | `#1A3A8F` | `#4D8EFF` |
+
+### Tipografia
+`--veo-font-display` / `--veo-font-body` / `--veo-font-mono`
+`--veo-font-size-xxxs` (9px) → `--veo-font-size-6xl` (64px)
+`--veo-font-weight-light/regular/medium/semibold/bold/extrabold/black`
+`--veo-line-height-xxs` → `--veo-line-height-3xl`
+
+### Radius (derivado de `$veo-radius-base: 8px`)
+`xxs(2)` `xs(4)` `sm(6)` `md(8)` `lg(12)` `xl(16)` `xxl(18)` `full(9999)`
+
+### Sombra / Transição
+`--veo-shadow-sm/md/lg/xl` · `--veo-transition-fast(150ms)/normal(250ms)/slow(400ms)`
+
+---
+
+## Mixins disponíveis
+
+```scss
+@include focus-visible-ring;         // :focus-visible outline acessível
+@include truncate;                   // text-overflow: ellipsis
+@include sr-only;                    // visualmente oculto, acessível
+@include flex-center;                // flex + center
+@include flex-between;               // flex + space-between
+@include elevation('md');            // box-shadow por nível: sm|md|lg|xl
+@include breakpoint('md') { }        // min-width media query
+@include custom-scrollbar;           // scrollbar customizada
+```
 
 ---
 
 ## Ícones — @solar-icons/vue
 
-```vue
-<!-- Via nome semântico (ICON_MAP em Icon/Icon.types.ts) -->
-<VeoIcon name="dashboard" />
-<VeoIcon name="leads" :size="20" weight="Bold" />
+Biblioteca padrão para todos os ícones do design system.
+Repositório: https://github.com/saoudi-h/solar-icons
 
-<!-- Via nome direto Solar Icons (PascalCase) -->
-<VeoIcon icon="Widget5" weight="BoldDuotone" :size="24" />
-```
+### VeoIcon — componente interno (use sempre este dentro do design system)
 
-**Props:** `name` | `icon` | `size` (default: 16) | `weight` (default: `'Linear'`) | `color` (default: `'currentColor'`) | `mirrored`
-
-**Pesos disponíveis:** `Linear` · `Bold` · `Outline` · `BoldDuotone` · `LineDuotone` · `Broken`
-
-**Convenção:**
-- `Linear` → UI geral, estado default
-- `Bold` → estado active, ênfase visual
-- Sempre `aria-hidden="true"` em ícones decorativos
-
-`ICON_MAP` vive em `Icon/Icon.types.ts` — adicionar novos ícones aqui ao criar componentes.
-
----
-
-## Regras de implementação
-
-### 1. Template Vue 3 SFC
+**Dentro de qualquer componente do projeto, use sempre `VeoIcon` de `@/components/primitives/Icon`.**
+Nunca importe diretamente de `@solar-icons/vue` em componentes internos — `VeoIcon` encapsula a biblioteca,
+garante consistência visual (variantes, tamanhos, herança de cor via `currentColor`) e facilita futuras trocas de biblioteca.
 
 ```vue
 <script setup lang="ts">
-import { computed } from 'vue'
-import { cva, type VariantProps } from 'class-variance-authority'
-import type { XxxProps } from './Xxx.types'
-
-const props = withDefaults(defineProps<XxxProps>(), {
-  // defaults explícitos
-})
-
-const emit = defineEmits<{ click: [event: MouseEvent] }>()
+import { VeoIcon } from '@/components/primitives/Icon'
 </script>
 
 <template>
-  <!-- conteúdo -->
+  <!-- Decorativo: aria-hidden no elemento pai ou no próprio VeoIcon -->
+  <VeoIcon icon="Home" :size="20" aria-hidden="true" />
+
+  <!-- Com variante de cor -->
+  <VeoIcon icon="Settings" :size="16" variant="muted" />
+
+  <!-- Peso diferente -->
+  <VeoIcon icon="AddCircle" :size="24" weight="Bold" />
 </template>
 ```
 
-### 2. Variantes SEMPRE com cva
+### Props do VeoIcon
 
-```ts
-// ✅ correto
-const itemCva = cva(['base-classes'], {
-  variants: {
-    state: {
-      Default: 'text-muted hover:bg-bg-surface2',
-      Active:  'bg-blue-500/15 text-brand',
-    },
-  },
+| Prop | Tipo | Default | Descrição |
+|---|---|---|---|
+| `icon` | `string` | — | Nome do ícone Solar (ex: `'Eye'`, `'Home'`) |
+| `size` | `number` | `20` | Tamanho em px — sempre número, sem unidade |
+| `weight` | `IconWeight` | `'Bold'` | Estilo visual do ícone |
+| `variant` | `IconVariant` | `'default'` | Variante de cor semântica |
+
+### Variantes de cor (`IconVariant`)
+
+| Variante | Token aplicado |
+|---|---|
+| `default` | `--veo-text-primary` |
+| `muted` | `--veo-text-secondary` |
+| `blue` | `--veo-brand-default` |
+| `green` | `--veo-status-success` |
+| `amber` | `--veo-status-warning` |
+| `red` | `--veo-status-error` |
+| `purple` | `--veo-color-purple-600` |
+
+> **Prefira herdar a cor pelo CSS pai** (via `currentColor`) em vez de definir `variant` — isso permite que estados como `:hover`, `.-error`, `.-disabled` controlem a cor do ícone sem props adicionais.
+
+### Importação direta de @solar-icons/vue — quando é permitida
+
+Importe diretamente de `@solar-icons/vue` **apenas** em contextos fora do design system: páginas, layouts de app, ou projetos consumidores que ainda não possuem `VeoIcon` disponível.
+
+```vue
+<!-- ✅ Dentro do design system — use VeoIcon -->
+import { VeoIcon } from '@/components/primitives/Icon'
+
+<!-- ✅ Em páginas/apps fora do design system — import direto é ok -->
+import { Home, Settings } from '@solar-icons/vue'
+
+<!-- ❌ Nunca faça dentro de componentes primitivos/ui/layout do @veo/ui -->
+import { Eye } from '@solar-icons/vue'
+```
+
+### Estilos disponíveis (`IconWeight`)
+
+```typescript
+import { IconWeight } from '@/constants'
+
+// Linear      → traço fino (padrão)
+// Bold        → preenchido sólido
+// BoldDuotone → dois tons com transparência
+// Broken      → traço com corte
+// Outline     → outline mais espesso
+// TwoTone     → dois tons acento + base
+```
+
+### Regras
+
+1. **Sempre use `VeoIcon`** dentro de componentes do design system — nunca importe diretamente de `@solar-icons/vue`.
+2. **Sempre `aria-hidden="true"`** em ícones decorativos.
+3. **Nunca defina `color` inline** — use `color: var(--veo-...)` no CSS pai e deixe o ícone herdar via `currentColor`.
+4. **`size` em número** — use o valor em px sem unidade: `:size="16"`, não `size="16px"`.
+5. **Peso padrão é `Linear`** — use `Bold` ou `BoldDuotone` apenas quando o design especificar.
+6. Para ícones que precisam de label acessível, envolva em `<span>` com `role="img"` e `aria-label`.
+
+### Provider global (opcional)
+
+Configure defaults uma vez no `main.ts` do projeto consumidor:
+
+```typescript
+import { SolarIconsProvider } from '@solar-icons/vue'
+
+app.use(SolarIconsProvider, {
+  weight: 'Linear',
+  size: 20,
+  color: 'currentColor',
 })
-
-// ❌ errado — ternário no template
-// :class="state === 'Active' ? 'bg-blue-500/15 text-brand' : 'text-muted'"
-```
-
-### 3. Conversão React (Figma MCP) → Vue
-
-| React                          | Vue 3                                  |
-|--------------------------------|----------------------------------------|
-| `className="..."`              | `:class="..."` ou `class="..."`        |
-| `{condition && <El />}`        | `v-if="condition"`                     |
-| `{items.map(i => <El />)}`     | `v-for="i in items" :key="i.id"`       |
-| `onClick={handler}`            | `@click="handler"`                     |
-| `onChange={fn}`                | `@change="fn"` ou `v-model`           |
-| `useState`                     | `ref()` / `reactive()`                 |
-| `useEffect`                    | `onMounted()` / `watch()`              |
-
-Remover do código final:
-- `data-node-id` e `data-name` (artefatos do Figma)
-- `fontVariationSettings` (DM Sans via Google Fonts não tem eixos variáveis)
-
-### 4. Acessibilidade mínima obrigatória
-
-- Itens interativos: `role="menuitem"`, `role="button"` ou elemento nativo
-- Disabled: `aria-disabled="true"` + `pointer-events-none`
-- Active: `aria-current="page"` em navegação
-- Ícones decorativos: `aria-hidden="true"` + `focusable="false"`
-- Inputs: `<label :for="id">` + `useVeoId()` para IDs únicos
-- Erros em inputs: `aria-describedby` + `aria-invalid`
-
-### 5. Dark mode
-
-Toggle via classe `.dark` na raiz do HTML:
-```ts
-document.documentElement.classList.toggle('dark')
-```
-
-As CSS vars de `globals.css` alternam automaticamente. **Não usar `dark:` prefix** no Tailwind em tokens semânticos — eles já resolvem pelo CSS var. Usar `dark:` prefix apenas para cores primitivas quando necessário.
-
----
-
-## API dos componentes implementados
-
-### VeoIcon
-```vue
-<VeoIcon name="dashboard" />
-<VeoIcon name="leads" :size="20" weight="Bold" />
-<VeoIcon icon="Widget5" weight="BoldDuotone" :size="24" />
-```
-
-### VeoBadge
-```vue
-<VeoBadge label="47" />
-<VeoBadge label="3 ativos" variant="green" />
-<VeoBadge label="5 novos" variant="amber" />
-<VeoBadge label="ON" variant="green" dot size="sm" />
-<VeoBadge label="Publicado" variant="green" size="sm" />
-```
-Variantes: `brand` | `green` | `amber` | `red` | `purple` | `gray`
-Tamanhos: `md` (11px) | `sm` (9px)
-
-### VeoButton
-```vue
-<VeoButton>Novo Veículo</VeoButton>
-<VeoButton variant="secondary" icon-left="filter" size="sm">Filtros</VeoButton>
-<VeoButton variant="ghost" icon-only icon-left="delete" />
-<VeoButton :loading="isSubmitting">Publicar</VeoButton>
-<VeoButton as="a" href="/estoque" variant="link">Ver todos</VeoButton>
-```
-Variantes: `primary` | `secondary` | `ghost` | `danger` | `link`
-Tamanhos: `xs` (28px) | `sm` (32px) | `md` (38px) | `lg` (44px)
-
-### VeoInput
-```vue
-<VeoInput v-model="nome" label="Nome" placeholder="João Silva" />
-<VeoInput v-model="busca" icon-left="search" placeholder="Buscar..." />
-<VeoInput v-model="email" type="email" error="E-mail inválido" />
-<VeoInput v-model="obs" hint="Máximo 200 caracteres" />
-```
-
-### VeoCard
-```vue
-<VeoCard title="Últimos veículos" action="Ver todos →" @action="router.push('/estoque')">
-  <p>conteúdo no slot padrão</p>
-</VeoCard>
-
-<VeoCard color-bar="green" no-padding>
-  <!-- conteúdo sem padding interno -->
-</VeoCard>
-```
-`color-bar`: `brand` | `green` | `amber` | `red` | `cyan` | `none`
-
-### VeoMenuItem + VeoSubmenuItem
-```vue
-<VeoMenuItem label="Dashboard" icon="dashboard" state="Active" />
-
-<VeoMenuItem label="Portais" icon="portais" :has-submenu="true" :open="open" @click="open = !open">
-  <template #badge>
-    <VeoBadge label="3 ativos" variant="green" size="sm" />
-  </template>
-</VeoMenuItem>
-
-<VeoSubmenuItem label="OLX Autos" />
-<VeoSubmenuItem label="Webmotors" state="Active" />
-<VeoSubmenuItem label="+ MercadoLivre" state="Disabled" />
-```
-Estados `VeoMenuItem`: `Default` | `Active` | `Hover` | `Disabled`
-Estados `VeoSubmenuItem`: `Default` | `Active` | `Hover` | `Disabled` | `Disabled Hover`
-
-### VeoAvatar
-```vue
-<VeoAvatar initials="João Silva" variant="brand" />
-<VeoAvatar :src="user.photo" :alt="user.name" size="lg" />
-```
-Variantes: `brand` | `green` | `amber` | `purple` | `gray`
-Tamanhos: `xs` | `sm` | `md` | `lg`
-
----
-
-## Próximos componentes
-
-### VeoModal
-- Overlay escuro (backdrop)
-- Container centralizado: `bg-bg-surface`, `rounded-xl`, `shadow-lg`
-- Header: título (h4) + botão fechar (VeoIcon)
-- Body: slot padrão com `overflow-y-auto`
-- Footer: slot opcional com ações
-- Comportamento: focus trap, fechar com `Escape`, fechar ao clicar backdrop
-- Composable: `useFocusTrap` (criar em `composables/`)
-- Props: `open` (v-model), `title`, `size` (`sm`/`md`/`lg`/`full`), `closable`
-
-### VeoDrawer
-- Overlay + painel lateral deslizante (direita ou esquerda)
-- Transição: `translate-x` + `transition-all duration-300`
-- Mesma estrutura header/body/footer do Modal
-- Props: `open` (v-model), `title`, `side` (`left`/`right`), `size` (`sm`/`md`/`lg`)
-
-### VeoTooltip
-- Wrapper inline
-- Tooltip flutuante: `bg-ink-700`, `text-snow`, `rounded-sm`, `shadow-md`
-- Posição: `top` | `bottom` | `left` | `right`
-- Trigger: hover + focus
-- Implementar com CSS puro ou Floating UI
-- Props: `content`, `position`, `delay`
-
-### VeoToast
-- Portal para body (`<Teleport>`)
-- Stack de toasts canto inferior direito
-- Variantes: `success` | `warning` | `error` | `info`
-- Auto-dismiss com timer + progress bar
-- Composable: `useToast()` — store de toasts
-
----
-
-## Fluxo de trabalho com Figma MCP
-
-1. Selecionar o componente no Figma
-2. Chamar `get_design_context` com `clientFrameworks: "vue"` e `clientLanguages: "typescript"`
-3. O MCP retorna código React — converter para Vue 3 (tabela acima)
-4. Substituir tokens Figma por classes Tailwind do projeto (tabela de tokens)
-5. Substituir ícones SVG inline por `<VeoIcon>`
-6. Remover `data-node-id` e `data-name`
-7. Remover `fontVariationSettings`
-
----
-
-## Como linkar com o projeto Autoveo
-
-```bash
-# Terminal 1 — veo-ui (watch mode)
-cd C:\projects\veo-ui
-pnpm dev
-
-# Terminal 2 — autoveo (link)
-cd C:\projects\veo-ui
-pnpm link --global
-
-cd C:\projects\autoveo\apps\admin
-pnpm link --global @veo/ui
-```
-
-```ts
-// autoveo/apps/admin/tailwind.config.ts
-import veoPreset from '@veo/ui/tailwind'
-export default {
-  presets: [veoPreset],
-  content: [
-    './src/**/*.{vue,ts}',
-    './node_modules/@veo/ui/dist/**/*.js',
-  ],
-}
-
-// autoveo/apps/admin/src/main.ts
-import '@veo/ui/styles'
-import App from './App.vue'
 ```
 
 ---
 
-## Comandos úteis
+## Checklist ao criar um componente
 
-```bash
-pnpm install       # instalar dependências
-pnpm dev           # build em watch mode (desenvolvimento)
-pnpm build         # build completo para distribuição
-pnpm typecheck     # verificar tipos sem build
-```
+**Antes de implementar**
+- [ ] `get_design_context` + `get_screenshot` no Figma MCP para o nó do componente
+- [ ] Mapear tokens Figma (`--Backgrounds-*`, `--Borders-*`, `--Text-*`) para `--veo-*`
+- [ ] Extrair dimensões, espaçamentos e posições dos dados do nó — não adivinhar
 
----
+**Implementação**
+- [ ] Pasta `PascalCase` com `Component.vue`, `Component.types.ts`, `Component.stories.ts`, `index.ts`
+- [ ] `<script setup lang="ts">` com props tipadas via interface
+- [ ] Defaults via `withDefaults` usando enums de `@/constants`
+- [ ] `classList` via `computed` — sem ternários inline no template
+- [ ] SCSS inline em `<style lang="scss">` com BEM + prefixo `veo-`
+- [ ] Tokens `--veo-*` em todos os valores de estilo — nunca hex/px literal
+- [ ] Slots com fallback para props equivalentes
+- [ ] Acessibilidade: focus-visible, aria, disabled
+- [ ] Export em `Component/index.ts` e `src/index.ts`
 
-## Checklist antes de commitar um componente
-
-- [ ] Props tipadas em `.types.ts` com JSDoc
-- [ ] Defaults explícitos em `withDefaults()`
-- [ ] Variantes visuais usando `cva`, não ternários
-- [ ] Tokens semânticos, não primitivos (ex: `text-brand` não `text-blue-500`)
-- [ ] Ícones via `<VeoIcon>` com `aria-hidden="true"`
-- [ ] Acessibilidade: `role`, `aria-*`, `focus-visible`
-- [ ] Exportado no `index.ts` do componente e no `index.ts` raiz
-- [ ] Funciona em dark mode (classe `.dark` na raiz)
-- [ ] Sem `data-node-id` ou `data-name` do Figma
+**Validação**
+- [ ] Screenshot no Storybook via Playwright MCP
+- [ ] Comparar visualmente com o `get_screenshot` do Figma
+- [ ] Ajustar até pixel-perfect antes de marcar como pronto

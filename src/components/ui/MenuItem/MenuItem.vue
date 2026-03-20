@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+
+import * as SolarIcons from '@solar-icons/vue'
+
+import { VeoBadge } from '@/components/primitives/Badge'
+
+import type { MenuItemProps } from './MenuItem.types'
+import type { Component } from 'vue'
+
+const props = withDefaults(defineProps<MenuItemProps>(), {
+  iconWeight:      'Bold',
+  active:          false,
+  disabled:        false,
+  showArrow:       false,
+  showBadgeBullet: true,
+})
+
+const classList = computed(() => [
+  props.active   && '-active',
+  props.disabled && '-disabled',
+].filter(Boolean))
+
+const iconComponent  = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
+const ArrowRight     = SolarIcons.AltArrowRight as Component
+</script>
+
+<template>
+  <div
+    class="veo-menu-item"
+    :class="classList"
+    role="menuitem"
+    :aria-disabled="disabled || undefined"
+    :tabindex="disabled ? -1 : 0"
+  >
+    <span v-if="active" class="veo-menu-item__bar" aria-hidden="true"></span>
+
+    <div class="veo-menu-item__left">
+      <component
+        :is="iconComponent"
+        v-if="iconComponent"
+        :size="20"
+        :weight="iconWeight"
+        aria-hidden="true"
+      />
+      <span class="veo-menu-item__label">
+        <slot>{{ label }}</slot>
+      </span>
+    </div>
+
+    <div class="veo-menu-item__right">
+      <VeoBadge v-if="badge" :label="badge" variant="default" size="sm" :show-bullet="showBadgeBullet" />
+      <component
+        :is="ArrowRight"
+        v-if="showArrow"
+        :size="16"
+        class="veo-menu-item__arrow"
+        aria-hidden="true"
+      />
+    </div>
+  </div>
+</template>
+
+<style lang="scss">
+.veo-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 220px;
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--veo-radius-sm);
+  cursor: pointer;
+  color: var(--veo-text-muted);
+  transition: background-color var(--veo-transition-fast), color var(--veo-transition-fast);
+
+  &:hover:not(.-disabled) {
+    background-color: var(--veo-transparent-blue);
+    color: var(--veo-brand-hover);
+  }
+
+  &.-active {
+    background-color: var(--veo-transparent-blue);
+    color: var(--veo-brand-default);
+  }
+
+  &.-disabled {
+    color: var(--veo-text-disabled);
+    pointer-events: none;
+    cursor: default;
+  }
+
+  @include focus-visible-ring;
+
+  // Left active indicator bar
+  &__bar {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 24px;
+    background-color: var(--veo-brand-default);
+    border-radius: 0 var(--veo-radius-md) var(--veo-radius-md) 0;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__label {
+    @include text-body-large-medium;
+    white-space: nowrap;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    transition: transform var(--veo-transition-fast);
+  }
+
+  // Arrow points down when item is expanded/active
+  &.-active &__arrow {
+    transform: rotate(90deg);
+  }
+}
+</style>

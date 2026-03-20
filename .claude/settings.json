@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vite:*)",
+      "mcp__figma__get_design_context",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(node:*)",
+      "Bash(pnpm lint:fix)",
+      "Bash(npx storybook@latest init --skip-install)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm storybook:*)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_evaluate",
+      "Bash(grep -rn \"//\" c:/projects/veo-ui/src/components/ c:/projects/veo-ui/.storybook/ c:/projects/veo-ui/eslint.config.js c:/projects/veo-ui/vite.config.ts)",
+      "Bash(grep -n \"//\" c:/projects/veo-ui/src/styles/_typography.scss)",
+      "mcp__figma__get_screenshot",
+      "Bash(node -e \"const m = require\\(''''./node_modules/@solar-icons/vue''''\\); const keys = Object.keys\\(m\\).filter\\(k => /star|shield/i.test\\(k\\)\\); console.log\\(keys.slice\\(0,20\\).join\\(''''\\\\n''''\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''./node_modules/@solar-icons/vue''\\); const keys = Object.keys\\(m\\).filter\\(k => /^Star/i.test\\(k\\)\\); console.log\\(keys.slice\\(0,10\\).join\\(''\\\\n''\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''./node_modules/@solar-icons/vue''\\); console.log\\(Object.keys\\(m\\).filter\\(k => k === ''IconWeight'' || k === ''AddSquare''\\).join\\(''\\\\n''\\)\\); const aq = m.AddSquare; console.log\\(''props:'', JSON.stringify\\(Object.keys\\(aq.props || {}\\)\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''./node_modules/@solar-icons/vue''\\); const aq = m.AddSquare; console.log\\(JSON.stringify\\(aq, null, 2\\).slice\\(0, 500\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''./node_modules/@solar-icons/vue''\\); const aq = m.AddSquare; console.log\\(typeof aq, Object.getOwnPropertyNames\\(aq\\).slice\\(0,10\\)\\)\")",
+      "Bash(node -e \"const m = require\\(''./node_modules/@solar-icons/vue''\\); const keys = Object.keys\\(m\\).filter\\(k => /arrow/i.test\\(k\\) && /alt/i.test\\(k\\)\\); console.log\\(keys.slice\\(0,10\\).join\\(''\\\\n''\\)\\)\")",
+      "Read(//c/Users/gabri/.claude/**)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\gabri\\.claude\\commands"
+    ]
+  }
+}

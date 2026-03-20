@@ -1,0 +1,316 @@
+// =============================================================================
+// DESIGN TOKENS — @veo/ui
+// =============================================================================
+//
+// COMO CUSTOMIZAR EM UM PROJETO CONSUMIDOR
+// ─────────────────────────────────────────
+// Opção A — Override em SCSS (compile-time, para libs que importam o source):
+//
+//   // No arquivo de entrada do projeto, ANTES de importar @veo/ui:
+//   $veo-brand:       #F05A28;
+//   $veo-font-body:   'Inter', sans-serif;
+//   $veo-radius-base: 4px;
+//   @use '@veo/ui/styles';
+//
+// Opção B — Override em CSS (runtime, para projetos que consomem o CSS compilado):
+//
+//   :root {
+//     --veo-brand-default: #F05A28;
+//     --veo-font-body:     'Inter', sans-serif;
+//     --veo-radius-md:     4px;
+//   }
+//
+// Variáveis marcadas com !default são os pontos de override recomendados.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// PALETA PRIMITIVA — valores brutos, não sobrescrever diretamente
+// Prefixo $_ indica uso interno apenas.
+// -----------------------------------------------------------------------------
+$_ink-50:   #D8E0F0;
+$_ink-100:  #B0BCDA;
+$_ink-200:  #7888AA;
+$_ink-300:  #475A80;
+$_ink-400:  #334466;
+$_ink-500:  #243048;
+$_ink-600:  #1A2438;
+$_ink-650:  #161E32;
+$_ink-700:  #111828;
+$_ink-750:  #0E1522;
+$_ink-800:  #0A0F1C;
+$_ink-850:  #080D18;
+$_ink-900:  #050810;
+$_ink-950:  #020509;
+
+$_state-25:  #F8FAFF;
+$_state-50:  #F1F5FD;
+$_state-100: #E2E8F4;
+$_state-200: #D1D9EE;
+$_state-300: #B4BFDA;
+$_state-400: #8899BB;
+$_state-500: #5A6A8A;
+$_state-600: #3D5A8A;
+$_state-700: #2E4878;
+$_state-800: #1E3156;
+$_state-900: #0D1A36;
+
+$_blue-50:   #E8F2FF;
+$_blue-100:  #D0E5FF;
+$_blue-200:  #A8CAFF;
+$_blue-300:  #7AACFF;
+$_blue-400:  #4D8EFF;
+$_blue-500:  #2F6FED;
+$_blue-600:  #2350C8;
+$_blue-700:  #1A3A8F;
+$_blue-800:  #122E7A;
+$_blue-900:  #0D2560;
+$_blue-950:  #0A1E4A;
+
+$_cyan-50:   #EDFCFD;
+$_cyan-500:  #00C2D1;
+$_cyan-600:  #0096AA;
+
+$_green-50:  #DCFCE7;
+$_green-400: #34D399;
+$_green-500: #16A34A;
+$_green-700: #14532D;
+
+$_amber-50:  #FEF9C3;
+$_amber-400: #FBBF24;
+$_amber-600: #D97706;
+$_amber-900: #78350F;
+
+$_red-50:    #FEE2E2;
+$_red-400:   #F87171;
+$_red-600:   #DC2626;
+$_red-900:   #7F1D1D;
+
+$_purple-50:  #EDE9FE;
+$_purple-400: #A78BFA;
+$_purple-600: #7C3AED;
+$_purple-950: #3B0764;
+
+$_white: #FFFFFF;
+$_black: #000000;
+$_snow:  #EEF2FF;
+
+// -----------------------------------------------------------------------------
+// PONTOS DE OVERRIDE — !default permite sobrescrever antes de importar
+// Estes são os valores que variam entre projetos.
+// -----------------------------------------------------------------------------
+
+// — Tipografia
+$veo-font-display: 'Montserrat', sans-serif        !default;
+$veo-font-body:    'DM Sans', sans-serif           !default;
+$veo-font-mono:    'JetBrains Mono', monospace     !default;
+
+// — Brand (light mode)
+$veo-brand-default: $_blue-500                     !default; // #2F6FED
+$veo-brand-hover:   $_blue-600                     !default; // #2350C8
+$veo-brand-subtle:  $_blue-50                      !default; // #E8F2FF
+$veo-brand-text:    $_blue-700                     !default; // #1A3A8F
+
+// — Accent
+$veo-accent-default: $_cyan-600                    !default; // #0096AA
+$veo-accent-subtle:  $_cyan-50                     !default; // #EDFCFD
+
+// — Brand (dark mode)
+$veo-brand-default-dark: $_blue-500                !default;
+$veo-brand-subtle-dark:  rgba($_white, 0.12)       !default;
+$veo-accent-default-dark: $_cyan-500               !default;
+$veo-accent-subtle-dark:  rgba($_cyan-500, 0.12)   !default;
+
+// — Radius base (derivações calculadas a partir daqui)
+$veo-radius-base: 8px                              !default; // md
+
+// — Fontes de fallback do sistema (substituídas pelas Google Fonts em prod)
+$veo-font-stack-sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !default;
+$veo-font-stack-mono:  'Courier New', Courier, monospace                         !default;
+
+// -----------------------------------------------------------------------------
+// :ROOT — Light Mode (valores default)
+// -----------------------------------------------------------------------------
+:root {
+  // — Fontes
+  --veo-font-display: #{$veo-font-display};
+  --veo-font-body:    #{$veo-font-body};
+  --veo-font-mono:    #{$veo-font-mono};
+
+  // — Backgrounds
+  --veo-bg-base:      #{$_state-25};
+  --veo-bg-surface:   #{$_white};
+  --veo-bg-surface-2: #{$_state-50};
+  --veo-bg-surface-3: #{$_state-100};
+  --veo-bg-overlay:   #{$_white};
+
+  // — Bordas
+  --veo-border-default: #{$_state-100};
+  --veo-border-strong:  #{$_state-300};
+  --veo-border-brand:   #{$veo-brand-default};
+
+  // — Texto
+  --veo-text-primary:   #{$_state-900};
+  --veo-text-secondary: #{$_state-700};
+  --veo-text-muted:     #{$_state-500};
+  --veo-text-disabled:  #{$_state-300};
+  --veo-text-brand:     #{$veo-brand-text};
+  --veo-text-on-brand:  #{$_white};
+
+  // — Brand
+  --veo-brand-default:  #{$veo-brand-default};
+  --veo-brand-hover:    #{$veo-brand-hover};
+  --veo-brand-subtle:   #{$veo-brand-subtle};
+
+  // — Accent
+  --veo-accent-default: #{$veo-accent-default};
+  --veo-accent-subtle:  #{$veo-accent-subtle};
+
+  // — Status
+  --veo-status-success:    #{$_green-500};
+  --veo-status-warning:    #{$_amber-600};
+  --veo-status-error:      #{$_red-600};
+  --veo-status-info:       #{$veo-brand-text};
+  --veo-status-success-bg: #{rgba($_green-500, 0.15)};
+  --veo-status-warning-bg: #{rgba($_amber-400, 0.15)};
+  --veo-status-error-bg:   #{rgba($_red-600, 0.15)};
+  --veo-status-info-bg:    #{rgba($veo-brand-default, 0.15)};
+
+  // — Cores extra expostas (para uso específico em componentes)
+  --veo-color-white:       #{$_white};
+  --veo-color-black:       #{$_black};
+  --veo-color-green-500:   #{$_green-500};   // #16A34A
+  --veo-color-red-600:     #{$_red-600};     // #DC2626
+  --veo-color-amber-400:   #{$_amber-400};   // #FBBF24
+  --veo-color-purple-600:  #{$_purple-600};  // #7C3AED
+
+  // — Transparentes fixos 15% (usados em badges, tags — não mudam com tema)
+  --veo-transparent-blue:   #{rgba($_blue-500, 0.15)};
+  --veo-transparent-green:  #{rgba($_green-500, 0.15)};
+  --veo-transparent-amber:  #{rgba($_amber-400, 0.15)};
+  --veo-transparent-red:    #{rgba($_red-600, 0.15)};
+  --veo-transparent-purple: #{rgba($_purple-600, 0.15)};
+
+  // — Tipografia — Tamanhos
+  --veo-font-size-xxxs: 0.5625rem;   //  9px
+  --veo-font-size-xxs:  0.6875rem;   // 11px
+  --veo-font-size-xs:   0.75rem;     // 12px
+  --veo-font-size-sm:   0.875rem;    // 14px
+  --veo-font-size-md:   1rem;        // 16px
+  --veo-font-size-lg:   1.25rem;     // 20px
+  --veo-font-size-xl:   1.5rem;      // 24px
+  --veo-font-size-2xl:  2rem;        // 32px
+  --veo-font-size-3xl:  2.25rem;     // 36px
+  --veo-font-size-4xl:  2.5rem;      // 40px
+  --veo-font-size-5xl:  3rem;        // 48px
+  --veo-font-size-6xl:  4rem;        // 64px
+
+  // — Tipografia — Pesos
+  --veo-font-weight-light:     300;
+  --veo-font-weight-regular:   400;
+  --veo-font-weight-medium:    500;
+  --veo-font-weight-semibold:  600;
+  --veo-font-weight-bold:      700;
+  --veo-font-weight-extrabold: 800;
+  --veo-font-weight-black:     900;
+
+  // — Tipografia — Line heights
+  --veo-line-height-xxs: 0.75rem;    // 12px
+  --veo-line-height-xs:  0.875rem;   // 14px
+  --veo-line-height-sm:  1.25rem;    // 20px
+  --veo-line-height-md:  1.5rem;     // 24px
+  --veo-line-height-lg:  2rem;       // 32px
+  --veo-line-height-xl:  2.5rem;     // 40px
+  --veo-line-height-2xl: 3rem;       // 48px
+  --veo-line-height-3xl: 4rem;       // 64px
+
+  // — Tipografia — Letter spacing
+  --veo-letter-spacing-xxs: -0.04em;
+  --veo-letter-spacing-xs:  -0.03em;
+  --veo-letter-spacing-sm:  -0.02em;
+  --veo-letter-spacing-md:  0em;
+  --veo-letter-spacing-lg:  0.005em;
+  --veo-letter-spacing-xl:  0.015em;
+  --veo-letter-spacing-2xl: 0.025em;
+
+  // — Radius (derivados do $veo-radius-base)
+  --veo-radius-xxs:  calc(#{$veo-radius-base} * 0.25);   //  2px
+  --veo-radius-xs:   calc(#{$veo-radius-base} * 0.5);    //  4px
+  --veo-radius-sm:   calc(#{$veo-radius-base} * 0.75);   //  6px
+  --veo-radius-md:   #{$veo-radius-base};                //  8px
+  --veo-radius-lg:   calc(#{$veo-radius-base} * 1.5);    // 12px
+  --veo-radius-xl:   calc(#{$veo-radius-base} * 2);      // 16px
+  --veo-radius-xxl:  calc(#{$veo-radius-base} * 2.25);   // 18px
+  --veo-radius-full: 9999px;
+
+  // — Sombras
+  --veo-shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --veo-shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --veo-shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --veo-shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+
+  // — Transições
+  --veo-transition-fast:   150ms ease;
+  --veo-transition-normal: 250ms ease;
+  --veo-transition-slow:   400ms ease;
+}
+
+// -----------------------------------------------------------------------------
+// [data-theme="dark"] — apenas os tokens que mudam
+// Aplique no elemento raiz: <html data-theme="dark"> ou <div data-theme="dark">
+// -----------------------------------------------------------------------------
+[data-theme='dark'] {
+  // — Backgrounds
+  --veo-bg-base:      #{$_ink-900};
+  --veo-bg-surface:   #{$_ink-800};
+  --veo-bg-surface-2: #{$_ink-700};
+  --veo-bg-surface-3: #{$_ink-600};
+  --veo-bg-overlay:   #{$_ink-850};
+
+  // — Bordas
+  --veo-border-default: rgba(255, 255, 255, 0.07);
+  --veo-border-strong:  rgba(255, 255, 255, 0.14);
+  --veo-border-brand:   #{$veo-brand-default-dark};
+
+  // — Texto
+  --veo-text-primary:   #{$_snow};
+  --veo-text-secondary: #{$_ink-100};
+  --veo-text-muted:     #{$_ink-200};
+  --veo-text-disabled:  #{$_ink-400};
+  --veo-text-brand:     #{$_blue-400};
+  --veo-text-on-brand:  #{$_white};
+
+  // — Brand
+  --veo-brand-default:  #{$veo-brand-default-dark};
+  --veo-brand-hover:    #{$veo-brand-hover};
+  --veo-brand-subtle:   #{$veo-brand-subtle-dark};
+
+  // — Accent
+  --veo-accent-default: #{$veo-accent-default-dark};
+  --veo-accent-subtle:  #{$veo-accent-subtle-dark};
+
+  // — Status (tonalidades mais claras no dark)
+  --veo-status-success:    #{$_green-400};
+  --veo-status-warning:    #{$_amber-400};
+  --veo-status-error:      #{$_red-400};
+  --veo-status-info:       #{$_blue-400};
+  --veo-status-success-bg: #{rgba($_green-400, 0.12)};
+  --veo-status-warning-bg: #{rgba($_amber-400, 0.12)};
+  --veo-status-error-bg:   #{rgba($_red-400, 0.12)};
+  --veo-status-info-bg:    #{rgba($_blue-400, 0.12)};
+
+  // — Sombras mais intensas
+  --veo-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --veo-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --veo-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --veo-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+}
+
+// -----------------------------------------------------------------------------
+// Z-INDEX — constantes SCSS (não precisam ser CSS vars)
+// -----------------------------------------------------------------------------
+$veo-z-dropdown: 100;
+$veo-z-sticky:   200;
+$veo-z-overlay:  300;
+$veo-z-modal:    400;
+$veo-z-toast:    500;
+$veo-z-tooltip:  600;

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find node_modules/@solar-icons/vue -name *.vue)",
+      "Bash(xargs head:*)",
+      "Bash(node -e \":*)"
+    ]
+  }
+}

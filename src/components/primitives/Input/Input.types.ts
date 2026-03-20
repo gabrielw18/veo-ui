@@ -1,28 +1,18 @@
-/**
- * Input.types.ts
- */
-export type InputSize = 'sm' | 'md' | 'lg'
+export type InputState = 'default' | 'error' | 'success'
 
 export interface InputProps {
-  modelValue?: string | number
-  type?:        string
+  modelValue?: string
+  label?: string
   placeholder?: string
-  label?:       string
-  hint?:        string
-  error?:       string
-  size?:        InputSize
-  disabled?:    boolean
-  readonly?:    boolean
-  required?:    boolean
-  iconLeft?:    string  // nome Solar
-  iconRight?:   string
-  /** Remove borda, usa bg-surface3 */
-  filled?:      boolean
+  helperText?: string
+  state?: InputState
+  disabled?: boolean
+  type?: string
+  id?: string
+  trailingIcon?: string
+  showHelperText?: boolean
 }
 
 export interface InputEmits {
-  'update:modelValue': [value: string]
-  focus:  [event: FocusEvent]
-  blur:   [event: FocusEvent]
-  change: [event: Event]
+  (e: 'update:modelValue', value: string): void
 }

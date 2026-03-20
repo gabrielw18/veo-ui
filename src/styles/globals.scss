@@ -1,0 +1,65 @@
+// =============================================================================
+// GLOBALS — @veo/ui
+// Importado uma única vez em main.ts
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// -----------------------------------------------------------------------------
+// Reset / Base
+// -----------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-md);
+  line-height: var(--veo-line-height-normal);
+  color: var(--veo-color-text-primary);
+  background-color: var(--veo-color-bg-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--veo-color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}

@@ -1,0 +1,110 @@
+// =============================================================================
+// MIXINS — @veo/ui
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Breakpoints
+// -----------------------------------------------------------------------------
+$breakpoints: (
+  'sm':  640px,
+  'md':  768px,
+  'lg':  1024px,
+  'xl':  1280px,
+  '2xl': 1536px,
+);
+
+@mixin breakpoint($name) {
+  @if map-has-key($breakpoints, $name) {
+    @media (min-width: #{map-get($breakpoints, $name)}) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$name}` não encontrado em $breakpoints.";
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Foco acessível — substitui o outline padrão
+// -----------------------------------------------------------------------------
+@mixin focus-ring($color: var(--veo-color-border-focus), $offset: 2px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+@mixin focus-visible-ring {
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Truncar texto com reticências
+// -----------------------------------------------------------------------------
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// -----------------------------------------------------------------------------
+// Visualmente oculto (acessível para screen readers)
+// -----------------------------------------------------------------------------
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// -----------------------------------------------------------------------------
+// Flex helpers
+// -----------------------------------------------------------------------------
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// -----------------------------------------------------------------------------
+// Scrollbar customizada
+// -----------------------------------------------------------------------------
+@mixin custom-scrollbar($size: 6px, $track: transparent, $thumb: var(--veo-color-neutral-300)) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb $track;
+
+  &::-webkit-scrollbar {
+    width: $size;
+    height: $size;
+  }
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: $thumb;
+    border-radius: var(--veo-radius-full);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Elevation via box-shadow
+// -----------------------------------------------------------------------------
+@mixin elevation($level: 'md') {
+  @if $level == 'sm'  { box-shadow: var(--veo-shadow-sm); }
+  @if $level == 'md'  { box-shadow: var(--veo-shadow-md); }
+  @if $level == 'lg'  { box-shadow: var(--veo-shadow-lg); }
+  @if $level == 'xl'  { box-shadow: var(--veo-shadow-xl); }
+}

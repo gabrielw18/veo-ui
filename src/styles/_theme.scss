@@ -1,0 +1,62 @@
+// =============================================================================
+// THEME OVERRIDE TEMPLATE — @veo/ui
+// =============================================================================
+//
+// Copie este arquivo para o projeto consumidor e ajuste os valores.
+// Importe-o ANTES de importar os estilos do @veo/ui.
+//
+// Apenas sobrescreva o que for diferente do padrão.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// FONTES
+// Certifique-se de carregar as fontes escolhidas no <head> do HTML.
+// -----------------------------------------------------------------------------
+// $veo-font-display: 'Inter', sans-serif;
+// $veo-font-body:    'Inter', sans-serif;
+// $veo-font-mono:    'Fira Code', monospace;
+
+// -----------------------------------------------------------------------------
+// COR BRAND
+// Sobrescreve a cor primária e suas derivações.
+// -----------------------------------------------------------------------------
+// $veo-brand-default:     #F05A28;   // cor principal (hover e bordas derivam daqui)
+// $veo-brand-hover:       #D44E20;   // estado hover de brand
+// $veo-brand-subtle:      #FFF0EB;   // background sutil (ex: badge brand)
+// $veo-brand-text:        #BF3D10;   // texto em contexto brand
+//
+// Dark mode
+// $veo-brand-default-dark: #FF7043;
+// $veo-brand-subtle-dark:  rgba(#FF7043, 0.12);
+
+// -----------------------------------------------------------------------------
+// ACCENT (cor de destaque secundária)
+// -----------------------------------------------------------------------------
+// $veo-accent-default: #9C27B0;      // ex: trocar cyan por purple
+// $veo-accent-subtle:  #F3E5F5;
+
+// -----------------------------------------------------------------------------
+// RADIUS BASE
+// Todos os raios de borda derivam deste valor via calc().
+// 4px → sharp  |  8px (padrão) → default  |  12px → rounded
+// -----------------------------------------------------------------------------
+// $veo-radius-base: 4px;
+
+// -----------------------------------------------------------------------------
+// OVERRIDE VIA CSS (runtime — funciona com o CSS pré-compilado)
+// Use quando não tiver acesso ao SCSS source do @veo/ui.
+// -----------------------------------------------------------------------------
+//
+// :root {
+//   --veo-brand-default:  #F05A28;
+//   --veo-brand-hover:    #D44E20;
+//   --veo-brand-subtle:   #FFF0EB;
+//   --veo-text-brand:     #BF3D10;
+//   --veo-font-body:      'Inter', sans-serif;
+//   --veo-font-display:   'Inter', sans-serif;
+//   --veo-radius-md:      4px;
+//   --veo-radius-sm:      3px;
+//   --veo-radius-lg:      6px;
+//   --veo-radius-xl:      8px;
+//   --veo-radius-xxl:     10px;
+// }

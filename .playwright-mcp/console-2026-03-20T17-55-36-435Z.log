@@ -1,0 +1,4 @@
+[     374ms] [WARNING] The 'ariaLabel' prop on 'PopoverProvider' will become mandatory in Storybook 11. Provide a concise, accessible label describing the popover's purpose. @ http://localhost:6006/sb-manager/globals-runtime.js:5810
+[  429299ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:6006/src/components/primitives/Avatar/Avatar.stories.ts:0
+[  438119ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:6006/src/components/primitives/Avatar/Avatar.stories.ts?t=1774029773946:0
+[  450101ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:6006/src/components/primitives/Avatar/Avatar.stories.ts?t=1774029786111:0

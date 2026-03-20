@@ -1,0 +1,20 @@
+[12:32:34.614] [INFO] storybook v10.3.1
+[12:32:34.945] [DEBUG] Getting package.json info for C:/projects/veo-ui/package.json...
+[12:32:35.907] [DEBUG] Serving static files from [36mnode_modules/.pnpm/@chromatic-com+storybook@5._78f7c6949dcdcb1ee022f4b2ca3f4c68/node_modules/@chromatic-com/storybook/assets[39m at [36m/addon-visual-tests-assets[39m
+[12:32:35.908] [INFO] Starting...
+[12:32:35.949] [WARN] No story files found for the specified pattern: [34msrc\**\*.mdx[39m
+[12:32:36.089] [DEBUG] Starting preview..
+[12:32:36.339] [ERROR] Failed to build the preview
+[12:32:36.343] [ERROR] [38;2;241;97;97mReferenceError: __dirname is not defined[39m
+    at Object.viteFinal (file:///C:/projects/veo-ui/.storybook/main.ts:17:20)
+    at file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/_node-chunks/chunk-X6B7XGEZ.js:10114:36
+    at async createViteServer (file:///C:/projects/veo-ui/node_modules/.pnpm/@storybook+builder-vite@10._a381f11db9b74fbf3abd7079cb104200/node_modules/@storybook/builder-vite/dist/index.js:1532:21)
+    at async Module.start (file:///C:/projects/veo-ui/node_modules/.pnpm/@storybook+builder-vite@10._a381f11db9b74fbf3abd7079cb104200/node_modules/@storybook/builder-vite/dist/index.js:1557:17)
+    at async storybookDevServer (file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/core-server/index.js:7502:83)
+    at async buildOrThrow (file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/core-server/index.js:4508:12)
+    at async buildDevStandalone (file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/core-server/index.js:8029:41)
+    at async withTelemetry (file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/_node-chunks/chunk-CRA4LABS.js:218:12)
+    at async dev (file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/bin/core.js:2736:3)
+    at async _Command.<anonymous> (file:///C:/projects/veo-ui/node_modules/.pnpm/storybook@10.3.1_@testing-l_91f2e2bc6824a924384e8da9b3a57aea/node_modules/storybook/dist/bin/core.js:2806:92)
+[12:32:36.346] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.

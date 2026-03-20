@@ -1,2 +1,2 @@
-export { default } from './Input.vue'
-export type { InputProps, InputEmits, InputSize } from './Input.types'
+export { default as VeoInput } from './Input.vue'
+export type { InputProps, InputEmits, InputState } from './Input.types'

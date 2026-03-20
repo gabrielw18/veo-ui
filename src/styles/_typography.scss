@@ -1,0 +1,258 @@
+// Typography mixins — Figma text styles
+// Display/Headings: Montserrat | Body/UI: DM Sans | Mono/Data: JetBrains Mono
+
+// --- Headings ---
+
+@mixin text-heading-h1 {
+  font-family: var(--veo-font-display);
+  font-size: var(--veo-font-size-5xl);
+  font-weight: var(--veo-font-weight-extrabold);
+  line-height: var(--veo-line-height-2xl);
+  letter-spacing: var(--veo-letter-spacing-sm);
+  font-style: normal;
+}
+
+@mixin text-heading-h2 {
+  font-family: var(--veo-font-display);
+  font-size: var(--veo-font-size-4xl);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-xl);
+  letter-spacing: var(--veo-letter-spacing-sm);
+  font-style: normal;
+}
+
+@mixin text-heading-h3 {
+  font-family: var(--veo-font-display);
+  font-size: var(--veo-font-size-2xl);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-lg);
+  font-style: normal;
+}
+
+@mixin text-heading-h4 {
+  font-family: var(--veo-font-display);
+  font-size: var(--veo-font-size-xl);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-md);
+  font-style: normal;
+}
+
+@mixin text-heading-h5 {
+  font-family: var(--veo-font-display);
+  font-size: var(--veo-font-size-lg);
+  font-weight: var(--veo-font-weight-semibold);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+@mixin text-heading-h6 {
+  font-family: var(--veo-font-display);
+  font-size: var(--veo-font-size-md);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+// --- Body Large (16px) ---
+
+@mixin text-body-large {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-md);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-md);
+  font-style: normal;
+}
+
+@mixin text-body-large-medium {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-md);
+  font-weight: var(--veo-font-weight-medium);
+  line-height: var(--veo-line-height-md);
+  font-style: normal;
+}
+
+@mixin text-body-large-semibold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-md);
+  font-weight: var(--veo-font-weight-semibold);
+  line-height: var(--veo-line-height-md);
+  font-style: normal;
+}
+
+@mixin text-body-large-bold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-md);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-md);
+  font-style: normal;
+}
+
+// --- Body (14px) ---
+
+@mixin text-body {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-sm);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+@mixin text-body-medium {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-sm);
+  font-weight: var(--veo-font-weight-medium);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+@mixin text-body-semibold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-sm);
+  font-weight: var(--veo-font-weight-semibold);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+@mixin text-body-bold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-sm);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+// --- Body Small (12px) ---
+
+@mixin text-body-small {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-body-small-medium {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-medium);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-body-small-semibold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-semibold);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-body-small-bold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+// --- Body Ultra Small (9px) ---
+
+@mixin text-body-ultra-small {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xxxs);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-body-ultra-small-bold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xxxs);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+// --- Label (12px DM Sans) ---
+
+@mixin text-label {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-label-semibold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-semibold);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-label-bold {
+  font-family: var(--veo-font-body);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-bold);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+// --- Caption / Mono (JetBrains Mono) ---
+
+@mixin text-caption-lg {
+  font-family: var(--veo-font-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-caption {
+  font-family: var(--veo-font-mono);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-caption-semibold {
+  font-family: var(--veo-font-mono);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-medium);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-caption-small {
+  font-family: var(--veo-font-mono);
+  font-size: var(--veo-font-size-xxs);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}
+
+@mixin text-mono {
+  font-family: var(--veo-font-mono);
+  font-size: var(--veo-font-size-sm);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+@mixin text-mono-semibold {
+  font-family: var(--veo-font-mono);
+  font-size: var(--veo-font-size-sm);
+  font-weight: var(--veo-font-weight-semibold);
+  line-height: var(--veo-line-height-sm);
+  font-style: normal;
+}
+
+@mixin text-mono-small {
+  font-family: var(--veo-font-mono);
+  font-size: var(--veo-font-size-xs);
+  font-weight: var(--veo-font-weight-regular);
+  line-height: var(--veo-line-height-xs);
+  font-style: normal;
+}

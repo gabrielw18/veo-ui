@@ -1,69 +1,94 @@
 <script setup lang="ts">
-/**
- * VeoAvatar — Avatar com iniciais ou imagem
- * Usado no user card da sidebar e em leads
- */
-type AvatarSize    = 'xs' | 'sm' | 'md' | 'lg'
-type AvatarVariant = 'brand' | 'green' | 'amber' | 'purple' | 'gray'
+import { computed } from 'vue'
 
-interface Props {
-  src?:      string
-  alt?:      string
-  initials?: string
-  size?:     AvatarSize
-  variant?:  AvatarVariant
-  rounded?:  'full' | 'md'
-}
+import type { AvatarProps } from './Avatar.types'
 
-const props = withDefaults(defineProps<Props>(), {
-  size:    'md',
-  variant: 'brand',
-  rounded: 'md',
+const props = withDefaults(defineProps<AvatarProps>(), {
+  size:       48,
+  showStatus: false,
 })
 
-const sizeClass: Record<AvatarSize, string> = {
-  xs: 'size-6  text-mono-xxs',
-  sm: 'size-8  text-mono-xs',
-  md: 'size-9  text-label-sm',
-  lg: 'size-12 text-label-lg',
-}
-
-const variantClass: Record<AvatarVariant, string> = {
-  brand:  'bg-gradient-to-br from-blue-600 to-cyan-500 text-white',
-  green:  'bg-gradient-to-br from-green-600 to-green-400 text-white',
-  amber:  'bg-gradient-to-br from-amber-500 to-amber-400 text-white',
-  purple: 'bg-gradient-to-br from-purple-700 to-purple-400 text-white',
-  gray:   'bg-bg-surface3 text-secondary',
-}
-
-// Extrai até 2 iniciais do nome
-function getInitials(text: string): string {
-  return text
-    .split(' ')
-    .slice(0, 2)
-    .map(w => w[0])
-    .join('')
-    .toUpperCase()
-}
+const classList = computed(() => [`-s${props.size}`])
 </script>
 
 <template>
-  <div
-    class="flex items-center justify-center shrink-0 overflow-hidden font-display font-bold"
-    :class="[
-      sizeClass[size],
-      rounded === 'full' ? 'rounded-full' : 'rounded-md',
-      !src ? variantClass[variant] : 'bg-bg-surface3',
-    ]"
-  >
+  <div class="veo-avatar" :class="classList">
     <img
       v-if="src"
       :src="src"
-      :alt="alt ?? initials ?? ''"
-      class="size-full object-cover"
+      :alt="initials ?? ''"
+      class="veo-avatar__img"
     />
-    <span v-else aria-hidden="true">
-      {{ initials ? getInitials(initials) : '?' }}
-    </span>
+    <div v-else class="veo-avatar__initials">
+      {{ initials }}
+    </div>
+    <span v-if="showStatus" class="veo-avatar__status" aria-hidden="true"></span>
   </div>
 </template>
+
+<style lang="scss">
+.veo-avatar {
+  position: relative;
+  flex-shrink: 0;
+
+  // Sizes + radius scale
+  &.-s16 { width: 16px; height: 16px; border-radius: var(--veo-radius-xs); }
+  &.-s20 { width: 20px; height: 20px; border-radius: var(--veo-radius-xs); }
+  &.-s24 { width: 24px; height: 24px; border-radius: var(--veo-radius-sm); }
+  &.-s32 { width: 32px; height: 32px; border-radius: var(--veo-radius-md); }
+  &.-s38 { width: 38px; height: 38px; border-radius: var(--veo-radius-md); }
+  &.-s48 { width: 48px; height: 48px; border-radius: var(--veo-radius-lg); }
+  &.-s56 { width: 56px; height: 56px; border-radius: var(--veo-radius-lg); }
+  &.-s64 { width: 64px; height: 64px; border-radius: var(--veo-radius-lg); }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--veo-border-default);
+  }
+
+  &__initials {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    border: 2px solid var(--veo-border-default);
+    background-color: var(--veo-bg-base);
+    color: var(--veo-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Initials typography — varies by size
+  &.-s16 &__initials,
+  &.-s20 &__initials { @include text-body-ultra-small-bold; }
+  &.-s24 &__initials { @include text-body-small-bold; }
+  &.-s32 &__initials { @include text-body-large-bold; }
+  &.-s38 &__initials,
+  &.-s48 &__initials,
+  &.-s56 &__initials { @include text-heading-h6; }
+  &.-s64 &__initials { @include text-heading-h5; }
+
+  &__status {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: var(--veo-radius-full);
+    background-color: var(--veo-status-success);
+    border: 1.5px solid var(--veo-bg-base);
+  }
+
+  // Status dot sizes
+  &.-s16 &__status { width: 6px;  height: 6px;  }
+  &.-s20 &__status { width: 8px;  height: 8px;  }
+  &.-s24 &__status { width: 9px;  height: 9px;  }
+  &.-s32 &__status { width: 10px; height: 10px; }
+  &.-s38 &__status,
+  &.-s48 &__status { width: 12px; height: 12px; }
+  &.-s56 &__status { width: 14px; height: 14px; }
+  &.-s64 &__status { width: 16px; height: 16px; }
+}
+</style>
