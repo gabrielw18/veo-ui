@@ -22,7 +22,7 @@
     "**/*.vue"
   ],
   "scripts": {
-    "prepare": "npm run build",
+    "prepublishOnly": "npm run type-check && npm run build",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
