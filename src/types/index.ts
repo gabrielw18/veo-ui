@@ -14,14 +14,15 @@ export type Align = 'left' | 'center' | 'right'
 
 export type Placement = 'top' | 'bottom' | 'left' | 'right'
 
+export type FormFieldState = 'default' | 'error' | 'success'
+
 /** Props comuns a componentes de formulário */
 export interface FormFieldProps {
   label?: string
   placeholder?: string
   disabled?: boolean
   readonly?: boolean
-  /** undefined = neutro, true = válido, false = inválido */
-  state?: boolean
-  invalidFeedback?: string
-  helpFeedback?: string
+  helperText?: string
+  showHelperText?: boolean
+  state?: FormFieldState
 }

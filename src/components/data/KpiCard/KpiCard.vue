@@ -1,0 +1,126 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+
+import { VeoSkeleton } from '@/components/data/Skeleton'
+import { VeoBadge } from '@/components/primitives/Badge'
+import { VeoIconBox } from '@/components/primitives/IconBox'
+
+import type { KpiCardProps } from './KpiCard.types'
+
+const props = withDefaults(defineProps<KpiCardProps>(), {
+  iconVariant: 'brand',
+  loading:     false,
+})
+
+const iconBoxVariantMap = {
+  brand: 'blue',
+  green: 'green',
+  amber: 'amber',
+  red:   'red',
+  cyan:  'ghost',
+} as const
+
+const iconBoxVariant = computed(() => iconBoxVariantMap[props.iconVariant])
+
+const changePositive = computed(() => props.change !== undefined && props.change >= 0)
+
+const badgeVariant = computed(() => changePositive.value ? 'green' : 'red')
+
+const changeLabel = computed(() => {
+  if (props.change === undefined) return ''
+  const sign = props.change >= 0 ? '+' : ''
+  return `${sign}${props.change}%`
+})
+</script>
+
+<template>
+  <div class="veo-kpi-card">
+    <div class="veo-kpi-card__top">
+      <VeoIconBox
+        v-if="icon"
+        :icon="icon"
+        :variant="iconBoxVariant"
+        weight="Bold"
+      />
+      <div v-else class="veo-kpi-card__icon-placeholder"></div>
+
+      <template v-if="change !== undefined">
+        <VeoSkeleton v-if="loading" width="52" height="20" />
+        <VeoBadge
+          v-else
+          :variant="badgeVariant"
+          :label="changeLabel"
+          :show-bullet="false"
+          size="sm"
+        />
+      </template>
+    </div>
+
+    <div class="veo-kpi-card__body">
+      <VeoSkeleton v-if="loading" width="120" height="36" />
+      <p v-else class="veo-kpi-card__value">{{ value }}</p>
+    </div>
+
+    <div class="veo-kpi-card__footer">
+      <span class="veo-kpi-card__label">{{ label }}</span>
+      <span v-if="changePeriod && !loading" class="veo-kpi-card__period">{{ changePeriod }}</span>
+    </div>
+  </div>
+</template>
+
+<style lang="scss">
+.veo-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--veo-space-3);
+  padding: var(--veo-space-5);
+  background-color: var(--veo-bg-surface);
+  border: 1px solid var(--veo-border-default);
+  border-radius: var(--veo-radius-md);
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--veo-space-3);
+  }
+
+  &__icon-placeholder {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    display: flex;
+    align-items: baseline;
+  }
+
+  &__value {
+    font-family: var(--veo-font-display);
+    font-size: var(--veo-font-size-2xl);
+    font-weight: var(--veo-font-weight-black);
+    color: var(--veo-text-primary);
+    line-height: 1;
+    margin: 0;
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--veo-space-1);
+  }
+
+  &__label {
+    font-size: var(--veo-font-size-sm);
+    color: var(--veo-text-muted);
+    @include truncate;
+  }
+
+  &__period {
+    font-family: var(--veo-font-mono);
+    font-size: var(--veo-font-size-xs);
+    color: var(--veo-text-disabled);
+  }
+}
+</style>

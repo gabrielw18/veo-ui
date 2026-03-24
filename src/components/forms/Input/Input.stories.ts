@@ -2,9 +2,8 @@ import { VeoInput } from '.'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-
 const meta: Meta<typeof VeoInput> = {
-  title: 'Primitives/Input',
+  title: 'Forms/Input',
   component: VeoInput,
 
   parameters: {

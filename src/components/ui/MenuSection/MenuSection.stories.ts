@@ -1,6 +1,7 @@
+import { VeoMenuSection } from '.'
+
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { VeoMenuSection } from '.'
 
 const meta: Meta<typeof VeoMenuSection> = {
   title: 'UI/MenuSection',

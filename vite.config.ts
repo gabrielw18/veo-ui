@@ -7,11 +7,18 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import vue from '@vitejs/plugin-vue'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vite'
+import dts from 'vite-plugin-dts'
 
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    dts({
+      insertTypesEntry: true,
+      exclude: ['**/*.stories.ts', '**/main.ts', '**/App.vue'],
+    }),
+  ],
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
@@ -23,6 +30,23 @@ export default defineConfig({
         additionalData: `@use "@/styles/variables" as *; @use "@/styles/mixins" as *; @use "@/styles/typography" as *;`,
       },
     },
+  },
+  build: {
+    cssCodeSplit: false,
+    lib: {
+      entry: resolve(dirname, 'src/index.ts'),
+      name: 'VeoUI',
+      formats: ['es'],
+      fileName: 'index',
+    },
+    rollupOptions: {
+      external: ['vue', '@solar-icons/vue'],
+      output: {
+        exports: 'named',
+        assetFileNames: 'index.[ext]',
+      },
+    },
+    sourcemap: true,
   },
   test: {
     projects: [{

@@ -2,6 +2,8 @@
 // MIXINS — @veo/ui
 // =============================================================================
 
+@use 'sass:map';
+
 // -----------------------------------------------------------------------------
 // Breakpoints
 // -----------------------------------------------------------------------------
@@ -14,8 +16,8 @@ $breakpoints: (
 );
 
 @mixin breakpoint($name) {
-  @if map-has-key($breakpoints, $name) {
-    @media (min-width: #{map-get($breakpoints, $name)}) {
+  @if map.has-key($breakpoints, $name) {
+    @media (min-width: map.get($breakpoints, $name)) {
       @content;
     }
   } @else {

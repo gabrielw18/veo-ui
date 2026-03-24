@@ -1,0 +1,15 @@
+---
+description: Storybook obrigatório para criar ou alterar componentes do design system
+globs: src/components/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# Storybook para componentes @veo/ui
+
+Ao **criar**, **alterar** ou **revisar** qualquer componente em `src/components/`:
+
+1. **Subir o Storybook** antes de validar visualmente: `npm run storybook` (porta **6006** — http://localhost:6006).
+2. **Manter stories em dia**: cada componente deve ter `ComponentName.stories.ts` alinhado à API atual (Playground primeiro, depois variantes relevantes). Mudança de props ou comportamento exige atualização das stories.
+3. **Conferir no browser** a story correspondente após mudanças — não marcar como pronto só com build/lint.
+
+Se o Storybook já estiver rodando em outro terminal, reutilizar essa instância em vez de subir outra.

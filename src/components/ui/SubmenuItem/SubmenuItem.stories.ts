@@ -1,6 +1,7 @@
+import { VeoSubmenuItem } from '.'
+
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { VeoSubmenuItem } from '.'
 
 const meta: Meta<typeof VeoSubmenuItem> = {
   title: 'UI/SubmenuItem',

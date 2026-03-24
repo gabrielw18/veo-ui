@@ -8,8 +8,8 @@ import type { InputEmits, InputProps } from './Input.types'
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<InputProps>(), {
-  state:         'default',
-  type:          'text',
+  state:          'default',
+  type:           'text',
   showHelperText: true,
 })
 
