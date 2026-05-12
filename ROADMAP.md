@@ -75,17 +75,19 @@
 
 ---
 
-## Componentes de Produto — Autoveo
+## Padrões compostos (`patterns/`)
+
+Componentes de composição vertical-agnóstica (slots + props mínimas). Domínio específico fica no app consumidor.
 
 | Status | Componente | Arquivo |
 |--------|-----------|---------|
-| ✅ | VehicleCard | `src/components/product/VehicleCard/VehicleCard.vue` |
-| ✅ | LeadCard | `src/components/product/LeadCard/LeadCard.vue` |
-| ✅ | PortalCard | `src/components/product/PortalCard/PortalCard.vue` |
-| ✅ | ThemeCard | `src/components/product/ThemeCard/ThemeCard.vue` |
-| ✅ | VehicleForm | `src/components/product/VehicleForm/VehicleForm.vue` |
-| ✅ | LeadTimeline | `src/components/product/LeadTimeline/LeadTimeline.vue` |
-| ✅ | PortalStatusRow | `src/components/product/PortalStatusRow/PortalStatusRow.vue` |
+| ✅ | VeoListingCard | `src/components/patterns/ListingCard/ListingCard.vue` |
+| ✅ | VeoInquiryCard | `src/components/patterns/InquiryCard/InquiryCard.vue` |
+| ✅ | VeoIntegrationCard | `src/components/patterns/IntegrationCard/IntegrationCard.vue` |
+| ✅ | VeoThemeCard | `src/components/patterns/ThemeCard/ThemeCard.vue` |
+| ✅ | VeoActivityTimeline | `src/components/patterns/ActivityTimeline/ActivityTimeline.vue` |
+| ✅ | VeoIntegrationStatusRow | `src/components/patterns/IntegrationStatusRow/IntegrationStatusRow.vue` |
+| ✅ | Receita SectionedForm | `src/components/patterns/_recipes/SectionedForm.stories.ts` (Storybook apenas) |
 
 ---
 
@@ -97,5 +99,5 @@ Sprint 1: VeoModal → VeoDrawer → VeoToast → VeoTooltip
 Sprint 2: VeoToggle → VeoCheckbox → VeoSelect → VeoTextarea
 Sprint 3: VeoTable → VeoPagination → VeoEmptyState → VeoSkeleton
 Sprint 4: VeoStatsCard → VeoKpiCard → VeoDataList → VeoSidebar + VeoTopbar
-Sprint 5: VehicleCard → LeadCard → PortalCard → páginas completas
+Sprint 5: patterns (ListingCard → InquiryCard → Integration*) + recipes em Storybook
 ```

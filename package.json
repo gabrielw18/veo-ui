@@ -1,6 +1,6 @@
 {
   "name": "@veo/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design system Vue 3 — componentes, tokens SCSS e estilos compilados para apps Vite/Vue.",
   "private": true,
   "type": "module",

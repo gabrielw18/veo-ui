@@ -15,9 +15,9 @@ const meta: Meta<typeof VeoKpiCard> = {
     loading:      { control: 'boolean' },
   },
   args: {
-    label:        'Veículos no estoque',
-    value:        '47',
-    icon:         'Car',
+    label:        'Active subscribers',
+    value:        '2.4k',
+    icon:         'Users',
     iconVariant:  'brand',
     change:       8,
     changePeriod: 'vs. mês anterior',
@@ -37,11 +37,11 @@ export const AllVariants: Story = {
     components: { VeoKpiCard },
     template: `
       <div style="display:grid;grid-template-columns:repeat(3,240px);gap:1rem;padding:1.5rem">
-        <VeoKpiCard label="Veículos no estoque" value="47"   icon="Car"      icon-variant="brand" :change="8"   change-period="vs. mês anterior" />
-        <VeoKpiCard label="Leads ativos"        value="124"  icon="Users"    icon-variant="green" :change="12"  change-period="vs. semana" />
-        <VeoKpiCard label="Tempo médio"         value="18d"  icon="Clock"    icon-variant="amber" :change="-3"  change-period="vs. mês anterior" />
-        <VeoKpiCard label="Taxa de perda"       value="8%"   icon="Chart"    icon-variant="red"   :change="-5"  change-period="vs. mês anterior" />
-        <VeoKpiCard label="Canais ativos"       value="6"    icon="Wifi"     icon-variant="cyan"  :change="2"   change-period="vs. mês anterior" />
+        <VeoKpiCard label="Active subscribers" value="2.4k" icon="Users" icon-variant="brand" :change="8" change-period="vs. last month" />
+        <VeoKpiCard label="New trials"       value="312"  icon="AddSquare" icon-variant="green" :change="12" change-period="vs. last week" />
+        <VeoKpiCard label="Avg. activation"  value="18d"  icon="Clock" icon-variant="amber" :change="-3" change-period="vs. last month" />
+        <VeoKpiCard label="Churn rate"        value="2.1%" icon="Chart" icon-variant="red" :change="-5" change-period="vs. last month" />
+        <VeoKpiCard label="Live integrations" value="14"   icon="Plug" icon-variant="cyan" :change="2" change-period="vs. last month" />
       </div>
     `,
   }),

@@ -21,7 +21,7 @@ const meta: Meta<typeof VeoTextarea> = {
   },
   args: {
     label:       'Descrição',
-    placeholder: 'Descreva o veículo...',
+    placeholder: 'Describe this item with goals, constraints, and reviewers.',
     rows:        4,
   },
   decorators: [

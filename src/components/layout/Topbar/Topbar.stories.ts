@@ -14,7 +14,7 @@ const meta: Meta<typeof VeoTopbar> = {
     showBorder: { control: 'boolean' },
   },
   args: {
-    title:      'Estoque de Veículos',
+    title:      'Projects',
     showBorder: true,
   },
   decorators: [
@@ -49,9 +49,9 @@ export const WithSearch: Story = {
           <VeoButton variant="ghost" leading-icon="AltArrowLeft" size="md" />
           <span style="font-weight:600;font-size:0.875rem;color:var(--veo-text-primary)">Voltar</span>
         </template>
-        <VeoInput placeholder="Buscar veículos..." leading-icon="MagnifyingGlass" style="max-width:360px;width:100%" />
+        <VeoInput placeholder="Search projects…" leading-icon="MagnifyingGlass" style="max-width:360px;width:100%" />
         <template #trailing>
-          <VeoButton variant="secondary" leading-icon="FilterLinear" label="Filtros" size="md" />
+          <VeoButton variant="secondary" leading-icon="FilterLinear" label="Filters" size="md" />
         </template>
       </VeoTopbar>
     `,

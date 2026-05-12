@@ -19,6 +19,12 @@
 
 ---
 
+## Neutralidade de domínio
+
+API pública (`src/index.ts`), valores default de props e stories principais são **vertical-agnósticos**: não prescrevem negócio específico (ex.: veículos, imóveis, saúde). Cenários de produto ficam no app consumidor; exemplos compostos podem ir em `patterns/_recipes/` (somente Storybook).
+
+---
+
 ## Estrutura de pastas
 
 ```
@@ -35,9 +41,15 @@ src/
 │   │       ├── MenuItem.types.ts
 │   │       ├── MenuItem.stories.ts
 │   │       └── index.ts
-│   └── layout/         ← moléculas/organismos: Card, Modal, Drawer, Toast…
-│       └── Card/
-│           ├── Card.vue
+│   ├── layout/         ← moléculas/organismos: Card, Modal, Drawer, Toast…
+│   │   └── Card/
+│   │       ├── Card.vue
+│   │       └── index.ts
+│   └── patterns/      ← composições reutilizáveis com slots (ListingCard, InquiryCard…)
+│       └── ListingCard/
+│           ├── ListingCard.vue
+│           ├── ListingCard.types.ts
+│           ├── ListingCard.stories.ts
 │           └── index.ts
 ├── composables/        ← lógica reutilizável (useModal, useToast…)
 ├── constants/          ← enums e constantes (Variant, Size…)
@@ -145,6 +157,7 @@ decorators: [
 Isso evita repetir o wrapper em cada story individual.
 
 - **Largura do componente** — se o componente tem `min-width` fixo (ex: MenuItem com 220px), o decorator do `meta` define esse contexto. As stories de multi-itens não precisam repetir `width` no wrapper.
+- **Copy neutra** — textos de exemplo em inglês ou PT-B genérico SaaS; sem marcas ou verticais específicas nas stories exportadas como contrato da biblioteca.
 
 ### O que atualizar ao mudar um componente
 

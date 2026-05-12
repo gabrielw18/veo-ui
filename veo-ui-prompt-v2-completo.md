@@ -1,12 +1,14 @@
 # PROMPT — Modo Código | @veo/ui Design System (Completo)
 ## Versão 2 — inclui páginas, tabelas, cards de dados e todos os elementos de UI
 
+> **Histórico (pré-0.2):** este documento descreve o escopo original com componentes nomeados para o produto **Autoveo** e pasta `product/`. A partir da **v0.2**, o pacote é vertical-agnóstico: use [`ROADMAP.md`](ROADMAP.md) e `src/components/patterns/` como referência de API.
+
 ---
 
 ## 1. Contexto e stack
 
 Projeto: `@veo/ui` em `C:\projects\veo-ui`
-Produto consumidor: **Autoveo** — SaaS para revendas de veículos
+Produto consumidor (legado do prompt): **Autoveo** — SaaS para revendas de veículos
 
 | Camada | Tecnologia |
 |---|---|

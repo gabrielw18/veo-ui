@@ -15,13 +15,13 @@ const meta: Meta<typeof VeoRadioGroup> = {
     showHelperText: { control: 'boolean' },
   },
   args: {
-    label:   'Câmbio',
+    label:   'Billing cadence',
     options: [
-      { value: 'manual',     label: 'Manual' },
-      { value: 'automatico', label: 'Automático', description: 'CVT ou torque converter' },
-      { value: 'cvt',        label: 'CVT', disabled: true },
+      { value: 'monthly',  label: 'Monthly', description: 'Invoiced each billing cycle' },
+      { value: 'annual',   label: 'Annual', description: 'Discounted yearly commitment' },
+      { value: 'contract', label: 'Multi-year', disabled: true },
     ],
-    modelValue: 'automatico',
+    modelValue: 'annual',
   },
   decorators: [
     () => ({ template: '<div style="max-width: 360px; padding: 1.5rem;"><story /></div>' }),
@@ -47,9 +47,9 @@ export const Horizontal: Story = {
     label:       'Status',
     orientation: 'horizontal',
     options: [
-      { value: 'published', label: 'Publicado' },
-      { value: 'draft',     label: 'Rascunho' },
-      { value: 'sold',      label: 'Vendido' },
+      { value: 'published', label: 'Published' },
+      { value: 'draft',     label: 'Draft' },
+      { value: 'archived',  label: 'Archived' },
     ],
     modelValue: 'published',
   },
@@ -64,7 +64,7 @@ export const Horizontal: Story = {
 }
 
 export const WithHelper: Story = {
-  args: { helperText: 'Selecione o tipo de câmbio do veículo' },
+  args: { helperText: 'Choose how billing renewals should behave for new workspaces.' },
 }
 
 export const WithError: Story = {

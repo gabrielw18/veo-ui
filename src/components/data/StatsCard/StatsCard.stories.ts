@@ -15,9 +15,9 @@ const meta: Meta<typeof VeoStatsCard> = {
     loading:    { control: 'boolean' },
   },
   args: {
-    label:      'Veículos no estoque',
+    label:      'Paying workspaces',
     value:      '47',
-    icon:       'Car',
+    icon:       'Widget5',
     trend:      'up',
     trendValue: '+8%',
     trendLabel: 'vs. mês anterior',
@@ -37,9 +37,9 @@ export const AllTrends: Story = {
     components: { VeoStatsCard },
     template: `
       <div style="display:grid;grid-template-columns:repeat(3,240px);gap:1rem;padding:1.5rem">
-        <VeoStatsCard label="Leads novos"    value="23"   icon="Users"  trend="up"      trend-value="+12%" trend-label="vs. semana" />
-        <VeoStatsCard label="Taxa de perda"  value="8%"   icon="Chart"  trend="down"    trend-value="-3%"  trend-label="vs. mês" />
-        <VeoStatsCard label="Preço médio"    value="R$ 95k" icon="Wallet" trend="neutral" trend-value="0%"  trend-label="estável" />
+        <VeoStatsCard label="New signups"       value="23"    icon="Users"  trend="up"      trend-value="+12%" trend-label="vs. last week" />
+        <VeoStatsCard label="Churn (rolling)"   value="2.1%"  icon="Chart"  trend="down"    trend-value="-0.4pp" trend-label="vs. last month" />
+        <VeoStatsCard label="Avg. contract ARR" value="US$95k" icon="Wallet" trend="neutral" trend-value="+0%" trend-label="flat QoQ" />
       </div>
     `,
   }),

@@ -33,9 +33,9 @@ export const WithCustomAction: Story = {
   render: () => ({
     components: { VeoEmptyState, VeoButton },
     template: `
-      <VeoEmptyState icon="Car" title="Sem veículos no estoque" description="Cadastre seu primeiro veículo para começar.">
+      <VeoEmptyState icon="Folder" title="No projects yet" description="Create your first project to organize work and collaborate with your team.">
         <template #actions>
-          <VeoButton label="Cadastrar veículo" leading-icon="AddCircle" />
+          <VeoButton label="Create project" leading-icon="AddCircle" />
         </template>
       </VeoEmptyState>
     `,
