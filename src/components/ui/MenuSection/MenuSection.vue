@@ -15,7 +15,7 @@ defineProps<MenuSectionProps>()
 <style lang="scss">
 .veo-menu-section {
   width: 100%;
-  min-width: 220px;
+  min-width: 0;
   padding: 12px 0 2px 12px;
 
   &__label {

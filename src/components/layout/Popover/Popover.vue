@@ -86,6 +86,19 @@ const placementClass = computed(() => `-${props.placement}`)
       transform: translateX(-50%);
     }
 
+    &.-bottom-start {
+      top: calc(100% + var(--veo-popover-offset, 8px));
+      left: 0;
+      transform: none;
+    }
+
+    &.-bottom-end {
+      top: calc(100% + var(--veo-popover-offset, 8px));
+      right: 0;
+      left: auto;
+      transform: none;
+    }
+
     &.-top {
       bottom: calc(100% + var(--veo-popover-offset, 8px));
       left: 50%;
@@ -120,6 +133,13 @@ const placementClass = computed(() => `-${props.placement}`)
 .veo-popover__panel.-bottom.veo-popover-enter-from,
 .veo-popover__panel.-bottom.veo-popover-leave-to {
   transform: translateX(-50%) scale(0.95);
+}
+
+.veo-popover__panel.-bottom-start.veo-popover-enter-from,
+.veo-popover__panel.-bottom-start.veo-popover-leave-to,
+.veo-popover__panel.-bottom-end.veo-popover-enter-from,
+.veo-popover__panel.-bottom-end.veo-popover-leave-to {
+  transform: scale(0.95);
 }
 
 .veo-popover__panel.-top.veo-popover-enter-from,

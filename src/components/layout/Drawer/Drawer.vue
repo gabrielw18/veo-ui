@@ -108,6 +108,14 @@ watch(
     inset: 0;
     background-color: rgba(13, 26, 54, 0.5);
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  @include reduced-motion {
+    &__backdrop {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
   }
 
   &__panel {
@@ -247,5 +255,22 @@ watch(
 .veo-drawer-top-leave-to {
   opacity: 0;
   .veo-drawer__panel { transform: translateY(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veo-drawer-right-enter-active,
+  .veo-drawer-right-leave-active,
+  .veo-drawer-left-enter-active,
+  .veo-drawer-left-leave-active,
+  .veo-drawer-bottom-enter-active,
+  .veo-drawer-bottom-leave-active,
+  .veo-drawer-top-enter-active,
+  .veo-drawer-top-leave-active {
+    transition: none;
+
+    .veo-drawer__panel {
+      transition: none;
+    }
+  }
 }
 </style>

@@ -82,6 +82,7 @@ const rootClass = computed(() => [
   flex-direction: column;
   gap: var(--veo-space-3);
   padding: var(--veo-space-5);
+  overflow: hidden;
   background-color: var(--veo-bg-surface);
   border: 1px solid var(--veo-border-default);
   border-radius: var(--veo-radius-2xl);
@@ -157,6 +158,12 @@ const rootClass = computed(() => [
     box-shadow:
       var(--veo-shadow-md),
       0 0 36px -12px color-mix(in srgb, var(--veo-brand-default) 35%, transparent);
+  }
+
+  @include reduced-motion {
+    &.-glow-on-hover:hover {
+      box-shadow: var(--veo-shadow-md);
+    }
   }
 }
 </style>

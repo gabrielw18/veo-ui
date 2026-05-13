@@ -82,7 +82,7 @@ function onChange(event: Event) {
 .veo-select {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--veo-space-1);
 
   &__label {
     @include text-body-semibold;

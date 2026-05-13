@@ -68,7 +68,7 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-width: 220px;
+  min-width: 0;
   padding: 12px 12px 12px 14px;
   border-radius: var(--veo-radius-sm);
   cursor: pointer;
@@ -109,17 +109,22 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
+    flex: 1;
   }
 
   &__label {
     @include text-body-large-medium;
     white-space: nowrap;
+    min-width: 0;
+    @include truncate;
   }
 
   &__right {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
   }
 
   &__arrow {

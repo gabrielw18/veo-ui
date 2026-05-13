@@ -110,6 +110,14 @@ watch(
     inset: 0;
     background-color: rgba(13, 26, 54, 0.5);
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  @include reduced-motion {
+    &__backdrop {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
   }
 
   &__dialog {
@@ -202,6 +210,17 @@ watch(
   .veo-modal__dialog {
     transform: translateY(-8px) scale(0.98);
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veo-modal-enter-active,
+  .veo-modal-leave-active {
+    transition: none;
+
+    .veo-modal__dialog {
+      transition: none;
+    }
   }
 }
 </style>

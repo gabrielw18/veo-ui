@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 — Layout shell e formulários
+
+### Fixed
+
+- `VeoSidebar`: área de navegação com `min-width: 0` e `overflow-x: hidden` para evitar barra de rolagem horizontal.
+- `VeoMenuItem` / `VeoMenuSection`: removido `min-width: 220px` que forçava overflow; label do item com truncamento (`min-width: 0` + `truncate`).
+- `VeoKpiCard`: `overflow: hidden` no container para o acento superior respeitar o `border-radius`.
+- `VeoSelect`: espaçamento label/campo via token `var(--veo-space-1)` em vez de valor fixo.
+- `VeoCard`: cabeçalho exibido quando há apenas `caption` (sem repetir título vazio).
+- `VeoPopover`: posicionamentos `bottom-start` e `bottom-end` para painéis alinhados à borda do trigger (evita overflow horizontal no canto da viewport).
+
 ## 0.3.0 — Charts (Chart.js)
 
 ### Added

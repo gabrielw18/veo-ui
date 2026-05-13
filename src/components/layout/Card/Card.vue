@@ -17,7 +17,7 @@ const slots = defineSlots<{
 
 const hasHeaderActions = computed(() => !!slots['header-actions'])
 const hasFooter        = computed(() => !!slots.footer)
-const hasHeader        = computed(() => !!(props.title || hasHeaderActions.value))
+const hasHeader        = computed(() => !!(props.title || props.caption || hasHeaderActions.value))
 
 const classList = computed(() => [
   'veo-card',
@@ -181,6 +181,18 @@ const classList = computed(() => [
     box-shadow:
       var(--veo-shadow-lg),
       0 0 40px -12px color-mix(in srgb, var(--veo-brand-default) 38%, transparent);
+  }
+
+  @include reduced-motion {
+    &.-glow-on-hover:hover:not(.-loading) {
+      box-shadow: var(--veo-shadow-lg);
+    }
+
+    &.-variant-glass {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background-color: var(--veo-bg-surface);
+    }
   }
 }
 </style>

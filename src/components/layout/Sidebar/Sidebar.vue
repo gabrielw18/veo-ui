@@ -77,10 +77,12 @@ function toggleCollapse() {
 
   &__nav {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: var(--veo-space-1);
     padding: var(--veo-space-3);
+    overflow-x: hidden;
     overflow-y: auto;
     @include custom-scrollbar;
   }

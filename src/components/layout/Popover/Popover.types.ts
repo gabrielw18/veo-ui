@@ -1,4 +1,10 @@
-export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right'
+export type PopoverPlacement =
+  | 'top'
+  | 'bottom'
+  | 'bottom-start'
+  | 'bottom-end'
+  | 'left'
+  | 'right'
 
 export interface PopoverProps {
   placement?: PopoverPlacement
