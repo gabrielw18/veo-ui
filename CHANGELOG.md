@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0 — Charts (Chart.js)
+
+### Added
+
+- `VeoBarChart`, `VeoLineChart`, `VeoAreaChart` em `src/components/data/Chart/` — dados via props `labels` / `datasets` / `options`, cores resolvidas em runtime a partir de `--veo-chart-color-*`, `--veo-chart-grid` e `--veo-chart-text`; atualização ao mudar `data-theme` no `<html>`.
+- Stories `Data/Chart` (Bar / Line / Area).
+- Peer opcionais `chart.js` e `vue-chartjs` (`peerDependenciesMeta.optional`); o bundle da lib **não** inclui Chart.js (externos no Vite).
+
+### Notas para consumidores
+
+- Para usar gráficos: `pnpm add chart.js vue-chartjs` no app (versões compatíveis com as peers declaradas).
+
+## 0.2.1 — Tokens de superfície, Card/KpiCard/IconBox/Badge
+
+### Added
+
+- SCSS: tokens `--veo-radius-2xl`, `--veo-radius-3xl` (`$veo-radius-2xl` / `$veo-radius-3xl` com `!default`).
+- Tokens semânticos `--veo-card-accent-*`, `--veo-iconbox-grad-*`, `--veo-chart-*` e `--veo-color-border-focus` (referencia `var(--veo-brand-default)` no `:root`).
+- Mixins `accent-line`, `hover-glow`, `gradient-text`, `glass-surface` em `_mixins.scss`.
+- `VeoCard`: props opcionais `accent`, `variant` (`elevated` \| `glass` \| `outlined`), `glowOnHover`; loader com fundo derivado de `--veo-bg-surface`.
+- `VeoKpiCard`: `accent`, `glowOnHover`, `monoValue`, `iconGradient`; raio padrão `var(--veo-radius-2xl)`.
+- `VeoBadge`: variante `blue` (tom info).
+- `VeoIconBox`: prop `gradient` (`primary` \| `secondary` \| `tertiary` \| `quaternary`).
+
 ## 0.2.0 — Design system vertical-agnóstico
 
 ### Breaking changes

@@ -90,5 +90,11 @@ const classList = computed(() => [`-${props.variant}`, `-${props.size}`])
     border-color:     var(--veo-color-purple-600);
     background-color: var(--veo-transparent-purple);
   }
+
+  &.-blue {
+    color:            var(--veo-status-info);
+    border-color:     var(--veo-status-info);
+    background-color: var(--veo-status-info-bg);
+  }
 }
 </style>

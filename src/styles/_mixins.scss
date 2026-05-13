@@ -110,3 +110,46 @@ $breakpoints: (
   @if $level == 'lg'  { box-shadow: var(--veo-shadow-lg); }
   @if $level == 'xl'  { box-shadow: var(--veo-shadow-xl); }
 }
+
+// -----------------------------------------------------------------------------
+// Superfícies / acento (para cards, hero, etc.)
+// -----------------------------------------------------------------------------
+@mixin accent-line($gradient, $thickness: 2px) {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: $thickness;
+    background: $gradient;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+@mixin hover-glow($shadow) {
+  transition: box-shadow var(--veo-transition-normal);
+
+  &:hover {
+    box-shadow: $shadow, var(--veo-shadow-lg);
+  }
+}
+
+@mixin gradient-text($gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin glass-surface($surface-mix: 72%, $blur: 16px) {
+  background: color-mix(in srgb, var(--veo-bg-surface) $surface-mix, transparent);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid var(--veo-border-default);
+}

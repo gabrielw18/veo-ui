@@ -5,7 +5,9 @@ import { VeoSpinner } from '@/components/primitives/Spinner'
 
 import type { CardProps } from './Card.types'
 
-const props = defineProps<CardProps>()
+const props = withDefaults(defineProps<CardProps>(), {
+  variant: 'default',
+})
 
 const slots = defineSlots<{
   default?:        () => unknown
@@ -19,10 +21,13 @@ const hasHeader        = computed(() => !!(props.title || hasHeaderActions.value
 
 const classList = computed(() => [
   'veo-card',
-  props.loading     && '-loading',
-  props.noPadding   && '-no-padding',
-  props.transparent && '-transparent',
-  props.flat        && '-flat',
+  props.loading       && '-loading',
+  props.noPadding     && '-no-padding',
+  props.transparent   && '-transparent',
+  props.flat          && '-flat',
+  props.accent        && `-accent-${props.accent}`,
+  props.variant       && props.variant !== 'default' && `-variant-${props.variant}`,
+  props.glowOnHover   && '-glow-on-hover',
 ].filter(Boolean))
 </script>
 
@@ -68,7 +73,7 @@ const classList = computed(() => [
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: color-mix(in srgb, var(--veo-bg-surface) 65%, transparent);
     z-index: 1;
     border-radius: inherit;
   }
@@ -141,6 +146,41 @@ const classList = computed(() => [
 
   &.-loading {
     pointer-events: none;
+  }
+
+  &.-variant-elevated {
+    box-shadow: var(--veo-shadow-lg);
+  }
+
+  &.-variant-glass {
+    @include glass-surface(68%, 16px);
+  }
+
+  &.-variant-outlined {
+    border-width: 1px;
+    border-color: var(--veo-border-strong);
+  }
+
+  &.-accent-primary {
+    @include accent-line(var(--veo-card-accent-primary));
+  }
+
+  &.-accent-secondary {
+    @include accent-line(var(--veo-card-accent-secondary));
+  }
+
+  &.-accent-tertiary {
+    @include accent-line(var(--veo-card-accent-tertiary));
+  }
+
+  &.-accent-quaternary {
+    @include accent-line(var(--veo-card-accent-quaternary));
+  }
+
+  &.-glow-on-hover:hover:not(.-loading) {
+    box-shadow:
+      var(--veo-shadow-lg),
+      0 0 40px -12px color-mix(in srgb, var(--veo-brand-default) 38%, transparent);
   }
 }
 </style>

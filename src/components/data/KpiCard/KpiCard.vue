@@ -31,15 +31,23 @@ const changeLabel = computed(() => {
   const sign = props.change >= 0 ? '+' : ''
   return `${sign}${props.change}%`
 })
+
+const rootClass = computed(() => [
+  'veo-kpi-card',
+  props.accent        && `-accent-${props.accent}`,
+  props.glowOnHover   && '-glow-on-hover',
+  props.monoValue     && '-mono-value',
+].filter(Boolean))
 </script>
 
 <template>
-  <div class="veo-kpi-card">
+  <div :class="rootClass">
     <div class="veo-kpi-card__top">
       <VeoIconBox
         v-if="icon"
         :icon="icon"
         :variant="iconBoxVariant"
+        :gradient="iconGradient"
         weight="Bold"
       />
       <div v-else class="veo-kpi-card__icon-placeholder"></div>
@@ -76,7 +84,7 @@ const changeLabel = computed(() => {
   padding: var(--veo-space-5);
   background-color: var(--veo-bg-surface);
   border: 1px solid var(--veo-border-default);
-  border-radius: var(--veo-radius-md);
+  border-radius: var(--veo-radius-2xl);
 
   &__top {
     display: flex;
@@ -121,6 +129,34 @@ const changeLabel = computed(() => {
     font-family: var(--veo-font-mono);
     font-size: var(--veo-font-size-xs);
     color: var(--veo-text-disabled);
+  }
+
+  &.-mono-value .veo-kpi-card__value {
+    font-family: var(--veo-font-mono);
+    font-weight: var(--veo-font-weight-bold);
+    letter-spacing: var(--veo-letter-spacing-xs);
+  }
+
+  &.-accent-primary {
+    @include accent-line(var(--veo-card-accent-primary));
+  }
+
+  &.-accent-secondary {
+    @include accent-line(var(--veo-card-accent-secondary));
+  }
+
+  &.-accent-tertiary {
+    @include accent-line(var(--veo-card-accent-tertiary));
+  }
+
+  &.-accent-quaternary {
+    @include accent-line(var(--veo-card-accent-quaternary));
+  }
+
+  &.-glow-on-hover:hover {
+    box-shadow:
+      var(--veo-shadow-md),
+      0 0 36px -12px color-mix(in srgb, var(--veo-brand-default) 35%, transparent);
   }
 }
 </style>

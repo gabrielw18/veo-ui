@@ -1,3 +1,4 @@
+export * from './components/data/Chart'
 export * from './components/data/DataList'
 export * from './components/data/EmptyState'
 export * from './components/data/KpiCard'

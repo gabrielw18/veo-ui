@@ -15,6 +15,7 @@
 | SCSS | via `sass` | estilização exclusiva dos componentes |
 | Tailwind CSS | `^3.4` | apenas no playground/layout dev |
 | @solar-icons/vue | `latest` | biblioteca de ícones padrão |
+| chart.js + vue-chartjs | opcional (peers) | `VeoBarChart` / `VeoLineChart` / `VeoAreaChart` — o app instala quando usar gráficos |
 | ESLint | `^9` | flat config + typescript-eslint + eslint-plugin-vue + eslint-plugin-import |
 
 ---

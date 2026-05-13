@@ -10,7 +10,7 @@ const meta: Meta<typeof VeoBadge> = {
   parameters: {
     docs: {
       description: {
-        component: 'Small status indicator used to label items with a color-coded category or state. Supports 5 color variants, 3 sizes, and an optional bullet.',
+        component: 'Small status indicator used to label items with a color-coded category or state. Supports 6 color variants, 3 sizes, and an optional bullet.',
       },
     },
   },
@@ -18,7 +18,7 @@ const meta: Meta<typeof VeoBadge> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'green', 'yellow', 'red', 'purple'],
+      options: ['default', 'green', 'yellow', 'red', 'purple', 'blue'],
     },
     size: {
       control: 'radio',

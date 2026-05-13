@@ -1,3 +1,7 @@
+export type CardAccent = 'primary' | 'secondary' | 'tertiary' | 'quaternary'
+
+export type CardVariant = 'default' | 'elevated' | 'glass' | 'outlined'
+
 export interface CardProps {
   title?: string
   caption?: string
@@ -5,6 +9,9 @@ export interface CardProps {
   noPadding?: boolean
   transparent?: boolean
   flat?: boolean
+  accent?: CardAccent
+  variant?: CardVariant
+  glowOnHover?: boolean
 }
 
 export interface CardEmits {

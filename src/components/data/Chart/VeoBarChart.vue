@@ -1,0 +1,60 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { Bar } from 'vue-chartjs'
+import type { ChartData, ChartDataset, ChartOptions } from 'chart.js'
+
+import type { VeoChartBaseProps } from './Chart.types'
+import { applyThemedBarDatasets, defaultCartesianOptions, mergeChartOptions } from './chartTheme'
+import { ensureChartRegistered } from './chartRegister'
+import { useChartThemeTick } from './useChartThemeTick'
+
+ensureChartRegistered()
+
+const props = withDefaults(defineProps<VeoChartBaseProps<'bar'>>(), {
+  height: 240,
+})
+
+const themeTick = useChartThemeTick()
+
+const wrapperStyle = computed(() => ({
+  height: typeof props.height === 'number' ? `${props.height}px` : props.height,
+}))
+
+const chartData = computed<ChartData<'bar'>>(() => {
+  void themeTick.value
+  return {
+    labels:   props.labels,
+    datasets: applyThemedBarDatasets(props.datasets as ChartDataset<'bar'>[]),
+  }
+})
+
+const chartOptions = computed(() => {
+  void themeTick.value
+  const base = defaultCartesianOptions() as ChartOptions<'bar' | 'line'>
+  return mergeChartOptions(base, props.options as ChartOptions<'bar' | 'line'>) as ChartOptions<'bar'>
+})
+</script>
+
+<template>
+  <div
+    class="veo-chart veo-chart--bar"
+    :style="wrapperStyle"
+  >
+    <Bar
+      :data="chartData"
+      :options="chartOptions"
+    />
+  </div>
+</template>
+
+<style lang="scss">
+.veo-chart {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+
+  :deep(canvas) {
+    max-width: 100%;
+  }
+}
+</style>

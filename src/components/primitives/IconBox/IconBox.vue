@@ -11,7 +11,13 @@ const props = withDefaults(defineProps<IconBoxProps>(), {
   weight:  'Linear',
 })
 
-const classList     = computed(() => [`-${props.variant}`])
+const classList = computed(() => {
+  if (props.gradient) {
+    return ['-gradient', `-grad-${props.gradient}`]
+  }
+  return [`-${props.variant}`]
+})
+
 const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
 </script>
 
@@ -45,5 +51,29 @@ const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, 
   &.-red    { background-color: var(--veo-transparent-red);    color: var(--veo-status-error); }
   &.-purple { background-color: var(--veo-transparent-purple); color: var(--veo-color-purple-600); }
   &.-ghost  { color: var(--veo-text-secondary); }
+
+  &.-gradient {
+    border: 1px solid color-mix(in srgb, var(--veo-border-default) 80%, transparent);
+  }
+
+  &.-gradient.-grad-primary {
+    background: var(--veo-iconbox-grad-primary);
+    color: var(--veo-text-on-brand);
+  }
+
+  &.-gradient.-grad-secondary {
+    background: var(--veo-iconbox-grad-secondary);
+    color: var(--veo-text-on-brand);
+  }
+
+  &.-gradient.-grad-tertiary {
+    background: var(--veo-iconbox-grad-tertiary);
+    color: var(--veo-text-on-brand);
+  }
+
+  &.-gradient.-grad-quaternary {
+    background: var(--veo-iconbox-grad-quaternary);
+    color: var(--veo-text-on-brand);
+  }
 }
 </style>
