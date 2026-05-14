@@ -130,6 +130,8 @@ watch(
     flex-direction: column;
     width: 100%;
     max-height: calc(100vh - var(--veo-space-8));
+    min-height: 0;
+    overflow: hidden;
     @include elevation('lg');
   }
 
@@ -163,6 +165,8 @@ watch(
 
   &__body {
     flex: 1;
+    min-height: 0;
+    min-width: 0;
     padding: var(--veo-space-5);
     overflow-y: auto;
   }

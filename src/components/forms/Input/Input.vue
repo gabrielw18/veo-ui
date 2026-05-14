@@ -94,10 +94,13 @@ function onInput(event: Event) {
     border: 1px solid var(--veo-border-default);
     border-radius: var(--veo-radius-sm);
     background-color: var(--veo-bg-surface);
-    transition: border-color var(--veo-transition-fast);
+    transition:
+      border-color var(--veo-transition-fast),
+      box-shadow var(--veo-transition-fast);
 
     &:focus-within {
-      border-color: var(--veo-border-strong);
+      border-color: var(--veo-border-brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--veo-brand-default) 18%, transparent);
     }
   }
 
@@ -109,6 +112,11 @@ function onInput(event: Event) {
     background: transparent;
     @include text-body;
     color: var(--veo-text-primary);
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+    }
 
     &::placeholder {
       color: var(--veo-text-disabled);
@@ -135,6 +143,7 @@ function onInput(event: Event) {
 
       &:focus-within {
         border-color: var(--veo-status-error);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--veo-status-error) 18%, transparent);
       }
     }
 
@@ -153,6 +162,7 @@ function onInput(event: Event) {
 
       &:focus-within {
         border-color: var(--veo-status-success);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--veo-status-success) 18%, transparent);
       }
     }
 

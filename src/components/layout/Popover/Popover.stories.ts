@@ -8,7 +8,10 @@ const meta: Meta<typeof VeoPopover> = {
   title: 'Layout/Popover',
   component: VeoPopover,
   argTypes: {
-    placement:           { control: 'select', options: ['top', 'bottom', 'left', 'right'] },
+    placement:           {
+      control: 'select',
+      options: ['top', 'bottom', 'bottom-start', 'bottom-end', 'left', 'right'],
+    },
     offset:              { control: 'number' },
     closeOnClickOutside: { control: 'boolean' },
     disabled:            { control: 'boolean' },
@@ -60,6 +63,14 @@ export const AllPlacements: Story = {
         <VeoPopover placement="bottom">
           <VeoButton variant="secondary" label="Bottom" />
           <template #content><p style="margin:0;font-size:0.875rem">Popover bottom</p></template>
+        </VeoPopover>
+        <VeoPopover placement="bottom-start">
+          <VeoButton variant="secondary" label="Bottom start" />
+          <template #content><p style="margin:0;font-size:0.875rem">Popover bottom-start</p></template>
+        </VeoPopover>
+        <VeoPopover placement="bottom-end">
+          <VeoButton variant="secondary" label="Bottom end" />
+          <template #content><p style="margin:0;font-size:0.875rem">Popover bottom-end</p></template>
         </VeoPopover>
         <VeoPopover placement="left">
           <VeoButton variant="secondary" label="Left" />

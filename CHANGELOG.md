@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 — Drawer scroll em flex
+
+### Fixed
+
+- `VeoDrawer`: corpo rolável (`__body`) com `min-height: 0` e `min-width: 0` para o item flex encolher corretamente dentro do painel com `overflow: hidden`; painel com `min-height: 0` na cadeia flex. Corrige conteúdo “sumido” ou recortado em formulários longos (ex.: gestão de planos).
+- `VeoModal`: `__dialog` com `min-height: 0` e `overflow: hidden`; `__body` com `min-height: 0` e `min-width: 0` para o mesmo padrão de scroll em colunas flex.
+
 ## 0.3.1 — Layout shell e formulários
 
 ### Fixed
@@ -10,6 +17,7 @@
 - `VeoSelect`: espaçamento label/campo via token `var(--veo-space-1)` em vez de valor fixo.
 - `VeoCard`: cabeçalho exibido quando há apenas `caption` (sem repetir título vazio).
 - `VeoPopover`: posicionamentos `bottom-start` e `bottom-end` para painéis alinhados à borda do trigger (evita overflow horizontal no canto da viewport).
+- Stories `Layout/Popover`: `AllPlacements` e argTypes cobrem `bottom-start` / `bottom-end`.
 
 ## 0.3.0 — Charts (Chart.js)
 

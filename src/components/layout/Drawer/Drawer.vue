@@ -126,6 +126,7 @@ watch(
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    min-height: 0;
     @include elevation('xl');
 
     .veo-drawer.-right  > &,
@@ -202,6 +203,8 @@ watch(
 
   &__body {
     flex: 1;
+    min-height: 0;
+    min-width: 0;
     overflow-y: auto;
     padding: var(--veo-space-5);
   }
