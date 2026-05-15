@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { ref, watch, nextTick } from 'vue'
+import { onBeforeUnmount, ref, watch, nextTick } from 'vue'
 
 import { VeoButton } from '@/components/primitives/Button'
 import { useFocusTrap } from '@/composables/useFocusTrap'
+import { lockDocumentScroll, unlockDocumentScroll } from '@/composables/useScrollLock'
 
 import type { ModalEmits, ModalProps } from './Modal.types'
+
+defineOptions({
+  // Permite que `class` e demais atributos passados ao componente sejam aplicados
+  // ao `.veo-modal` real (filho do <Teleport>) em vez de gerar o warning Vue
+  // "Extraneous non-props attributes (class) ... renders fragment or teleport root nodes".
+  inheritAttrs: false,
+})
 
 const props = withDefaults(defineProps<ModalProps>(), {
   size: 'md',
@@ -15,6 +23,8 @@ const emit = defineEmits<ModalEmits>()
 const dialogRef = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 const { activate, deactivate } = useFocusTrap(dialogRef)
+
+let scrollLocked = false
 
 function close() {
   visible.value = false
@@ -39,25 +49,40 @@ watch(
     if (val) {
       visible.value = true
       emit('open')
+      if (!scrollLocked) {
+        lockDocumentScroll()
+        scrollLocked = true
+      }
       await nextTick()
       document.addEventListener('keydown', onKeydown)
-      document.body.style.overflow = 'hidden'
       activate()
     } else {
       document.removeEventListener('keydown', onKeydown)
-      document.body.style.overflow = ''
+      if (scrollLocked) {
+        unlockDocumentScroll()
+        scrollLocked = false
+      }
       close()
     }
   },
   { immediate: true },
 )
+
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown)
+  if (scrollLocked) {
+    unlockDocumentScroll()
+    scrollLocked = false
+  }
+})
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :defer="true">
     <Transition name="veo-modal">
       <div
         v-if="modelValue"
+        v-bind="$attrs"
         class="veo-modal"
         :class="[`-${size}`, scrollable && '-scrollable', !visible && '-hidden']"
         role="dialog"

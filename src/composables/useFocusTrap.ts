@@ -9,6 +9,8 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ')
 
+const FOCUS_OPTS: FocusOptions = { preventScroll: true }
+
 export function useFocusTrap(containerRef: Ref<HTMLElement | null>) {
   let previousFocus: HTMLElement | null = null
 
@@ -29,12 +31,12 @@ export function useFocusTrap(containerRef: Ref<HTMLElement | null>) {
     if (event.shiftKey) {
       if (document.activeElement === first) {
         event.preventDefault()
-        last.focus()
+        last.focus(FOCUS_OPTS)
       }
     } else {
       if (document.activeElement === last) {
         event.preventDefault()
-        first.focus()
+        first.focus(FOCUS_OPTS)
       }
     }
   }
@@ -45,13 +47,13 @@ export function useFocusTrap(containerRef: Ref<HTMLElement | null>) {
 
     requestAnimationFrame(() => {
       const focusable = getFocusable()
-      if (focusable.length) focusable[0].focus()
+      if (focusable.length) focusable[0].focus(FOCUS_OPTS)
     })
   }
 
   function deactivate() {
     document.removeEventListener('keydown', trap)
-    previousFocus?.focus()
+    previousFocus?.focus(FOCUS_OPTS)
     previousFocus = null
   }
 

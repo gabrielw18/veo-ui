@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { ref, watch, nextTick } from 'vue'
+import { onBeforeUnmount, ref, watch, nextTick } from 'vue'
 
 import { VeoButton } from '@/components/primitives/Button'
 import { useFocusTrap } from '@/composables/useFocusTrap'
+import { lockDocumentScroll, unlockDocumentScroll } from '@/composables/useScrollLock'
 
 import type { DrawerEmits, DrawerProps } from './Drawer.types'
+
+defineOptions({
+  // Permite que `class` e demais atributos passados ao componente sejam aplicados
+  // ao `.veo-drawer` real (filho do <Teleport>) em vez de gerar o warning Vue
+  // "Extraneous non-props attributes (class) ... renders fragment or teleport root nodes".
+  inheritAttrs: false,
+})
 
 const props = withDefaults(defineProps<DrawerProps>(), {
   placement: 'right',
@@ -16,11 +24,12 @@ const emit = defineEmits<DrawerEmits>()
 const panelRef = ref<HTMLElement | null>(null)
 const { activate, deactivate } = useFocusTrap(panelRef)
 
+let scrollLocked = false
+
 function close() {
   emit('update:modelValue', false)
   emit('close')
   deactivate()
-  document.body.style.overflow = ''
 }
 
 function onBackdropClick() {
@@ -36,24 +45,39 @@ watch(
   async (val) => {
     if (val) {
       emit('open')
+      if (!scrollLocked) {
+        lockDocumentScroll()
+        scrollLocked = true
+      }
       await nextTick()
       document.addEventListener('keydown', onKeydown)
-      document.body.style.overflow = 'hidden'
       activate()
     } else {
       document.removeEventListener('keydown', onKeydown)
-      document.body.style.overflow = ''
+      if (scrollLocked) {
+        unlockDocumentScroll()
+        scrollLocked = false
+      }
     }
   },
   { immediate: true },
 )
+
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown)
+  if (scrollLocked) {
+    unlockDocumentScroll()
+    scrollLocked = false
+  }
+})
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :defer="true">
     <Transition :name="`veo-drawer-${placement}`">
       <div
         v-if="modelValue"
+        v-bind="$attrs"
         class="veo-drawer"
         :class="[`-${placement}`, `-${size}`]"
         role="dialog"
@@ -97,6 +121,9 @@ watch(
   inset: 0;
   z-index: 1000;
   display: flex;
+  isolation: isolate;
+  /* Clip slide animations at the viewport. */
+  overflow: hidden;
 
   &.-right  { justify-content: flex-end; }
   &.-left   { justify-content: flex-start; }
@@ -125,8 +152,10 @@ watch(
     border: 1px solid var(--veo-border-default);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     min-height: 0;
+    /* Single scrollport: __body scrolls; panel clips (clip forbids stray scrollTop on the panel). */
+    overflow: hidden;
+    overflow: clip;
     @include elevation('xl');
 
     .veo-drawer.-right  > &,
@@ -206,6 +235,7 @@ watch(
     min-height: 0;
     min-width: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--veo-space-5);
   }
 

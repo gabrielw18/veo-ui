@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.6 — VeoDrawer/VeoModal: Teleport `defer` + `inheritAttrs: false`
+
+### Fixed
+
+- `VeoDrawer` `__panel`: `overflow: clip` após `overflow: hidden` (fallback). O painel não deve ser scrollport; `scrollIntoView` em conteúdo do `__body` podia definir `scrollTop` no painel e deslocar o header. `clip` impede esse scroll acidental em browsers que suportam.
+
+- `VeoDrawer` e `VeoModal`: `<Teleport to="body">` agora usa `defer: true` (Vue 3.5+). Em alguns cenários — sobretudo viewport mobile com dois `<VeoDrawer>` montados em simultâneo no mesmo template (ex.: drawer de navegação `v-else` + drawer de feature aberto pelo `RouterView`) — o `<Teleport>` mostrava o `.veo-drawer` *inline* no parent original em vez de mover para `body`. Resultado visível: o painel aparecia sem backdrop, “dentro” da página, sobre o conteúdo. Com `defer`, o teleport resolve o target depois do tick de mount, evitando o race condition.
+- `VeoDrawer` e `VeoModal`: `defineOptions({ inheritAttrs: false })` + `v-bind="$attrs"` na raiz `.veo-drawer` / `.veo-modal`. Elimina o warning Vue *“Extraneous non-props attributes (class) … renders fragment or teleport root nodes”* e faz com que `class`, `id`, `data-*` etc. passados ao componente apliquem-se ao nó real (necessário para seletores `:deep(.spy-x .veo-drawer__panel)` em apps consumidoras).
+
+## 0.3.5 — VeoDrawer/VeoModal: focus sem scroll + scroll lock partilhado
+
+### Fixed
+
+- `useFocusTrap`: `focus()` (auto-foco inicial, trap por Tab/Shift+Tab e restore do foco anterior) agora usa `{ preventScroll: true }`. Sem isso, ao abrir um drawer/modal o browser scrollava o ancestral rolável mais próximo (ex.: `<main scrollable>` da aplicação), provocando “conteúdo vazio / a subir” e header recortado. **Esta era a causa-raiz do bug do drawer de planos.**
+- Novo `composables/useScrollLock` partilhado por `VeoDrawer` e `VeoModal`: contador para múltiplos consumidores aninhados, restauro exato de `overflow` em `<html>` e `<body>`, e compensação de `padding-right` para evitar layout shift quando a barra de rolagem desaparece.
+- `VeoModal`: deixou de pisar diretamente em `document.body.style.overflow`; usa o novo lock partilhado e limpa estado em `onBeforeUnmount`.
+- `VeoDrawer`: adicionado `isolation: isolate` à raiz para garantir stacking context independente.
+
+## 0.3.4 — VeoDrawer scroll + lock do documento (substituído por 0.3.5)
+
+### Fixed
+
+- `VeoDrawer`: `overflow: hidden` de volta em `__panel` (scroll único em `__body` com `min-height: 0` + `overscroll-behavior: contain`).
+
+## 0.3.3 — VeoDrawer overflow no painel
+
+### Fixed
+
+- `VeoDrawer`: removido `overflow: hidden` de `__panel` — o recorte da animação e do overlay fica na raíz `.veo-drawer` (`overflow: hidden` + `inset: 0`); o scroll vertical continua apenas em `__body` (`overflow-y: auto` + `min-height: 0`). Evita formulários “vazios” / conteúdo recortado em painéis altos (ex.: gestão de planos).
+
 ## 0.3.2 — Drawer scroll em flex
 
 ### Fixed
