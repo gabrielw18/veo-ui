@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch, nextTick } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import { VeoButton } from '@/components/primitives/Button'
+import { VeoSpinner } from '@/components/primitives/Spinner'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { lockDocumentScroll, unlockDocumentScroll } from '@/composables/useScrollLock'
 
@@ -15,13 +16,20 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<ModalProps>(), {
-  size: 'md',
+  size:    'md',
+  loading: false,
 })
+
+const dialogClassList = computed(() => [
+  'veo-modal__dialog',
+  props.loading && '-loading',
+].filter(Boolean))
 
 const emit = defineEmits<ModalEmits>()
 
-const dialogRef = ref<HTMLElement | null>(null)
-const visible   = ref(false)
+const dialogRef          = ref<HTMLElement | null>(null)
+const loadingOverlayRef  = ref<HTMLElement | null>(null)
+const visible            = ref(false)
 const { activate, deactivate } = useFocusTrap(dialogRef)
 
 let scrollLocked = false
@@ -36,11 +44,13 @@ function close() {
 }
 
 function onBackdropClick() {
-  if (!props.noCloseOnBackdrop) close()
+  if (props.loading || props.noCloseOnBackdrop) return
+  close()
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && !props.noCloseOnEsc) close()
+  if (e.key !== 'Escape' || props.loading || props.noCloseOnEsc) return
+  close()
 }
 
 watch(
@@ -75,6 +85,26 @@ onBeforeUnmount(() => {
     scrollLocked = false
   }
 })
+
+watch(
+  () => props.loading,
+  async (isLoading, wasLoading) => {
+    if (!props.modelValue) return
+    await nextTick()
+    if (isLoading) {
+      loadingOverlayRef.value?.focus({ preventScroll: true })
+    } else if (wasLoading) {
+      requestAnimationFrame(() => {
+        const panel = dialogRef.value
+        if (!panel) return
+        const first = panel.querySelector<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        )
+        first?.focus({ preventScroll: true })
+      })
+    }
+  },
+)
 </script>
 
 <template>
@@ -88,32 +118,47 @@ onBeforeUnmount(() => {
         role="dialog"
         aria-modal="true"
         :aria-labelledby="title ? 'veo-modal-title' : undefined"
+        :aria-busy="loading || undefined"
       >
         <div class="veo-modal__backdrop" @click="onBackdropClick"></div>
 
-        <div ref="dialogRef" class="veo-modal__dialog">
-          <header v-if="!hideHeader" class="veo-modal__header">
-            <div class="veo-modal__header-text">
-              <h2 v-if="title" id="veo-modal-title" class="veo-modal__title">{{ title }}</h2>
-              <p v-if="caption" class="veo-modal__caption">{{ caption }}</p>
-            </div>
-            <VeoButton
-              v-if="!hideClose"
-              variant="ghost"
-              size="sm"
-              leading-icon="CloseCircle"
-              aria-label="Fechar modal"
-              @click="close"
-            />
-          </header>
+        <div ref="dialogRef" :class="dialogClassList">
+          <div class="veo-modal__inner" :inert="loading">
+            <header v-if="!hideHeader" class="veo-modal__header">
+              <div class="veo-modal__header-text">
+                <h2 v-if="title" id="veo-modal-title" class="veo-modal__title">{{ title }}</h2>
+                <p v-if="caption" class="veo-modal__caption">{{ caption }}</p>
+              </div>
+              <VeoButton
+                v-if="!hideClose"
+                variant="ghost"
+                size="sm"
+                leading-icon="CloseCircle"
+                aria-label="Fechar modal"
+                :disabled="loading"
+                @click="close"
+              />
+            </header>
 
-          <div class="veo-modal__body">
-            <slot></slot>
+            <div class="veo-modal__body">
+              <slot></slot>
+            </div>
+
+            <footer v-if="$slots.footer" class="veo-modal__footer">
+              <slot name="footer"></slot>
+            </footer>
           </div>
 
-          <footer v-if="$slots.footer" class="veo-modal__footer">
-            <slot name="footer"></slot>
-          </footer>
+          <div
+            v-if="loading"
+            ref="loadingOverlayRef"
+            class="veo-modal__loading-overlay"
+            tabindex="0"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <VeoSpinner size="lg" variant="default" />
+          </div>
         </div>
       </div>
     </Transition>
@@ -158,6 +203,25 @@ onBeforeUnmount(() => {
     min-height: 0;
     overflow: hidden;
     @include elevation('lg');
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  &__loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--veo-bg-surface) 70%, transparent);
+    outline: none;
   }
 
   &__header {

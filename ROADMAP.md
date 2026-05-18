@@ -10,7 +10,7 @@
 |--------|-----------|---------|
 | ✅ | VeoIcon | `src/components/primitives/Icon/Icon.vue` |
 | ✅ | VeoBadge | `src/components/primitives/Badge/Badge.vue` |
-| ✅ | VeoInput | `src/components/primitives/Input/Input.vue` |
+| ✅ | VeoInput | `src/components/forms/Input/Input.vue` |
 | ✅ | VeoAvatar | `src/components/primitives/Avatar/Avatar.vue` |
 | ✅ | VeoMenuSection | `src/components/ui/MenuSection/MenuSection.vue` |
 | ✅ | VeoMenuItem | `src/components/ui/MenuItem/MenuItem.vue` |

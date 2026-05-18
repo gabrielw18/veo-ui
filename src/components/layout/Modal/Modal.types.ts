@@ -10,6 +10,8 @@ export interface ModalProps {
   noCloseOnBackdrop?: boolean
   noCloseOnEsc?: boolean
   scrollable?: boolean
+  /** Bloqueia fechar (ESC, backdrop, botão X) e mostra overlay com spinner. */
+  loading?: boolean
 }
 
 export interface ModalEmits {

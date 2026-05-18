@@ -312,6 +312,9 @@ $veo-font-stack-mono:  'Courier New', Courier, monospace                        
   --veo-transition-normal: 250ms ease;
   --veo-transition-slow:   400ms ease;
 
+  // Duração para keyframes (não reutilizar --veo-transition-* em `animation`: inclui easing e quebra o shorthand)
+  --veo-animation-spin-duration: 400ms;
+
   // — Layout (larguras máximas de contêiner — alinhadas aos breakpoints)
   --veo-layout-max-width-sm:  40rem;
   --veo-layout-max-width-md:  48rem;

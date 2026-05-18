@@ -1,7 +1,12 @@
+import type { FactoryOpts } from 'imask'
+
 export type InputState = 'default' | 'error' | 'success'
 
+/** Which IMask value is exposed via `v-model` when `mask` is set. */
+export type InputMaskModel = 'masked' | 'unmasked' | 'typed'
+
 export interface InputProps {
-  modelValue?: string
+  modelValue?: string | number | null
   label?: string
   placeholder?: string
   helperText?: string
@@ -11,8 +16,12 @@ export interface InputProps {
   id?: string
   trailingIcon?: string
   showHelperText?: boolean
+  /** IMask factory options (`mask`, `lazy`, `blocks`, …). When set, the field uses vue-imask. */
+  mask?: FactoryOpts
+  /** Controls what IMask exposes through `modelValue` when `mask` is set. Default `masked`. */
+  maskModel?: InputMaskModel
 }
 
 export interface InputEmits {
-  (e: 'update:modelValue', value: string): void
+  (e: 'update:modelValue', value: string | number): void
 }

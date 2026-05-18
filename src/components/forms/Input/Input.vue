@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, useAttrs, useId } from 'vue'
+
+import { IMaskComponent } from 'vue-imask'
 
 import { VeoIcon } from '@/components/primitives/Icon'
 
@@ -11,9 +13,11 @@ const props = withDefaults(defineProps<InputProps>(), {
   state:          'default',
   type:           'text',
   showHelperText: true,
+  maskModel:      'masked',
 })
 
 const emit = defineEmits<InputEmits>()
+const attrs = useAttrs()
 
 const autoId = useId()
 const inputId = computed(() => props.id ?? autoId)
@@ -24,7 +28,52 @@ const classList = computed(() => [
   props.disabled && '-disabled',
 ].filter(Boolean))
 
-function onInput(event: Event) {
+const hasMask = computed(() => {
+  const m = props.mask?.mask
+  return !(m === undefined || m === '')
+})
+
+function stringifyModel(value: InputProps['modelValue']): string {
+  if (value === undefined || value === null) return ''
+  return String(value)
+}
+
+const imaskBindings = computed(() => {
+  const maskOpts = props.mask ?? {}
+
+  switch (props.maskModel) {
+    case 'unmasked':
+      return {
+        ...maskOpts,
+        unmasked: stringifyModel(props.modelValue),
+        'onUpdate:unmasked': (value: string) => emit('update:modelValue', value),
+      }
+    case 'typed':
+      return {
+        ...maskOpts,
+        typed: props.modelValue ?? '',
+        'onUpdate:typed': (value: string | number) => emit('update:modelValue', value),
+      }
+    default:
+      return {
+        ...maskOpts,
+        modelValue: stringifyModel(props.modelValue),
+        'onUpdate:modelValue': (value: string) => emit('update:modelValue', value),
+      }
+  }
+})
+
+const imaskAttrs = computed(() => ({
+  ...attrs,
+  ...imaskBindings.value,
+  id:          inputId.value,
+  type:        props.type,
+  placeholder: props.placeholder,
+  disabled:    props.disabled,
+  class:       ['veo-input__field', attrs.class].flat().filter(Boolean),
+}))
+
+function onNativeInput(event: Event) {
   emit('update:modelValue', (event.target as HTMLInputElement).value)
 }
 </script>
@@ -40,15 +89,21 @@ function onInput(event: Event) {
     </label>
 
     <div class="veo-input__wrapper">
+      <IMaskComponent
+        v-if="hasMask"
+        v-bind="imaskAttrs"
+      />
+
       <input
+        v-else
         :id="inputId"
         class="veo-input__field"
         :type="type"
         :placeholder="placeholder"
-        :value="modelValue"
+        :value="stringifyModel(modelValue)"
         :disabled="disabled"
         v-bind="$attrs"
-        @input="onInput"
+        @input="onNativeInput"
       />
 
       <span

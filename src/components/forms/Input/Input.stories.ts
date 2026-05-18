@@ -1,3 +1,5 @@
+import { ref } from 'vue'
+
 import { VeoInput } from '.'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
@@ -9,7 +11,8 @@ const meta: Meta<typeof VeoInput> = {
   parameters: {
     docs: {
       description: {
-        component: 'Text input field with label, helper text, optional trailing icon, and validation states (default, error, success, disabled).',
+        component:
+          'Text input with label, helper text, optional trailing icon, validation states (default, error, success, disabled). Optional IMask via `mask` (vue-imask); otherwise a native `<input>`.',
       },
     },
   },
@@ -27,6 +30,11 @@ const meta: Meta<typeof VeoInput> = {
       control: 'select',
       options: ['text', 'email', 'password', 'number', 'search', 'tel', 'url'],
     },
+    maskModel: {
+      control: 'select',
+      options: ['masked', 'unmasked', 'typed'],
+    },
+    mask: { control: 'object' },
     label: { control: 'text' },
     placeholder: { control: 'text' },
     helperText: { control: 'text' },
@@ -44,6 +52,7 @@ const meta: Meta<typeof VeoInput> = {
     trailingIcon: 'Eye',
     disabled: false,
     showHelperText: true,
+    maskModel: 'masked',
   },
 }
 
@@ -122,4 +131,27 @@ export const Disabled: Story = {
   args: {
     disabled: true,
   },
+}
+
+export const WithPatternMask: Story = {
+  render: () => ({
+    components: { VeoInput },
+    setup() {
+      const value = ref('')
+      const mask = { mask: '0000 0000 0000 0000', lazy: true }
+      return { value, mask }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <VeoInput
+          v-model="value"
+          label="Card number"
+          :mask="mask"
+          placeholder="0000 0000 0000 0000"
+          mask-model="masked"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">modelValue: {{ value }}</p>
+      </div>
+    `,
+  }),
 }

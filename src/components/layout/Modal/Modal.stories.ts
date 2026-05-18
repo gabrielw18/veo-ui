@@ -27,6 +27,7 @@ const meta: Meta<typeof VeoModal> = {
     noCloseOnBackdrop: { control: 'boolean' },
     noCloseOnEsc:      { control: 'boolean' },
     scrollable:        { control: 'boolean' },
+    loading:           { control: 'boolean' },
   },
 
   args: {
@@ -79,6 +80,36 @@ export const AllSizes: Story = {
           <p style="margin: 0; color: var(--veo-text-secondary);">Conteúdo aqui.</p>
           <template #footer>
             <VeoButton label="Fechar" variant="secondary" @click="open = false" />
+          </template>
+        </VeoModal>
+      </div>
+    `,
+  }),
+}
+
+export const Loading: Story = {
+  args: {
+    title:   'Processando',
+    caption: 'Aguarde enquanto concluímos a operação.',
+  },
+  render: (args) => ({
+    components: { VeoModal, VeoButton },
+    setup() {
+      const open = ref(true)
+      const busy = ref(true)
+      function finish() {
+        busy.value = false
+      }
+      return { args, open, busy, finish }
+    },
+    template: `
+      <div>
+        <VeoButton label="Abrir de novo" variant="secondary" @click="open = true" />
+        <VeoModal v-bind="args" v-model="open" :loading="busy">
+          <p style="margin: 0; color: var(--veo-text-secondary);">O overlay bloqueia interação até <code>loading</code> ser falso.</p>
+          <template #footer>
+            <VeoButton label="Fechar" variant="secondary" :disabled="busy" @click="open = false" />
+            <VeoButton label="Simular fim" variant="secondary" @click="finish" />
           </template>
         </VeoModal>
       </div>

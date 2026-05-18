@@ -11,6 +11,8 @@ export interface ListingCardProps {
   title: string
   image?: string
   imageAlt?: string
+  /** When true, hides the media thumbnail area entirely. Status badge moves to the card body. */
+  hideMedia?: boolean
   price?: string
   status?: ListingStatus
   statusLabel?: string

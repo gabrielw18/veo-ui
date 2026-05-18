@@ -10,6 +10,7 @@ import type { ListingCardEmits, ListingCardProps, ListingStatus } from './Listin
 const props = withDefaults(defineProps<ListingCardProps>(), {
   loading:          false,
   selected:         false,
+  hideMedia:        false,
   editAriaLabel:    'Edit item',
   deleteAriaLabel:  'Delete item',
 })
@@ -53,14 +54,17 @@ function onKeydown(e: KeyboardEvent) {
 <template>
   <article
     class="veo-listing-card"
-    :class="[selected && '-selected', loading && '-loading']"
+    :class="[selected && '-selected', loading && '-loading', hideMedia && '-no-media']"
     role="button"
     tabindex="0"
     :aria-busy="loading || undefined"
     @click="!loading && emit('click', id)"
     @keydown="!loading && onKeydown($event)"
   >
-    <div class="veo-listing-card__thumb">
+    <div
+      v-if="!hideMedia"
+      class="veo-listing-card__thumb"
+    >
       <slot name="media">
         <img
           v-if="image"
@@ -77,7 +81,10 @@ function onKeydown(e: KeyboardEvent) {
         />
       </slot>
 
-      <div v-if="$slots.badge || statusInfo" class="veo-listing-card__status">
+      <div
+        v-if="$slots.badge || statusInfo"
+        class="veo-listing-card__status"
+      >
         <slot name="badge">
           <VeoBadge
             v-if="statusInfo"
@@ -90,6 +97,20 @@ function onKeydown(e: KeyboardEvent) {
     </div>
 
     <div class="veo-listing-card__body">
+      <div
+        v-if="hideMedia && ($slots.badge || statusInfo)"
+        class="veo-listing-card__status-inline"
+      >
+        <slot name="badge">
+          <VeoBadge
+            v-if="statusInfo"
+            :label="statusInfo.label"
+            :variant="statusInfo.variant"
+            size="sm"
+          />
+        </slot>
+      </div>
+
       <p class="veo-listing-card__title">{{ title }}</p>
 
       <div v-if="$slots.meta || (detailLines && detailLines.length)" class="veo-listing-card__meta">
@@ -235,6 +256,11 @@ function onKeydown(e: KeyboardEvent) {
     line-height: 1;
   }
 
+  &__status-inline {
+    display: flex;
+    margin-bottom: var(--veo-space-2);
+  }
+
   &__actions {
     position: absolute;
     top: var(--veo-space-2);
@@ -251,6 +277,15 @@ function onKeydown(e: KeyboardEvent) {
     .veo-button {
       min-width: var(--veo-space-10);
       min-height: var(--veo-space-10);
+    }
+  }
+
+  &.-no-media {
+    .veo-listing-card__actions {
+      top: auto;
+      bottom: var(--veo-space-2);
+      left: auto;
+      right: var(--veo-space-2);
     }
   }
 }

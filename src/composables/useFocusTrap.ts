@@ -16,7 +16,12 @@ export function useFocusTrap(containerRef: Ref<HTMLElement | null>) {
 
   function getFocusable(): HTMLElement[] {
     if (!containerRef.value) return []
-    return Array.from(containerRef.value.querySelectorAll<HTMLElement>(FOCUSABLE))
+    const root = containerRef.value
+    return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => {
+      const inertHost = el.closest('[inert]')
+      if (!inertHost) return true
+      return !root.contains(inertHost)
+    })
   }
 
   function trap(event: KeyboardEvent) {

@@ -16,7 +16,9 @@
 | Tailwind CSS | `^3.4` | apenas no playground/layout dev |
 | @solar-icons/vue | `latest` | biblioteca de ícones padrão |
 | chart.js + vue-chartjs | opcional (peers) | `VeoBarChart` / `VeoLineChart` / `VeoAreaChart` — o app instala quando usar gráficos |
+| imask + vue-imask | `^7.6` (deps do pacote) | `VeoInput`: máscara opcional via prop `mask` (`FactoryOpts`); ver [guia IMask](https://imask.js.org/guide.html) |
 | ESLint | `^9` | flat config + typescript-eslint + eslint-plugin-vue + eslint-plugin-import |
+| Vitest + `@vitest/browser-playwright` | `^4` | `npm run test` — testes Storybook no browser; na primeira máquina rode `npx playwright install` |
 
 ---
 
@@ -31,11 +33,17 @@ API pública (`src/index.ts`), valores default de props e stories principais sã
 ```
 src/
 ├── components/
-│   ├── primitives/     ← átomos: Button, Badge, Input, Icon, IconBox, Avatar…
+│   ├── primitives/     ← átomos: Button, Badge, Icon, IconBox, Avatar…
 │   │   └── Button/
 │   │       ├── Button.vue        ← script + template + <style lang="scss">
 │   │       ├── Button.types.ts   ← tipos locais do componente
 │   │       └── index.ts          ← re-export público
+│   ├── forms/          ← campos de formulário: Input (`mask` / `maskModel` opcionais, vue-imask)
+│   │   └── Input/
+│   │       ├── Input.vue
+│   │       ├── Input.types.ts
+│   │       ├── Input.stories.ts
+│   │       └── index.ts
 │   ├── ui/             ← componentes de interface: MenuItem, Dropdown, Tooltip…
 │   │   └── MenuItem/
 │   │       ├── MenuItem.vue
@@ -63,7 +71,15 @@ src/
     └── globals.scss      ← reset + @tailwind (só importado em main.ts)
 ```
 
+### VeoInput e IMask
+
+- Sem `mask`: renderiza `<input>` nativo.
+- Com `mask`: passa um `FactoryOpts` do pacote [`imask`](https://imask.js.org/guide.html) (ex.: `{ mask: '(00) 00000-0000', lazy: true }`); por baixo usa `vue-imask` (`IMaskComponent`).
+- `maskModel` (`'masked'` \| `'unmasked'` \| `'typed'`, default `masked`): define o que o `v-model` reflete quando há máscara.
+- Story **`WithPatternMask`** documenta um exemplo no Storybook.
+
 ---
+
 
 ## Regra de comentários
 

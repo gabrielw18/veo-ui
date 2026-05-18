@@ -30,7 +30,10 @@ const classList = computed(() => [
   border-color: currentColor;
   border-right-color: transparent;
   border-radius: var(--veo-radius-full);
-  animation: veo-spin var(--veo-transition-slow) linear infinite;
+  animation-name: veo-spin;
+  animation-duration: var(--veo-animation-spin-duration);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
   flex-shrink: 0;
   aspect-ratio: 1;
 

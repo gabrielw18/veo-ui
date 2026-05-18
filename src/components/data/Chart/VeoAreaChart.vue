@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+
 import { Line } from 'vue-chartjs'
-import type { ChartData, ChartDataset, ChartOptions } from 'chart.js'
+
+import { ensureChartRegistered } from './chartRegister'
+import { applyThemedLineDatasets, defaultCartesianOptions, mergeChartOptions } from './chartTheme'
+import { useChartThemeTick } from './useChartThemeTick'
 
 import type { VeoChartBaseProps } from './Chart.types'
-import { applyThemedLineDatasets, defaultCartesianOptions, mergeChartOptions } from './chartTheme'
-import { ensureChartRegistered } from './chartRegister'
-import { useChartThemeTick } from './useChartThemeTick'
+import type { ChartData, ChartDataset, ChartOptions } from 'chart.js'
 
 ensureChartRegistered()
 
