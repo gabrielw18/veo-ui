@@ -1,9 +1,4 @@
-import type { FactoryOpts } from 'imask'
-
 export type InputState = 'default' | 'error' | 'success'
-
-/** Which IMask value is exposed via `v-model` when `mask` is set. */
-export type InputMaskModel = 'masked' | 'unmasked' | 'typed'
 
 export interface InputProps {
   modelValue?: string | number | null
@@ -16,10 +11,30 @@ export interface InputProps {
   id?: string
   trailingIcon?: string
   showHelperText?: boolean
-  /** IMask factory options (`mask`, `lazy`, `blocks`, …). When set, the field uses vue-imask. */
-  mask?: FactoryOpts
-  /** Controls what IMask exposes through `modelValue` when `mask` is set. Default `masked`. */
-  maskModel?: InputMaskModel
+  /**
+   * Maska pattern string or array of patterns.
+   * Tokens: `#` = digit · `@` = letter · `*` = alphanumeric.
+   * Literals (dots, dashes, slashes…) are inserted automatically.
+   *
+   * Examples:
+   * - CPF: `'###.###.###-##'`
+   * - CNPJ: `'##.###.###/####-##'`
+   * - Phone: `['(##) ####-####', '(##) #####-####']`
+   * - CEP: `'#####-###'`
+   */
+  mask?: string | string[]
+  /**
+   * When `true` (requires `mask`), v-model stores the **unmasked** value
+   * (only the characters matching the mask tokens, e.g. raw digits for `#`).
+   * Default `false` → v-model stores the fully masked string.
+   */
+  unmasked?: boolean
+  /**
+   * ATM-style BRL currency input. Digits fill right-to-left automatically:
+   * typing `9999` shows `99,99`.
+   * v-model emits centavos as a **number** (e.g. `9999` = R$ 99,99).
+   */
+  currency?: boolean
 }
 
 export interface InputEmits {

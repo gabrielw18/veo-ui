@@ -12,7 +12,9 @@ const meta: Meta<typeof VeoInput> = {
     docs: {
       description: {
         component:
-          'Text input with label, helper text, optional trailing icon, validation states (default, error, success, disabled). Optional IMask via `mask` (vue-imask); otherwise a native `<input>`.',
+          'Text input with label, helper text, optional trailing icon and validation states. '
+          + 'Supports pattern masks via **maska** (`mask` prop, tokens: `#` digit · `@` letter · `*` any) '
+          + 'and an ATM-style BRL currency input (`currency` prop).',
       },
     },
   },
@@ -30,11 +32,9 @@ const meta: Meta<typeof VeoInput> = {
       control: 'select',
       options: ['text', 'email', 'password', 'number', 'search', 'tel', 'url'],
     },
-    maskModel: {
-      control: 'select',
-      options: ['masked', 'unmasked', 'typed'],
-    },
-    mask: { control: 'object' },
+    mask: { control: 'text' },
+    unmasked: { control: 'boolean' },
+    currency: { control: 'boolean' },
     label: { control: 'text' },
     placeholder: { control: 'text' },
     helperText: { control: 'text' },
@@ -52,7 +52,8 @@ const meta: Meta<typeof VeoInput> = {
     trailingIcon: 'Eye',
     disabled: false,
     showHelperText: true,
-    maskModel: 'masked',
+    currency: false,
+    unmasked: false,
   },
 }
 
@@ -137,20 +138,70 @@ export const WithPatternMask: Story = {
   render: () => ({
     components: { VeoInput },
     setup() {
-      const value = ref('')
-      const mask = { mask: '0000 0000 0000 0000', lazy: true }
-      return { value, mask }
+      const cpf = ref('')
+      const phone = ref('')
+      const cardNumber = ref('')
+      return { cpf, phone, cardNumber }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <VeoInput
+          v-model="cpf"
+          label="CPF (unmasked model)"
+          mask="###.###.###-##"
+          placeholder="000.000.000-00"
+          unmasked
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue (digits only): {{ cpf }}
+        </p>
+
+        <VeoInput
+          v-model="phone"
+          label="Telefone (unmasked model)"
+          :mask="['(##) ####-####', '(##) #####-####']"
+          placeholder="(00) 00000-0000"
+          unmasked
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue (digits only): {{ phone }}
+        </p>
+
+        <VeoInput
+          v-model="cardNumber"
+          label="Card number (masked model)"
+          mask="#### #### #### ####"
+          placeholder="0000 0000 0000 0000"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue (masked): {{ cardNumber }}
+        </p>
+      </div>
+    `,
+  }),
+}
+
+export const WithCurrencyMask: Story = {
+  render: () => ({
+    components: { VeoInput },
+    setup() {
+      const price = ref(0)
+      return { price }
     },
     template: `
       <div style="display: flex; flex-direction: column; gap: 0.5rem;">
         <VeoInput
-          v-model="value"
-          label="Card number"
-          :mask="mask"
-          placeholder="0000 0000 0000 0000"
-          mask-model="masked"
+          v-model="price"
+          label="Preço (R$)"
+          currency
+          placeholder="0,00"
         />
-        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">modelValue: {{ value }}</p>
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue (centavos): {{ price }}
+        </p>
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          Em reais: R$ {{ (price / 100).toFixed(2) }}
+        </p>
       </div>
     `,
   }),

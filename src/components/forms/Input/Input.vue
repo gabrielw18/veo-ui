@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, useAttrs, useId } from 'vue'
+import { computed, useId } from 'vue'
 
-import { IMaskComponent } from 'vue-imask'
+import { Mask } from 'maska'
+import { vMaska } from 'maska/vue'
 
 import { VeoIcon } from '@/components/primitives/Icon'
 
+import type { MaskaDetail, MaskOptions } from 'maska'
 import type { InputEmits, InputProps } from './Input.types'
 
 defineOptions({ inheritAttrs: false })
@@ -13,11 +15,9 @@ const props = withDefaults(defineProps<InputProps>(), {
   state:          'default',
   type:           'text',
   showHelperText: true,
-  maskModel:      'masked',
 })
 
 const emit = defineEmits<InputEmits>()
-const attrs = useAttrs()
 
 const autoId = useId()
 const inputId = computed(() => props.id ?? autoId)
@@ -28,53 +28,68 @@ const classList = computed(() => [
   props.disabled && '-disabled',
 ].filter(Boolean))
 
-const hasMask = computed(() => {
-  const m = props.mask?.mask
-  return !(m === undefined || m === '')
-})
-
-function stringifyModel(value: InputProps['modelValue']): string {
-  if (value === undefined || value === null) return ''
-  return String(value)
+function stringify(value: InputProps['modelValue']): string {
+  return value == null ? '' : String(value)
 }
 
-const imaskBindings = computed(() => {
-  const maskOpts = props.mask ?? {}
+// ── Pattern mask (maska) ───────────────────────────────────────────────────
+//
+// When `unmasked` is true, the model stores raw digits/letters (no separators).
+// The display value must be the masked string, so we derive it from the raw
+// value using maska's Mask class. This prevents the Vue reactive cycle from
+// overwriting the formatted display with the raw unmasked value.
 
-  switch (props.maskModel) {
-    case 'unmasked':
-      return {
-        ...maskOpts,
-        unmasked: stringifyModel(props.modelValue),
-        'onUpdate:unmasked': (value: string) => emit('update:modelValue', value),
-      }
-    case 'typed':
-      return {
-        ...maskOpts,
-        typed: props.modelValue ?? '',
-        'onUpdate:typed': (value: string | number) => emit('update:modelValue', value),
-      }
-    default:
-      return {
-        ...maskOpts,
-        modelValue: stringifyModel(props.modelValue),
-        'onUpdate:modelValue': (value: string) => emit('update:modelValue', value),
-      }
+function applyMask(value: string, pattern: string | string[]): string {
+  const patterns = Array.isArray(pattern) ? pattern : [pattern]
+  let best = ''
+  for (const m of patterns) {
+    const result = new Mask({ mask: m }).masked(value)
+    if (result.length > best.length) best = result
   }
+  return best
+}
+
+// maska directive accepts `string | MaskOptions`; arrays must be wrapped.
+const maskaDirectiveValue = computed<string | MaskOptions>(() =>
+  Array.isArray(props.mask) ? { mask: props.mask } : (props.mask ?? ''),
+)
+
+const maskedDisplayValue = computed<string>(() => {
+  if (!props.mask) return stringify(props.modelValue)
+  return props.unmasked
+    ? applyMask(stringify(props.modelValue), props.mask)
+    : stringify(props.modelValue)
 })
 
-const imaskAttrs = computed(() => ({
-  ...attrs,
-  ...imaskBindings.value,
-  id:          inputId.value,
-  type:        props.type,
-  placeholder: props.placeholder,
-  disabled:    props.disabled,
-  class:       ['veo-input__field', attrs.class].flat().filter(Boolean),
-}))
+function onMaskaEvent(e: Event) {
+  const { masked, unmasked } = (e as CustomEvent<MaskaDetail>).detail
+  emit('update:modelValue', props.unmasked ? unmasked : masked)
+}
 
-function onNativeInput(event: Event) {
-  emit('update:modelValue', (event.target as HTMLInputElement).value)
+// ── Currency – ATM style (digits fill right-to-left) ──────────────────────
+//
+// modelValue is centavos as a number (e.g. 9999 = R$ 99,99).
+
+const currencyDisplay = computed<string>(() => {
+  const cents = Number(props.modelValue) || 0
+  if (cents === 0) return ''
+  return (cents / 100).toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+})
+
+function onCurrencyInput(e: Event) {
+  const digits = (e.target as HTMLInputElement).value
+    .replace(/\D/g, '')
+    .replace(/^0+/, '')
+    .slice(0, 9)
+  emit('update:modelValue', digits ? Number(digits) : 0)
+}
+
+// ── Plain input ────────────────────────────────────────────────────────────
+function onNativeInput(e: Event) {
+  emit('update:modelValue', (e.target as HTMLInputElement).value)
 }
 </script>
 
@@ -89,18 +104,41 @@ function onNativeInput(event: Event) {
     </label>
 
     <div class="veo-input__wrapper">
-      <IMaskComponent
-        v-if="hasMask"
-        v-bind="imaskAttrs"
+      <!-- ATM currency -->
+      <input
+        v-if="currency"
+        :id="inputId"
+        class="veo-input__field"
+        type="tel"
+        :value="currencyDisplay"
+        :placeholder="placeholder ?? '0,00'"
+        :disabled="disabled"
+        v-bind="$attrs"
+        @input="onCurrencyInput"
       />
 
+      <!-- Pattern mask via maska -->
+      <input
+        v-else-if="mask"
+        v-maska="maskaDirectiveValue"
+        :id="inputId"
+        class="veo-input__field"
+        :type="type"
+        :value="maskedDisplayValue"
+        :placeholder="placeholder"
+        :disabled="disabled"
+        v-bind="$attrs"
+        @maska="onMaskaEvent"
+      />
+
+      <!-- Plain native input -->
       <input
         v-else
         :id="inputId"
         class="veo-input__field"
         :type="type"
         :placeholder="placeholder"
-        :value="stringifyModel(modelValue)"
+        :value="stringify(modelValue)"
         :disabled="disabled"
         v-bind="$attrs"
         @input="onNativeInput"
