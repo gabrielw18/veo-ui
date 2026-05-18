@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 
 import { Mask } from 'maska'
 import { vMaska } from 'maska/vue'
 
 import { VeoIcon } from '@/components/primitives/Icon'
 
-import type { MaskaDetail, MaskOptions } from 'maska'
 import type { InputEmits, InputProps } from './Input.types'
+import type { MaskaDetail, MaskOptions } from 'maska'
+
 
 defineOptions({ inheritAttrs: false })
 
@@ -69,22 +70,33 @@ function onMaskaEvent(e: Event) {
 // ── Currency – ATM style (digits fill right-to-left) ──────────────────────
 //
 // modelValue is centavos as a number (e.g. 9999 = R$ 99,99).
+//
+// We keep an internal `currencyDisplayRef` instead of a plain computed so that
+// the handler can update the displayed value immediately — even when the emitted
+// centavos value hasn't changed (e.g. 0 → 0 when the user types letters), which
+// would otherwise skip Vue's reactivity and leave invalid chars on screen.
 
-const currencyDisplay = computed<string>(() => {
-  const cents = Number(props.modelValue) || 0
+function centsToBrl(cents: number): string {
   if (cents === 0) return ''
-  return (cents / 100).toLocaleString('pt-BR', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-})
+  return (cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+}
+
+const currencyDisplayRef = ref(centsToBrl(Number(props.modelValue) || 0))
+
+watch(
+  () => props.modelValue,
+  (v) => { currencyDisplayRef.value = centsToBrl(Number(v) || 0) },
+)
 
 function onCurrencyInput(e: Event) {
-  const digits = (e.target as HTMLInputElement).value
-    .replace(/\D/g, '')
-    .replace(/^0+/, '')
-    .slice(0, 9)
-  emit('update:modelValue', digits ? Number(digits) : 0)
+  const el = e.target as HTMLInputElement
+  const digits = el.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9)
+  const cents = digits ? Number(digits) : 0
+  const display = centsToBrl(cents)
+  // Synchronously overwrite the DOM value so non-digit chars never appear.
+  el.value = display
+  currencyDisplayRef.value = display
+  emit('update:modelValue', cents)
 }
 
 // ── Plain input ────────────────────────────────────────────────────────────
@@ -109,8 +121,9 @@ function onNativeInput(e: Event) {
         v-if="currency"
         :id="inputId"
         class="veo-input__field"
-        type="tel"
-        :value="currencyDisplay"
+        type="text"
+        inputmode="decimal"
+        :value="currencyDisplayRef"
         :placeholder="placeholder ?? '0,00'"
         :disabled="disabled"
         v-bind="$attrs"
@@ -120,8 +133,8 @@ function onNativeInput(e: Event) {
       <!-- Pattern mask via maska -->
       <input
         v-else-if="mask"
-        v-maska="maskaDirectiveValue"
         :id="inputId"
+        v-maska="maskaDirectiveValue"
         class="veo-input__field"
         :type="type"
         :value="maskedDisplayValue"

@@ -11,7 +11,8 @@ const meta: Meta<typeof VeoTooltip> = {
   parameters: {
     docs: {
       description: {
-        component: 'Hover/focus tooltip with 4 placements. Wraps any element — trigger via hover or keyboard focus.',
+        component:
+          'Hover/focus tooltip with 4 placements. Use `strategy="floating"` + `tone="subtle"` for collapsed sidebars and icon-only actions (Teleport + fixed, above overflow).',
       },
     },
   },
@@ -19,6 +20,8 @@ const meta: Meta<typeof VeoTooltip> = {
   argTypes: {
     content:   { control: 'text' },
     placement: { control: 'select', options: ['top', 'bottom', 'left', 'right'] },
+    strategy:  { control: 'select', options: ['inline', 'floating'] },
+    tone:      { control: 'select', options: ['default', 'subtle'] },
     disabled:  { control: 'boolean' },
   },
 
@@ -44,6 +47,26 @@ export const Playground: Story = {
       <VeoTooltip v-bind="args">
         <VeoButton label="Passe o mouse" variant="secondary" />
       </VeoTooltip>
+    `,
+  }),
+}
+
+export const FloatingSubtle: Story = {
+  args: {
+    content: 'Dashboard',
+    placement: 'right',
+    strategy: 'floating',
+    tone: 'subtle',
+  },
+  render: (args) => ({
+    components: { VeoTooltip, VeoButton },
+    setup: () => ({ args }),
+    template: `
+      <div style="display: flex; width: 3.5rem; padding: 0.5rem; background: var(--veo-bg-overlay); border: 1px solid var(--veo-border-default); border-radius: 8px;">
+        <VeoTooltip v-bind="args">
+          <VeoButton leading-icon="Home" variant="ghost" size="sm" aria-label="Dashboard" />
+        </VeoTooltip>
+      </div>
     `,
   }),
 }

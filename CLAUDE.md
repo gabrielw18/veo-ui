@@ -5,6 +5,34 @@
 
 ---
 
+## Quality Gates (obrigatórios)
+
+### Antes de qualquer commit
+
+O husky executa automaticamente no pre-commit:
+1. **`npx lint-staged`** — ESLint com `--fix` nos arquivos `.ts` e `.vue` staged.
+2. **`npm run type-check`** — `vue-tsc --noEmit` em todo o projeto.
+
+### Antes de abrir PR
+
+```bash
+npm run validate:quick   # lint + type-check + test (uso diário)
+npm run validate         # validate:quick + build (obrigatório antes de PR)
+```
+
+### CI (GitHub Actions — `.github/workflows/ci.yml`)
+
+Job **`verify`**: install → lint → type-check → test → build.
+Job **`publish-check`** (só em `main`): build + `npm publish --dry-run`.
+
+### Após editar código (assistentes)
+
+- Chamar **`read_lints`** nos arquivos alterados antes de concluir.
+- Respeitar `import/order`: tipos locais (`./`) antes de externos quando ambos ficam no grupo `type`.
+- Respeitar `vue/attributes-order`: `:id` e atributos de binding antes de diretivas como `v-maska`.
+
+---
+
 ## Stack
 
 | Ferramenta | Versão | Uso |
