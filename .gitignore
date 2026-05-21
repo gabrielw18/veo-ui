@@ -1,5 +1,9 @@
 node_modules/
 dist/
 storybook-static/
+.env
+.claude
+.cursor
+.vscode
 .DS_Store
 *.local

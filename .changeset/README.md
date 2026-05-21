@@ -34,6 +34,15 @@ Modo pré-release: `/.changeset/pre.json` (`tag: beta`).
 | Feature nova (componente, API) | Changeset **minor** → `0.6.0-beta.1` |
 | Republicar a mesma versão no npm | **Impossível** — npm não sobrescreve versão |
 
+## Release local (com `.env`)
+
+1. Copie o template: `cp .env.example .env`
+2. Gere um token em [npmjs.com → Access Tokens](https://www.npmjs.com/settings/~your-username/tokens) (tipo **Publish** ou **Automation**)
+3. Cole em `.env`: `NPM_TOKEN=npm_...`
+4. Publique: `npm run release`
+
+O `.env` está no `.gitignore` — nunca commite o token. No CI, use o secret **`NPM_TOKEN`** do GitHub.
+
 ## Release automático
 
 Push em `master` → workflow **Release** → PR de versão ou publish na tag `beta`.

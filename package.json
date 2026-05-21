@@ -41,7 +41,7 @@
     "build-storybook": "storybook build",
     "changeset": "changeset",
     "version:packages": "changeset version",
-    "release": "npm run build && changeset publish --tag beta"
+    "release": "npm run build && dotenv -e .env -- changeset publish"
   },
   "peerDependencies": {
     "@solar-icons/vue": "^1.2.0",
@@ -71,6 +71,7 @@
     "@vitest/coverage-v8": "^4.1.0",
     "autoprefixer": "^10.4.21",
     "chart.js": "^4.4.0",
+    "dotenv-cli": "^11.0.0",
     "eslint": "^9.39.4",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "^2.32.0",
