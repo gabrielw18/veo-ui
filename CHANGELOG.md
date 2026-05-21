@@ -1,14 +1,20 @@
 # Changelog
 
+## 0.5.0-beta.2
+
+### Patch Changes
+
+- b103c50: fix(KpiCard): layout uniforme no grid da story AllVariants e width 100% no componente
+
 ## Política de versionamento
 
 Este pacote segue **[SemVer](https://semver.org/)** enquanto a API estabiliza.
 
-| Segmento | Significado |
-|----------|-------------|
+| Segmento        | Significado                                                        |
+| --------------- | ------------------------------------------------------------------ |
 | `0.MINOR.PATCH` | Desenvolvimento pré-1.0 — breaking changes permitidos no **minor** |
-| `-beta.N` | Pré-release publicada com `npm publish --tag beta` |
-| `1.0.0` | Primeira versão **estável** (futuro), publicada na tag `latest` |
+| `-beta.N`       | Pré-release publicada com `npm publish --tag beta`                 |
+| `1.0.0`         | Primeira versão **estável** (futuro), publicada na tag `latest`    |
 
 **Instalação (beta — único canal até `1.0.0`):** `npm install @gabrielwasz/veo-ui@beta`
 
@@ -16,11 +22,11 @@ Este pacote segue **[SemVer](https://semver.org/)** enquanto a API estabiliza.
 
 ### Quando subir a versão
 
-| Tipo de mudança | Bump | Exemplo |
-|-----------------|------|---------|
+| Tipo de mudança                       | Bump                                               | Exemplo                                    |
+| ------------------------------------- | -------------------------------------------------- | ------------------------------------------ |
 | Vários fixes / micro-tasks acumulados | **patch** (ou `-beta.N` se já publicou essa patch) | `0.5.0-beta.1` → `0.5.1` ou `0.5.0-beta.2` |
-| Novo componente ou feature | **minor** | `0.5.x` → `0.6.0-beta.1` |
-| Breaking change (pré-1.0) | **minor** | `0.5.x` → `0.6.0-beta.1` |
+| Novo componente ou feature            | **minor**                                          | `0.5.x` → `0.6.0-beta.1`                   |
+| Breaking change (pré-1.0)             | **minor**                                          | `0.5.x` → `0.6.0-beta.1`                   |
 
 ### O que **não** fazer
 
@@ -48,8 +54,8 @@ Este pacote segue **[SemVer](https://semver.org/)** enquanto a API estabiliza.
 
 - `VeoDrawer` `__panel`: `overflow: clip` após `overflow: hidden` (fallback). O painel não deve ser scrollport; `scrollIntoView` em conteúdo do `__body` podia definir `scrollTop` no painel e deslocar o header. `clip` impede esse scroll acidental em browsers que suportam.
 
-- `VeoDrawer` e `VeoModal`: `<Teleport to="body">` agora usa `defer: true` (Vue 3.5+). Em alguns cenários — sobretudo viewport mobile com dois `<VeoDrawer>` montados em simultâneo no mesmo template (ex.: drawer de navegação `v-else` + drawer de feature aberto pelo `RouterView`) — o `<Teleport>` mostrava o `.veo-drawer` *inline* no parent original em vez de mover para `body`. Resultado visível: o painel aparecia sem backdrop, “dentro” da página, sobre o conteúdo. Com `defer`, o teleport resolve o target depois do tick de mount, evitando o race condition.
-- `VeoDrawer` e `VeoModal`: `defineOptions({ inheritAttrs: false })` + `v-bind="$attrs"` na raiz `.veo-drawer` / `.veo-modal`. Elimina o warning Vue *“Extraneous non-props attributes (class) … renders fragment or teleport root nodes”* e faz com que `class`, `id`, `data-*` etc. passados ao componente apliquem-se ao nó real (necessário para seletores `:deep(.spy-x .veo-drawer__panel)` em apps consumidoras).
+- `VeoDrawer` e `VeoModal`: `<Teleport to="body">` agora usa `defer: true` (Vue 3.5+). Em alguns cenários — sobretudo viewport mobile com dois `<VeoDrawer>` montados em simultâneo no mesmo template (ex.: drawer de navegação `v-else` + drawer de feature aberto pelo `RouterView`) — o `<Teleport>` mostrava o `.veo-drawer` _inline_ no parent original em vez de mover para `body`. Resultado visível: o painel aparecia sem backdrop, “dentro” da página, sobre o conteúdo. Com `defer`, o teleport resolve o target depois do tick de mount, evitando o race condition.
+- `VeoDrawer` e `VeoModal`: `defineOptions({ inheritAttrs: false })` + `v-bind="$attrs"` na raiz `.veo-drawer` / `.veo-modal`. Elimina o warning Vue _“Extraneous non-props attributes (class) … renders fragment or teleport root nodes”_ e faz com que `class`, `id`, `data-*` etc. passados ao componente apliquem-se ao nó real (necessário para seletores `:deep(.spy-x .veo-drawer__panel)` em apps consumidoras).
 
 ## 0.3.5 — VeoDrawer/VeoModal: focus sem scroll + scroll lock partilhado
 
