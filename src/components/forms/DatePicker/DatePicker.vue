@@ -15,7 +15,8 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<DatePickerProps>(), {
   state:          'default',
   showHelperText: true,
-  format:         'dd/MM/yyyy',
+  format:         undefined,
+  enableTime:     false,
   range:          false,
 })
 
@@ -35,11 +36,31 @@ const pickerConfig = computed(() => ({
   mobileBreakpoint: 640,
 }))
 
+const resolvedFormat = computed(() =>
+  props.format ?? (props.enableTime ? 'dd/MM/yyyy HH:mm' : 'dd/MM/yyyy'),
+)
+
 const displayFormats = computed(() => ({
-  input: props.format,
+  input: resolvedFormat.value,
 }))
 
+const timePickerConfig = computed(() => ({
+  enableTimePicker: props.enableTime,
+  is24:             true,
+}))
+
+const autoApply = computed(() => !props.enableTime)
+
 function formatDate(date: Date): string {
+  if (props.enableTime) {
+    return date.toLocaleString('pt-BR', {
+      day:    '2-digit',
+      month:  '2-digit',
+      year:   'numeric',
+      hour:   '2-digit',
+      minute: '2-digit',
+    })
+  }
   return date.toLocaleDateString('pt-BR')
 }
 
@@ -82,8 +103,8 @@ function onUpdate(value: Date | Date[] | null) {
       :formats="displayFormats"
       :locale="ptBR"
       :config="pickerConfig"
-      :auto-apply="true"
-      :enable-time-picker="false"
+      :auto-apply="autoApply"
+      :time-config="timePickerConfig"
       class="veo-date-picker__picker"
       @update:model-value="onUpdate"
     >

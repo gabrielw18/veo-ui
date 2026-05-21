@@ -2,6 +2,7 @@
   "name": "@gabrielwasz/veo-ui",
   "version": "0.4.4",
   "description": "Design system Vue 3 — componentes, tokens SCSS e estilos compilados para apps Vite/Vue.",
+  "homepage": "https://gabrielw18.github.io/veo-ui/",
   "private": false,
   "type": "module",
   "main": "./dist/index.js",

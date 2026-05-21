@@ -21,6 +21,8 @@ const config: StorybookConfig = {
   framework: '@storybook/vue3-vite',
 
   viteFinal(config) {
+    config.base = process.env.STORYBOOK_BASE_PATH ?? '/'
+
     // Mirror vite.config.ts: path alias + SCSS additionalData
     config.resolve ??= {}
     config.resolve.alias = {

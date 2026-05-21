@@ -11,6 +11,8 @@ export interface DatePickerProps {
   disabled?: boolean
   id?: string
   format?: string
+  /** When `true`, shows time selection (date + time). Default is date-only. */
+  enableTime?: boolean
   range?: boolean
   minDate?: Date
   maxDate?: Date

@@ -13,6 +13,7 @@ const meta: Meta<typeof VeoDatePicker> = {
       description: {
         component:
           'Date picker with custom trigger (no native browser calendar icon). '
+          + 'Time is disabled by default; pass `enable-time` for date + time selection. '
           + 'Uses **@vuepic/vue-datepicker** with mobile-friendly overlay.',
       },
     },
@@ -29,6 +30,7 @@ const meta: Meta<typeof VeoDatePicker> = {
     },
     format: { control: 'text' },
     range: { control: 'boolean' },
+    enableTime: { control: 'boolean' },
     label: { control: 'text' },
     placeholder: { control: 'text' },
     helperText: { control: 'text' },
@@ -43,6 +45,7 @@ const meta: Meta<typeof VeoDatePicker> = {
     helperText: 'Helper text',
     format: 'dd/MM/yyyy',
     range: false,
+    enableTime: false,
     disabled: false,
     showHelperText: true,
   },
@@ -106,6 +109,30 @@ export const WithRange: Story = {
         />
         <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
           modelValue: {{ range }}
+        </p>
+      </div>
+    `,
+  }),
+}
+
+export const WithDateTime: Story = {
+  render: () => ({
+    components: { VeoDatePicker },
+    setup() {
+      const dateTime = ref<Date | null>(null)
+      return { dateTime }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <VeoDatePicker
+          v-model="dateTime"
+          label="Date and time"
+          placeholder="dd/mm/aaaa hh:mm"
+          :enable-time="true"
+          helper-text="Time picker enabled via enable-time"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue: {{ dateTime }}
         </p>
       </div>
     `,
