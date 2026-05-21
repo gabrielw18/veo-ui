@@ -81,6 +81,9 @@ const rootClass = computed(() => [
   display: flex;
   flex-direction: column;
   gap: var(--veo-space-3);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: var(--veo-space-5);
   overflow: hidden;
   background-color: var(--veo-bg-surface);
