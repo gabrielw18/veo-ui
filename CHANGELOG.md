@@ -1,6 +1,48 @@
 # Changelog
 
-## 0.3.6 — VeoDrawer/VeoModal: Teleport `defer` + `inheritAttrs: false`
+## Política de versionamento
+
+Este pacote segue **[SemVer](https://semver.org/)** enquanto a API estabiliza.
+
+| Segmento | Significado |
+|----------|-------------|
+| `0.MINOR.PATCH` | Desenvolvimento pré-1.0 — breaking changes permitidos no **minor** |
+| `-beta.N` | Pré-release publicada com `npm publish --tag beta` |
+| `1.0.0` | Primeira versão **estável** (futuro), publicada na tag `latest` |
+
+**Instalação (beta — único canal até `1.0.0`):** `npm install @gabrielwasz/veo-ui@beta`
+
+> Não existe tag `latest` estável ainda. Evite `npm install @gabrielwasz/veo-ui` sem `@beta` até o release `1.0.0`.
+
+### Quando subir a versão
+
+| Tipo de mudança | Bump | Exemplo |
+|-----------------|------|---------|
+| Vários fixes / micro-tasks acumulados | **patch** (ou `-beta.N` se já publicou essa patch) | `0.5.0-beta.1` → `0.5.1` ou `0.5.0-beta.2` |
+| Novo componente ou feature | **minor** | `0.5.x` → `0.6.0-beta.1` |
+| Breaking change (pré-1.0) | **minor** | `0.5.x` → `0.6.0-beta.1` |
+
+### O que **não** fazer
+
+- **Não** bumpa a cada commit — só quando for **publicar** no npm.
+- **Não** republica a mesma versão no npm (artefato imutável); acumule micro-tasks e publique **uma** vez.
+- **Não** use `1.0.0-beta.x` antes de ter tido `1.0.0` estável — fique em **`0.x-beta`** até congelar a API.
+
+**Fluxo:** `npm run changeset` só quando a mudança entraria num release → merge em `master` → workflow **Release** abre PR de versão ou publica.
+
+**Sair do beta:** `npx changeset pre exit` → release `1.0.0` na tag `latest`.
+
+---
+
+## 0.5.0-beta.1 — Adoção de SemVer + canal beta
+
+### Changed
+
+- Versão migrada de `0.4.4` para `0.5.0-beta.1` — primeira beta formal em **`0.x`** (antes da `1.0.0` estável).
+- [Changesets](https://github.com/changesets/changesets) para versionamento por release, não por commit.
+- Publicação na dist-tag **`beta`** exclusivamente até `changeset pre exit` e release **`1.0.0`** (`latest`).
+
+---
 
 ### Fixed
 

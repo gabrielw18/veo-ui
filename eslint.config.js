@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
 
 export default [
-  { ignores: ['dist/**', 'node_modules/**', '!.storybook'] },
+  { ignores: ['dist/**', 'storybook-static/**', 'node_modules/**', '!.storybook'] },
 
   ...pluginVue.configs['flat/recommended'].map(config => ({
     ...config,
