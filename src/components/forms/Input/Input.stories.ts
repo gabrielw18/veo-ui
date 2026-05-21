@@ -12,7 +12,7 @@ const meta: Meta<typeof VeoInput> = {
     docs: {
       description: {
         component:
-          'Text input with label, helper text, optional trailing icon and validation states. '
+          'Text input with label, helper text, optional leading/trailing icons and validation states. '
           + 'Supports pattern masks via **maska** (`mask` prop, tokens: `#` digit · `@` letter · `*` any) '
           + 'and an ATM-style BRL currency input (`currency` prop).',
       },
@@ -38,6 +38,7 @@ const meta: Meta<typeof VeoInput> = {
     label: { control: 'text' },
     placeholder: { control: 'text' },
     helperText: { control: 'text' },
+    leadingIcon: { control: 'text' },
     trailingIcon: { control: 'text' },
     disabled: { control: 'boolean' },
     showHelperText: { control: 'boolean' },
@@ -72,6 +73,7 @@ export const AllStates: Story = {
           label="Label"
           placeholder="Placeholder"
           helper-text="Helper text"
+          leading-icon="User"
           trailing-icon="Eye"
           state="default"
         />
@@ -79,6 +81,7 @@ export const AllStates: Story = {
           label="Label"
           placeholder="Placeholder"
           helper-text="Helper text"
+          leading-icon="User"
           trailing-icon="Eye"
           state="error"
         />
@@ -86,6 +89,7 @@ export const AllStates: Story = {
           label="Label"
           placeholder="Placeholder"
           helper-text="Helper text"
+          leading-icon="User"
           trailing-icon="Eye"
           state="success"
         />
@@ -93,6 +97,7 @@ export const AllStates: Story = {
           label="Label"
           placeholder="Placeholder"
           helper-text="Helper text"
+          leading-icon="User"
           trailing-icon="Eye"
           :disabled="true"
         />
@@ -103,8 +108,38 @@ export const AllStates: Story = {
 
 export const WithoutIcon: Story = {
   args: {
+    leadingIcon: undefined,
     trailingIcon: undefined,
   },
+}
+
+export const WithLeadingIcon: Story = {
+  args: {
+    leadingIcon: 'User',
+    trailingIcon: undefined,
+    placeholder: 'Placeholder',
+  },
+}
+
+export const WithBothIcons: Story = {
+  render: () => ({
+    components: { VeoInput },
+    setup() {
+      const password = ref('')
+      return { password }
+    },
+    template: `
+      <VeoInput
+        v-model="password"
+        label="Password"
+        placeholder="Enter your password"
+        type="password"
+        leading-icon="Key"
+        trailing-icon="Eye"
+        helper-text="Leading + trailing icons (e.g. key + visibility toggle in app)"
+      />
+    `,
+  }),
 }
 
 export const WithoutHelperText: Story = {

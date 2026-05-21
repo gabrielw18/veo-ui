@@ -124,7 +124,7 @@ function onChange(event: Event) {
     right: 12px;
     pointer-events: none;
     display: inline-flex;
-    color: var(--veo-text-muted);
+    color: var(--veo-text-primary);
   }
 
   &__helper {

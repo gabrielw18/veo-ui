@@ -9,6 +9,7 @@ export interface InputProps {
   disabled?: boolean
   type?: string
   id?: string
+  leadingIcon?: string
   trailingIcon?: string
   showHelperText?: boolean
   /**

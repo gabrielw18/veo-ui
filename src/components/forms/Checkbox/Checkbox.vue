@@ -116,6 +116,7 @@ const model = computed({
     &:checked ~ .veo-checkbox__box .veo-checkbox__mark,
     &:indeterminate ~ .veo-checkbox__box .veo-checkbox__mark {
       opacity: 1;
+      color: var(--veo-text-on-brand);
     }
   }
 
@@ -137,9 +138,10 @@ const model = computed({
   &__mark {
     width: 12px;
     height: 12px;
-    color: var(--veo-color-white);
     opacity: 0;
-    transition: opacity var(--veo-transition-fast);
+    transition:
+      opacity var(--veo-transition-fast),
+      color var(--veo-transition-fast);
   }
 
   &__label {
@@ -177,6 +179,11 @@ const model = computed({
       background-color: var(--veo-status-error);
       border-color:     var(--veo-status-error);
     }
+
+    .veo-checkbox__input:checked ~ .veo-checkbox__box .veo-checkbox__mark,
+    .veo-checkbox__input:indeterminate ~ .veo-checkbox__box .veo-checkbox__mark {
+      color: var(--veo-color-white);
+    }
   }
 
   &.-success {
@@ -188,6 +195,11 @@ const model = computed({
     .veo-checkbox__input:indeterminate ~ .veo-checkbox__box {
       background-color: var(--veo-status-success);
       border-color:     var(--veo-status-success);
+    }
+
+    .veo-checkbox__input:checked ~ .veo-checkbox__box .veo-checkbox__mark,
+    .veo-checkbox__input:indeterminate ~ .veo-checkbox__box .veo-checkbox__mark {
+      color: var(--veo-color-white);
     }
   }
 }

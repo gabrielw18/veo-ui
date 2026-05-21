@@ -1,0 +1,141 @@
+import { ref } from 'vue'
+
+import { VeoDatePicker } from '.'
+
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+
+const meta: Meta<typeof VeoDatePicker> = {
+  title: 'Forms/DatePicker',
+  component: VeoDatePicker,
+
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Date picker with custom trigger (no native browser calendar icon). '
+          + 'Uses **@vuepic/vue-datepicker** with mobile-friendly overlay.',
+      },
+    },
+  },
+
+  decorators: [
+    () => ({ template: '<div style="width: 280px;"><story /></div>' }),
+  ],
+
+  argTypes: {
+    state: {
+      control: 'select',
+      options: ['default', 'error', 'success'],
+    },
+    format: { control: 'text' },
+    range: { control: 'boolean' },
+    label: { control: 'text' },
+    placeholder: { control: 'text' },
+    helperText: { control: 'text' },
+    disabled: { control: 'boolean' },
+    showHelperText: { control: 'boolean' },
+  },
+
+  args: {
+    state: 'default',
+    label: 'Date',
+    placeholder: 'dd/mm/aaaa',
+    helperText: 'Helper text',
+    format: 'dd/MM/yyyy',
+    range: false,
+    disabled: false,
+    showHelperText: true,
+  },
+}
+
+export default meta
+
+type Story = StoryObj<typeof VeoDatePicker>
+
+export const Playground: Story = {}
+
+export const AllStates: Story = {
+  render: () => ({
+    components: { VeoDatePicker },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 1.5rem; width: 280px;">
+        <VeoDatePicker
+          label="Date"
+          placeholder="dd/mm/aaaa"
+          helper-text="Helper text"
+          state="default"
+        />
+        <VeoDatePicker
+          label="Date"
+          placeholder="dd/mm/aaaa"
+          helper-text="Invalid date"
+          state="error"
+        />
+        <VeoDatePicker
+          label="Date"
+          placeholder="dd/mm/aaaa"
+          helper-text="Date confirmed"
+          state="success"
+        />
+        <VeoDatePicker
+          label="Date"
+          placeholder="dd/mm/aaaa"
+          helper-text="Helper text"
+          :disabled="true"
+        />
+      </div>
+    `,
+  }),
+}
+
+export const WithRange: Story = {
+  render: () => ({
+    components: { VeoDatePicker },
+    setup() {
+      const range = ref<Date[] | null>(null)
+      return { range }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <VeoDatePicker
+          v-model="range"
+          label="Period"
+          placeholder="Start – End"
+          :range="true"
+          helper-text="Select start and end dates"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue: {{ range }}
+        </p>
+      </div>
+    `,
+  }),
+}
+
+export const WithMinMax: Story = {
+  render: () => ({
+    components: { VeoDatePicker },
+    setup() {
+      const date = ref<Date | null>(null)
+      const today = new Date()
+      const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+      const maxDate = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate())
+      return { date, minDate, maxDate }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <VeoDatePicker
+          v-model="date"
+          label="Within 30 days"
+          placeholder="dd/mm/aaaa"
+          :min-date="minDate"
+          :max-date="maxDate"
+          helper-text="Only dates in the next month"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue: {{ date }}
+        </p>
+      </div>
+    `,
+  }),
+}

@@ -111,7 +111,8 @@ function onInput(event: Event) {
     }
 
     &::placeholder {
-      color: var(--veo-text-disabled);
+      color: var(--veo-text-muted);
+      opacity: 1;
     }
   }
 

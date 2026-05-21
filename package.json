@@ -85,6 +85,7 @@
     "vue-tsc": "^2.2.8"
   },
   "dependencies": {
+    "@vuepic/vue-datepicker": "^12.1.0",
     "maska": "^3.2.0"
   },
   "lint-staged": {

@@ -26,6 +26,7 @@ const inputId = computed(() => props.id ?? autoId)
 const classList = computed(() => [
   'veo-input',
   `-${props.state}`,
+  props.leadingIcon && '-has-leading',
   props.disabled && '-disabled',
 ].filter(Boolean))
 
@@ -116,6 +117,18 @@ function onNativeInput(e: Event) {
     </label>
 
     <div class="veo-input__wrapper">
+      <span
+        v-if="leadingIcon"
+        class="veo-input__icon veo-input__icon--leading"
+        aria-hidden="true"
+      >
+        <VeoIcon
+          :icon="leadingIcon"
+          :size="16"
+          weight="Linear"
+        />
+      </span>
+
       <!-- ATM currency -->
       <input
         v-if="currency"
@@ -159,7 +172,7 @@ function onNativeInput(e: Event) {
 
       <span
         v-if="trailingIcon"
-        class="veo-input__icon"
+        class="veo-input__icon veo-input__icon--trailing"
         aria-hidden="true"
       >
         <VeoIcon
@@ -225,7 +238,19 @@ function onNativeInput(e: Event) {
     }
 
     &::placeholder {
-      color: var(--veo-text-disabled);
+      color: var(--veo-text-muted);
+      opacity: 1;
+    }
+
+    &[type='date'],
+    &[type='time'],
+    &[type='datetime-local'],
+    &[type='month'],
+    &[type='week'] {
+      &::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        opacity: 0.9;
+      }
     }
   }
 
@@ -234,8 +259,12 @@ function onNativeInput(e: Event) {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: var(--veo-text-muted);
+    color: var(--veo-text-primary);
     line-height: 0;
+
+    &--leading {
+      order: -1;
+    }
   }
 
   &__helper {
@@ -300,6 +329,42 @@ function onNativeInput(e: Event) {
     .veo-input__icon {
       color: var(--veo-text-disabled);
     }
+  }
+}
+
+[data-theme='dark'] .veo-input__field {
+  &[type='date'],
+  &[type='time'],
+  &[type='datetime-local'],
+  &[type='month'],
+  &[type='week'] {
+    color-scheme: dark;
+
+    &::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      filter: invert(1) brightness(1.1);
+      opacity: 0.95;
+    }
+
+    &::-webkit-datetime-edit,
+    &::-webkit-datetime-edit-fields-wrapper {
+      color: var(--veo-text-muted);
+    }
+
+    &:focus::-webkit-datetime-edit,
+    &:focus::-webkit-datetime-edit-fields-wrapper {
+      color: var(--veo-text-primary);
+    }
+  }
+}
+
+[data-theme='light'] .veo-input__field {
+  &[type='date'],
+  &[type='time'],
+  &[type='datetime-local'],
+  &[type='month'],
+  &[type='week'] {
+    color-scheme: light;
   }
 }
 </style>

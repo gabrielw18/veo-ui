@@ -129,6 +129,7 @@ function onChange(event: Event) {
 
   &.-checked &__thumb {
     transform: translateX(16px);
+    background-color: var(--veo-text-on-brand);
   }
 
   &.-disabled {
