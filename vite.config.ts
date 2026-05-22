@@ -40,7 +40,16 @@ export default defineConfig({
       fileName: 'index',
     },
     rollupOptions: {
-      external: ['vue', '@solar-icons/vue', 'chart.js', 'vue-chartjs'],
+      external: [
+        'vue',
+        '@solar-icons/vue',
+        'chart.js',
+        'vue-chartjs',
+        'embla-carousel',
+        'embla-carousel-vue',
+        'embla-carousel-autoplay',
+        'embla-carousel-fade',
+      ],
       output: {
         exports: 'named',
         assetFileNames: 'index.[ext]',

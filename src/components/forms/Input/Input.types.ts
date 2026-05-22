@@ -13,7 +13,7 @@ export interface InputProps {
   trailingIcon?: string
   showHelperText?: boolean
   /**
-   * Maska pattern string or array of patterns.
+   * Pattern string or array of patterns.
    * Tokens: `#` = digit · `@` = letter · `*` = alphanumeric.
    * Literals (dots, dashes, slashes…) are inserted automatically.
    *

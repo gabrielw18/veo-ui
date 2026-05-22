@@ -34,11 +34,11 @@ function stringify(value: InputProps['modelValue']): string {
   return value == null ? '' : String(value)
 }
 
-// ── Pattern mask (maska) ───────────────────────────────────────────────────
+// ── Pattern mask ───────────────────────────────────────────────────────────
 //
 // When `unmasked` is true, the model stores raw digits/letters (no separators).
 // The display value must be the masked string, so we derive it from the raw
-// value using maska's Mask class. This prevents the Vue reactive cycle from
+// value using the mask engine. This prevents the Vue reactive cycle from
 // overwriting the formatted display with the raw unmasked value.
 
 function applyMask(value: string, pattern: string | string[]): string {
@@ -51,7 +51,7 @@ function applyMask(value: string, pattern: string | string[]): string {
   return best
 }
 
-// maska directive accepts `string | MaskOptions`; arrays must be wrapped.
+// Mask directive accepts `string | MaskOptions`; arrays must be wrapped.
 const maskaDirectiveValue = computed<string | MaskOptions>(() =>
   Array.isArray(props.mask) ? { mask: props.mask } : (props.mask ?? ''),
 )
@@ -143,7 +143,7 @@ function onNativeInput(e: Event) {
         @input="onCurrencyInput"
       />
 
-      <!-- Pattern mask via maska -->
+      <!-- Pattern mask -->
       <input
         v-else-if="mask"
         :id="inputId"

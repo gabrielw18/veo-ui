@@ -1,0 +1,9 @@
+.product-carousel {
+  :deep(.veo-carousel__viewport) {
+    padding-right: 12%;
+  }
+
+  &__slide {
+    width: 260px;
+  }
+}

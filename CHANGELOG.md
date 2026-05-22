@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.3
+
+### Minor Changes
+
+- Novos componentes e composables: `VeoCarousel`, `VeoCarouselSlide`, `VeoMediaGallery`, `VeoColorPicker`, `VeoFileUpload`, `VeoTableToolbar`, `useCarousel` (Embla, peers opcionais) e `useTableState`. Melhorias em `VeoTable`, `VeoDatePicker` e `VeoInput`. README para consumidores npm, recipes Storybook (HeroSlider, ProductCarousel, DataTableWithFilters, ThemeEditor) e suporte a `breakpoints` no carrossel.
+
 ## 0.5.0-beta.2
 
 ### Patch Changes

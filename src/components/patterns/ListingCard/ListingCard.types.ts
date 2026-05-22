@@ -16,7 +16,7 @@ export interface ListingCardProps {
   price?: string
   status?: ListingStatus
   statusLabel?: string
-  /** Detail lines below the title (Storybook reserves `meta`). */
+  /** Detail lines below the title. */
   detailLines?: ListingCardMetaItem[]
   selected?: boolean
   loading?: boolean

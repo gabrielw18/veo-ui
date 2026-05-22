@@ -54,7 +54,7 @@ export const Playground: Story = {
             <VeoRow gap="md">
               <VeoCol :span="12">
                 <div style="padding: var(--veo-space-4); background: var(--veo-bg-surface); border-radius: var(--veo-radius-md); border: 1px solid var(--veo-border-default);">
-                  Conteúdo principal + container (como no esboço do Figma)
+                  Conteúdo principal + container
                 </div>
               </VeoCol>
             </VeoRow>

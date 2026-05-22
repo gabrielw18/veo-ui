@@ -13,7 +13,7 @@ const meta: Meta<typeof VeoIcon> = {
   parameters: {
     docs: {
       description: {
-        component: 'Semantic color wrapper for icons from `@solar-icons/vue`. Pass the icon name via `icon` and optionally `weight` and `size`.',
+        component: 'Semantic color wrapper for icons. Pass the icon name via `icon` and optionally `weight` and `size`.',
       },
     },
   },

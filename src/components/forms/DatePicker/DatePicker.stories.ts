@@ -14,7 +14,7 @@ const meta: Meta<typeof VeoDatePicker> = {
         component:
           'Date picker with custom trigger (no native browser calendar icon). '
           + 'Time is disabled by default; pass `enable-time` for date + time selection. '
-          + 'Uses **@vuepic/vue-datepicker** with mobile-friendly overlay.',
+          + 'Includes a mobile-friendly overlay calendar.',
       },
     },
   },
@@ -31,6 +31,7 @@ const meta: Meta<typeof VeoDatePicker> = {
     format: { control: 'text' },
     range: { control: 'boolean' },
     enableTime: { control: 'boolean' },
+    timeOnly: { control: 'boolean' },
     label: { control: 'text' },
     placeholder: { control: 'text' },
     helperText: { control: 'text' },
@@ -133,6 +134,59 @@ export const WithDateTime: Story = {
         />
         <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
           modelValue: {{ dateTime }}
+        </p>
+      </div>
+    `,
+  }),
+}
+
+export const TimeOnly: Story = {
+  render: () => ({
+    components: { VeoDatePicker },
+    setup() {
+      const time = ref<Date | null>(null)
+      return { time }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <VeoDatePicker
+          v-model="time"
+          label="Time"
+          placeholder="hh:mm"
+          :time-only="true"
+          helper-text="Time-only mode via time-only prop"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue: {{ time }}
+        </p>
+      </div>
+    `,
+  }),
+}
+
+export const FilterByDueDate: Story = {
+  render: () => ({
+    components: { VeoDatePicker },
+    setup() {
+      const range = ref<Date[] | null>(null)
+      const today = new Date()
+      const minDate = new Date(today.getFullYear(), today.getMonth() - 1, 1)
+      const maxDate = new Date(today.getFullYear(), today.getMonth() + 2, 0)
+      return { range, minDate, maxDate }
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <VeoDatePicker
+          v-model="range"
+          label="Due date range"
+          placeholder="Start – End"
+          :range="true"
+          :min-date="minDate"
+          :max-date="maxDate"
+          helper-text="Filter items by due date within the allowed window"
+        />
+        <p style="margin: 0; font-size: 12px; color: var(--veo-text-muted);">
+          modelValue: {{ range }}
         </p>
       </div>
     `,

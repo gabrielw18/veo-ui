@@ -12,7 +12,7 @@ const meta: Meta<typeof VeoBarChart> = {
     docs: {
       description: {
         component:
-          'Gráficos Chart.js com cores lidas de `--veo-chart-color-*`, `--veo-chart-grid` e `--veo-chart-text`. Requer `chart.js` e `vue-chartjs` no app consumidor.',
+          'Gráficos de barras, linha e área com cores lidas de `--veo-chart-color-*`, `--veo-chart-grid` e `--veo-chart-text`. Instale as dependências opcionais de gráficos no app consumidor.',
       },
     },
   },

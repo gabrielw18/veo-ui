@@ -11,12 +11,27 @@ const meta: Meta<typeof VeoModal> = {
   component: VeoModal,
 
   parameters: {
+    layout: 'fullscreen',
     docs: {
       description: {
         component: 'Overlay dialog with focus trap, backdrop, ESC to close, and Teleport to body. Supports 5 sizes and optional header/footer slots.',
       },
+      story: {
+        inline: false,
+        height: '360px',
+      },
     },
   },
+
+  decorators: [
+    () => ({
+      template: `
+        <div style="min-height: 360px; width: 100%; padding: var(--veo-space-6); background: var(--veo-bg-base);">
+          <story />
+        </div>
+      `,
+    }),
+  ],
 
   argTypes: {
     title:             { control: 'text' },
@@ -95,16 +110,20 @@ export const Loading: Story = {
   render: (args) => ({
     components: { VeoModal, VeoButton },
     setup() {
-      const open = ref(true)
+      const open = ref(false)
       const busy = ref(true)
+      function openModal() {
+        busy.value = true
+        open.value = true
+      }
       function finish() {
         busy.value = false
       }
-      return { args, open, busy, finish }
+      return { args, open, busy, openModal, finish }
     },
     template: `
       <div>
-        <VeoButton label="Abrir de novo" variant="secondary" @click="open = true" />
+        <VeoButton label="Abrir modal loading" @click="openModal" />
         <VeoModal v-bind="args" v-model="open" :loading="busy">
           <p style="margin: 0; color: var(--veo-text-secondary);">O overlay bloqueia interação até <code>loading</code> ser falso.</p>
           <template #footer>

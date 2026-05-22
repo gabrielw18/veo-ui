@@ -42,20 +42,31 @@ const allSelected = computed(() =>
   props.rows.length > 0 && props.selectedRows!.length === props.rows.length,
 )
 
+function getRowId(row: T): unknown {
+  return row[props.rowKey as keyof T]
+}
+
+function findSelectedIndex(row: T): number {
+  const id = getRowId(row)
+  return (props.selectedRows ?? []).findIndex(
+    (selected) => getRowId(selected as T) === id,
+  )
+}
+
 function toggleAll(val: boolean | unknown[]) {
   emit('update:selectedRows', val === true ? [...props.rows] : [])
 }
 
 function toggleRow(row: T) {
   const current = [...(props.selectedRows ?? [])]
-  const idx = current.indexOf(row)
+  const idx = findSelectedIndex(row)
   if (idx === -1) current.push(row)
   else current.splice(idx, 1)
   emit('update:selectedRows', current)
 }
 
 function isSelected(row: T) {
-  return (props.selectedRows ?? []).includes(row)
+  return findSelectedIndex(row) !== -1
 }
 </script>
 

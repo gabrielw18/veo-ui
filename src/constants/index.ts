@@ -25,8 +25,6 @@ export enum Placement {
   Right  = 'right',
 }
 
-// Solar Icons — estilos de ícone disponíveis
-// https://github.com/saoudi-h/solar-icons
 export enum IconWeight {
   Linear      = 'Linear',       // padrão — traço fino
   Bold        = 'Bold',         // preenchido sólido

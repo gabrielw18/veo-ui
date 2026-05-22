@@ -1,6 +1,6 @@
 # @veo/ui — Roadmap de Implementação
 
-> Gerado em 2026-03-23. Acompanha o progresso da implementação do design system conforme o guia `veo-ui-prompt-v2-completo.md`.
+> Acompanha o progresso da implementação do design system.
 
 ---
 
@@ -15,6 +15,7 @@
 | ✅ | VeoMenuSection | `src/components/ui/MenuSection/MenuSection.vue` |
 | ✅ | VeoMenuItem | `src/components/ui/MenuItem/MenuItem.vue` |
 | ✅ | VeoSubmenuItem | `src/components/ui/SubmenuItem/SubmenuItem.vue` |
+| ✅ | VeoCarousel | `src/components/ui/Carousel/Carousel.vue` |
 | ✅ | VeoIconBox | `src/components/primitives/IconBox/IconBox.vue` |
 | ✅ | VeoSpinner | `src/components/primitives/Spinner/Spinner.vue` |
 | ✅ | VeoButton | `src/components/primitives/Button/Button.vue` |
@@ -42,6 +43,7 @@
 | ✅ | useFocusTrap | `src/composables/useFocusTrap.ts` |
 | ✅ | useToast | `src/composables/useToast.ts` |
 | ✅ | useClickOutside | `src/composables/useClickOutside.ts` |
+| ✅ | useCarousel | `src/composables/useCarousel.ts` |
 
 ---
 
@@ -54,9 +56,9 @@
 | ✅ | VeoSelect | `src/components/forms/Select/Select.vue` |
 | ✅ | VeoTextarea | `src/components/forms/Textarea/Textarea.vue` |
 | ✅ | VeoRadioGroup | `src/components/forms/RadioGroup/RadioGroup.vue` |
-| ⬜ | VeoDatePicker | `src/components/forms/DatePicker/DatePicker.vue` |
-| ⬜ | VeoFileUpload | `src/components/forms/FileUpload/FileUpload.vue` |
-| ⬜ | VeoColorPicker | `src/components/forms/ColorPicker/ColorPicker.vue` |
+| ✅ | VeoDatePicker | `src/components/forms/DatePicker/DatePicker.vue` |
+| ✅ | VeoFileUpload | `src/components/forms/FileUpload/FileUpload.vue` |
+| ✅ | VeoColorPicker | `src/components/forms/ColorPicker/ColorPicker.vue` |
 
 ---
 
@@ -73,6 +75,14 @@
 | ✅ | VeoDataList | `src/components/data/DataList/DataList.vue` |
 | ✅ | VeoTimeline | `src/components/data/Timeline/Timeline.vue` |
 
+### Composables e patterns de dados
+
+| Status | Item | Arquivo |
+|--------|------|---------|
+| ✅ | useTableState | `src/composables/useTableState.ts` |
+| ✅ | VeoTableToolbar | `src/components/patterns/TableToolbar/TableToolbar.vue` |
+| ✅ | Recipe DataTableWithFilters | `src/components/patterns/_recipes/DataTableWithFilters.stories.ts` |
+
 ---
 
 ## Padrões compostos (`patterns/`)
@@ -87,7 +97,10 @@ Componentes de composição vertical-agnóstica (slots + props mínimas). Domín
 | ✅ | VeoThemeCard | `src/components/patterns/ThemeCard/ThemeCard.vue` |
 | ✅ | VeoActivityTimeline | `src/components/patterns/ActivityTimeline/ActivityTimeline.vue` |
 | ✅ | VeoIntegrationStatusRow | `src/components/patterns/IntegrationStatusRow/IntegrationStatusRow.vue` |
+| ✅ | VeoMediaGallery | `src/components/patterns/MediaGallery/MediaGallery.vue` |
 | ✅ | Receita SectionedForm | `src/components/patterns/_recipes/SectionedForm.stories.ts` (Storybook apenas) |
+| ✅ | Recipe HeroSlider | `src/components/patterns/_recipes/HeroSlider.stories.ts` (Storybook apenas) |
+| ✅ | Recipe ProductCarousel | `src/components/patterns/_recipes/ProductCarousel.stories.ts` (Storybook apenas) |
 
 ---
 

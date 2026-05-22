@@ -13,7 +13,7 @@ const meta: Meta<typeof VeoInput> = {
       description: {
         component:
           'Text input with label, helper text, optional leading/trailing icons and validation states. '
-          + 'Supports pattern masks via **maska** (`mask` prop, tokens: `#` digit · `@` letter · `*` any) '
+          + 'Supports pattern masks via the `mask` prop (tokens: `#` digit · `@` letter · `*` any) '
           + 'and an ATM-style BRL currency input (`currency` prop).',
       },
     },

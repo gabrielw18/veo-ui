@@ -17,6 +17,7 @@ const props = withDefaults(defineProps<DatePickerProps>(), {
   showHelperText: true,
   format:         undefined,
   enableTime:     false,
+  timeOnly:       false,
   range:          false,
 })
 
@@ -36,9 +37,36 @@ const pickerConfig = computed(() => ({
   mobileBreakpoint: 640,
 }))
 
-const resolvedFormat = computed(() =>
-  props.format ?? (props.enableTime ? 'dd/MM/yyyy HH:mm' : 'dd/MM/yyyy'),
-)
+const resolvedFormat = computed(() => {
+  if (props.format) return props.format
+  if (props.timeOnly) return 'HH:mm'
+  if (props.enableTime) return 'dd/MM/yyyy HH:mm'
+  return 'dd/MM/yyyy'
+})
+
+interface TimeModel {
+  hours: number
+  minutes: number
+}
+
+function dateToTimeModel(date: Date | null | undefined): TimeModel | null {
+  if (!date) return null
+  return { hours: date.getHours(), minutes: date.getMinutes() }
+}
+
+function timeModelToDate(model: TimeModel | null): Date | null {
+  if (!model) return null
+  const date = new Date()
+  date.setHours(model.hours, model.minutes, 0, 0)
+  return date
+}
+
+const pickerModel = computed(() => {
+  if (!props.timeOnly) return props.modelValue ?? null
+  const value = props.modelValue
+  if (Array.isArray(value)) return dateToTimeModel(value[0] ?? null)
+  return dateToTimeModel(value as Date | null)
+})
 
 const displayFormats = computed(() => ({
   input: resolvedFormat.value,
@@ -49,9 +77,15 @@ const timePickerConfig = computed(() => ({
   is24:             true,
 }))
 
-const autoApply = computed(() => !props.enableTime)
+const autoApply = computed(() => !props.enableTime && !props.timeOnly)
 
 function formatDate(date: Date): string {
+  if (props.timeOnly) {
+    return date.toLocaleTimeString('pt-BR', {
+      hour:   '2-digit',
+      minute: '2-digit',
+    })
+  }
   if (props.enableTime) {
     return date.toLocaleString('pt-BR', {
       day:    '2-digit',
@@ -79,9 +113,15 @@ function formatDisplay(value: Date | Date[] | null | undefined): string {
 
 const displayValue = computed(() => formatDisplay(props.modelValue ?? null))
 
-function onUpdate(value: Date | Date[] | null) {
-  emit('update:modelValue', value)
+function onUpdate(value: Date | Date[] | TimeModel | null) {
+  if (props.timeOnly) {
+    emit('update:modelValue', timeModelToDate(value as TimeModel | null))
+    return
+  }
+  emit('update:modelValue', value as Date | Date[] | null)
 }
+
+const triggerIcon = computed(() => (props.timeOnly ? 'Clock' : 'Calendar'))
 </script>
 
 <template>
@@ -95,9 +135,10 @@ function onUpdate(value: Date | Date[] | null) {
     </label>
 
     <VueDatePicker
-      :model-value="modelValue"
+      :model-value="pickerModel"
       :disabled="disabled"
-      :range="range"
+      :range="range && !timeOnly"
+      :time-picker="timeOnly"
       :min-date="minDate"
       :max-date="maxDate"
       :formats="displayFormats"
@@ -114,14 +155,14 @@ function onUpdate(value: Date | Date[] | null) {
           type="button"
           class="veo-date-picker__trigger"
           :disabled="disabled"
-          :aria-label="label || placeholder || 'Select date'"
+          :aria-label="label || placeholder || (timeOnly ? 'Select time' : 'Select date')"
         >
           <span
             class="veo-date-picker__icon veo-date-picker__icon--leading"
             aria-hidden="true"
           >
             <VeoIcon
-              icon="Calendar"
+              :icon="triggerIcon"
               :size="16"
               weight="Linear"
             />
@@ -130,7 +171,7 @@ function onUpdate(value: Date | Date[] | null) {
             class="veo-date-picker__value"
             :class="{ '-placeholder': !displayValue }"
           >
-            {{ displayValue || placeholder || 'Select date' }}
+            {{ displayValue || placeholder || (timeOnly ? 'Select time' : 'Select date') }}
           </span>
         </button>
       </template>
