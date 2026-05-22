@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.4
+
+### Patch Changes
+
+- docs: README com links de feedback, campo bugs no npm e templates de issue no GitHub
+
 ## 0.5.0-beta.3
 
 ### Minor Changes

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Storybook
+    url: https://gabrielw18.github.io/veo-ui/
+    about: Documentação interativa — componentes, props e exemplos
+  - name: Todas as issues
+    url: https://github.com/gabrielw18/veo-ui/issues
+    about: Ver bugs e sugestões já reportados

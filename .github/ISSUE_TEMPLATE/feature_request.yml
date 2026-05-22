@@ -1,0 +1,56 @@
+name: Feature / suggestion
+description: Novo componente, prop, pattern, docs ou melhoria de API
+title: '[suggestion]: '
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sugestões de API e novos componentes ajudam a priorizar o roadmap antes do `1.0.0`.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema ou necessidade?
+      description: Ex.: "Preciso de um date range picker no toolbar de tabelas"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Como imagina a solução? Nome de props, slots, composição com componentes existentes…
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      options:
+        - Novo componente
+        - Nova prop / variante
+        - Pattern ou recipe
+        - Composable
+        - Documentação / Storybook
+        - Tema / tokens
+        - Acessibilidade
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Workaround no app consumidor, outra lib, etc.
+
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Contribuição
+      options:
+        - label: Posso abrir um PR se a API for aprovada
+        - label: Só estou registrando a ideia por enquanto

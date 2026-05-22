@@ -6,6 +6,8 @@ Design system **Vue 3** com componentes tipados, tokens CSS e estilos prontos pa
 
 **Documentação interativa (componentes, props, exemplos):** [Storybook](https://gabrielw18.github.io/veo-ui/)
 
+**Feedback:** [Reportar bug](https://github.com/gabrielw18/veo-ui/issues/new?template=bug_report) · [Sugerir melhoria](https://github.com/gabrielw18/veo-ui/issues/new?template=feature_request)
+
 ---
 
 ## Requisitos
@@ -219,6 +221,22 @@ npm install
 npm run storybook    # http://localhost:6006
 npm run validate     # lint + types + test + build
 ```
+
+---
+
+## Feedback e contribuições
+
+Encontrou um bug, falta de acessibilidade ou comportamento estranho? Tem ideia de componente, prop ou melhoria na API?
+
+| Ação | Link |
+|------|------|
+| **Reportar bug** | [Abrir issue de bug](https://github.com/gabrielw18/veo-ui/issues/new?template=bug_report) |
+| **Sugerir melhoria** | [Abrir issue de sugestão](https://github.com/gabrielw18/veo-ui/issues/new?template=feature_request) |
+| **Ver tudo** | [Issues no GitHub](https://github.com/gabrielw18/veo-ui/issues) |
+
+Inclua versão do pacote (`npm list @gabrielwasz/veo-ui`), passos para reproduzir e, se possível, um trecho mínimo ou screenshot. Sugestões de API são bem-vindas — o pacote está em **beta** e o feedback ajuda a estabilizar antes do `1.0.0`.
+
+Repositório: [github.com/gabrielw18/veo-ui](https://github.com/gabrielw18/veo-ui)
 
 ---
 
