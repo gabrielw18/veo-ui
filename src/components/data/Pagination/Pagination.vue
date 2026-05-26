@@ -13,7 +13,11 @@ const props = withDefaults(defineProps<PaginationProps>(), {
 
 const emit = defineEmits<PaginationEmits>()
 
-const totalPages = computed(() => Math.max(1, Math.ceil(props.total / props.perPage)))
+const totalPages = computed(() => {
+  const total = Number(props.total) || 0
+  const perPage = Number(props.perPage) || 10
+  return Math.max(1, Math.ceil(total / perPage))
+})
 
 const pages = computed<(number | '...')[]>(() => {
   const current   = props.modelValue

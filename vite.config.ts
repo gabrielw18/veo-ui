@@ -71,6 +71,8 @@ export default defineConfig({
           provider: playwright({}),
           instances: [{ browser: 'chromium' }],
         },
+        pool: 'forks',
+        singleFork: true,
       },
     }],
   },
