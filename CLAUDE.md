@@ -770,3 +770,118 @@ app.use(SolarIconsProvider, {
 - [ ] Screenshot no Storybook via Playwright MCP
 - [ ] Comparar visualmente com o `get_screenshot` do Figma
 - [ ] Ajustar até pixel-perfect antes de marcar como pronto
+
+---
+
+## Publicação no npm
+
+### Workflow obrigatório
+
+**NUNCA use `npm login` interativo.** Sempre use o token NPM armazenado no `.env`.
+
+### 1. Configurar autenticação (uma vez por sessão)
+
+```bash
+source .env
+echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+npm whoami  # Verificar autenticação
+```
+
+O token fica em `.env` (nunca commitar):
+```
+NPM_TOKEN=npm_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+> **Como obter o token**: npmjs.com → Account → Access Tokens → Generate New Token → tipo **"Publish"** ou **"Automation"**
+
+### 2. Criar changeset para mudanças
+
+```bash
+# Criar arquivo de changeset manualmente
+cat > .changeset/nome-da-mudanca.md << 'EOF'
+---
+"@gabrielwasz/veo-ui": patch
+---
+
+Descrição concisa das mudanças (fix, feat, chore...)
+EOF
+```
+
+Tipos de bump:
+- `patch` — bugfixes, correções menores (`0.5.0-beta.5` → `0.5.0-beta.6`)
+- `minor` — novas features, componentes (`0.5.0` → `0.6.0`)
+- `major` — breaking changes (`0.5.0` → `1.0.0`)
+
+### 3. Fazer version bump
+
+```bash
+npx changeset version  # Atualiza package.json, CHANGELOG.md e .changeset/pre.json
+```
+
+### 4. Commit e push
+
+```bash
+git add .changeset/pre.json CHANGELOG.md package.json
+git commit -m "chore: version packages — 0.5.0-beta.X"
+git push origin master
+```
+
+### 5. Publicar no npm
+
+```bash
+npm publish --access public --tag beta
+```
+
+> Use `--tag beta` para versões beta/alpha. Para versões estáveis, use `--tag latest` (ou omita, pois é o padrão).
+
+### 6. Verificar publicação
+
+```bash
+npm view @gabrielwasz/veo-ui versions --json  # Listar todas as versões
+npm info @gabrielwasz/veo-ui dist-tags         # Ver tags (latest, beta, etc)
+```
+
+### Fluxo completo (copiar e colar)
+
+```bash
+# 1. Autenticar
+source .env && echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+
+# 2. Criar changeset
+cat > .changeset/fix-nome.md << 'EOF'
+---
+"@gabrielwasz/veo-ui": patch
+---
+
+fix: descrição do fix
+EOF
+
+# 3. Version bump
+npx changeset version
+
+# 4. Commit e push
+git add .changeset/pre.json CHANGELOG.md package.json
+git commit -m "chore: version packages — $(node -p "require('./package.json').version")"
+git push
+
+# 5. Publicar
+npm publish --access public --tag beta
+
+# 6. Limpar changeset temporário (se houver)
+rm .changeset/fix-nome.md 2>/dev/null || true
+```
+
+### Troubleshooting
+
+| Erro | Solução |
+|---|---|
+| `E403 You cannot publish over the previously published versions` | A versão já existe no npm. Rode `npx changeset version` novamente para fazer novo bump. |
+| `E401 Unauthorized` | Token inválido ou expirado. Gere um novo token no npmjs.com e atualize o `.env`. |
+| `.npmrc` commitado por engano | Adicione `.npmrc` ao `.gitignore` e remova do git: `git rm --cached .npmrc`. |
+
+### Segurança
+
+- `.env` está no `.gitignore` — **nunca commitar tokens**
+- `.npmrc` é gerado localmente e não deve ser commitado
+- Token com escopo `Publish` ou `Automation` apenas
+- Revogue tokens antigos em npmjs.com/settings/tokens se não forem mais usados
