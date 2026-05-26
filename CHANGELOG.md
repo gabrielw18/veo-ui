@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0-beta.5
+
+### Patch Changes
+
+- fix(Pagination): prevenir NaN quando total/perPage são inválidos
+
+  feat(Banner): adiciona componente de banner com carrossel
+
 ## 0.5.0-beta.4
 
 ### Patch Changes
