@@ -2,6 +2,8 @@ import type { IconWeight } from '@/components/primitives/Icon/Icon.types'
 
 export type { IconWeight }
 
+export type MenuItemPulseDot = 'green' | 'amber' | 'red'
+
 export interface MenuItemProps {
   label:       string
   icon?:       string
@@ -11,4 +13,5 @@ export interface MenuItemProps {
   showArrow?:  boolean
   badge?:          string
   showBadgeBullet?: boolean
+  pulseDot?: MenuItemPulseDot
 }

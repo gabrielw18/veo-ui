@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0-beta.0
+
+### Minor Changes
+
+- feat: `VeoTabs`, `VeoBreadcrumb`, `VeoPageHeader`, `VeoSearchInput`, `VeoIconButton`
+- feat(KpiCard): prop `sparklinePoints` e slot `#chart`
+- feat(MenuItem): prop `pulseDot` (`green` | `amber` | `red`)
+- feat(SubmenuItem): prop `bullet` (default `true`)
+- fix(Sidebar): largura 240px; logo area 56px alinhada ao topbar
+- fix(Topbar): altura 56px (3.5rem)
+- fix(IconButton): prop `accessibilityLabel` (compatível com `vue/attribute-hyphenation`)
+- chore(tokens): default `--veo-font-display` → Montserrat
+
 ## 0.5.0-beta.5
 
 ### Patch Changes

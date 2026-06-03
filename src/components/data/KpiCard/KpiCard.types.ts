@@ -17,4 +17,6 @@ export interface KpiCardProps {
   accent?: CardAccent
   glowOnHover?: boolean
   monoValue?: boolean
+  /** Mini bar sparkline rendered below the value when provided */
+  sparklinePoints?: number[]
 }

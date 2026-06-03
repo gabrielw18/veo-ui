@@ -34,7 +34,7 @@ const classList = computed(() => [
 .veo-topbar {
   display: flex;
   align-items: center;
-  height: var(--veo-space-16);
+  height: 3.5rem;
   background-color: var(--veo-bg-overlay);
   padding: 0 var(--veo-space-6);
   gap: var(--veo-space-4);

@@ -37,7 +37,13 @@ const rootClass = computed(() => [
   props.accent        && `-accent-${props.accent}`,
   props.glowOnHover   && '-glow-on-hover',
   props.monoValue     && '-mono-value',
+  props.sparklinePoints?.length && '-has-sparkline',
 ].filter(Boolean))
+
+const sparklineMax = computed(() => {
+  if (!props.sparklinePoints?.length) return 1
+  return Math.max(...props.sparklinePoints, 1)
+})
 </script>
 
 <template>
@@ -67,6 +73,23 @@ const rootClass = computed(() => [
     <div class="veo-kpi-card__body">
       <VeoSkeleton v-if="loading" width="120" height="36" />
       <p v-else class="veo-kpi-card__value">{{ value }}</p>
+    </div>
+
+    <div
+      v-if="sparklinePoints?.length && !loading"
+      class="veo-kpi-card__sparkline"
+      aria-hidden="true"
+    >
+      <span
+        v-for="(point, index) in sparklinePoints"
+        :key="index"
+        class="veo-kpi-card__spark-bar"
+        :style="{ height: `${Math.max(8, (point / sparklineMax) * 100)}%` }"
+      ></span>
+    </div>
+
+    <div v-if="$slots.chart && !loading" class="veo-kpi-card__chart">
+      <slot name="chart"></slot>
     </div>
 
     <div class="veo-kpi-card__footer">
@@ -133,6 +156,25 @@ const rootClass = computed(() => [
     font-family: var(--veo-font-mono);
     font-size: var(--veo-font-size-xs);
     color: var(--veo-text-disabled);
+  }
+
+  &__sparkline {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--veo-space-0-5);
+    height: var(--veo-space-6);
+    margin-top: calc(var(--veo-space-1) * -1);
+  }
+
+  &__spark-bar {
+    flex: 1;
+    min-height: var(--veo-space-1);
+    border-radius: var(--veo-radius-xxs) var(--veo-radius-xxs) 0 0;
+    background: color-mix(in srgb, var(--veo-brand-default) 55%, transparent);
+  }
+
+  &__chart {
+    margin-top: calc(var(--veo-space-1) * -1);
   }
 
   &.-mono-value .veo-kpi-card__value {

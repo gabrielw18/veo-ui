@@ -6,6 +6,7 @@ import type { SubmenuItemProps } from './SubmenuItem.types'
 const props = withDefaults(defineProps<SubmenuItemProps>(), {
   active:   false,
   disabled: false,
+  bullet:   true,
 })
 
 const classList = computed(() => [
@@ -23,7 +24,11 @@ const classList = computed(() => [
     :tabindex="disabled ? -1 : 0"
   >
     <div class="veo-submenu-item__content">
-      <span class="veo-submenu-item__bullet" aria-hidden="true"></span>
+      <span
+        v-if="bullet"
+        class="veo-submenu-item__bullet"
+        aria-hidden="true"
+      ></span>
       <span class="veo-submenu-item__label">
         <slot>{{ label }}</slot>
       </span>

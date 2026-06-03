@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<MenuItemProps>(), {
 const classList = computed(() => [
   props.active   && '-active',
   props.disabled && '-disabled',
+  props.pulseDot && `-pulse-${props.pulseDot}`,
 ].filter(Boolean))
 
 const iconComponent  = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
@@ -49,6 +50,11 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
     </div>
 
     <div class="veo-menu-item__right">
+      <span
+        v-if="pulseDot"
+        class="veo-menu-item__pulse"
+        aria-hidden="true"
+      ></span>
       <VeoBadge v-if="badge" :label="badge" variant="default" size="sm" :show-bullet="showBadgeBullet" />
       <component
         :is="ArrowRight"
@@ -135,6 +141,26 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
   // Arrow points down when item is expanded/active
   &.-active &__arrow {
     transform: rotate(90deg);
+  }
+
+  &__pulse {
+    width: var(--veo-space-1-5);
+    height: var(--veo-space-1-5);
+    border-radius: var(--veo-radius-full);
+    flex-shrink: 0;
+  }
+
+  &.-pulse-green &__pulse {
+    background: var(--veo-status-success);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--veo-status-success) 25%, transparent);
+  }
+
+  &.-pulse-amber &__pulse {
+    background: var(--veo-status-warning);
+  }
+
+  &.-pulse-red &__pulse {
+    background: var(--veo-status-error);
   }
 }
 </style>
