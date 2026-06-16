@@ -32,6 +32,10 @@ const classList = computed(() => [
     gap: 0;
   }
 
+  &.-gap-2xs {
+    gap: var(--veo-space-1);
+  }
+
   &.-gap-xs {
     gap: var(--veo-space-2);
   }
