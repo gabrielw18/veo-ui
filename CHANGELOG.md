@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0-beta.1
+
+### Minor Changes
+
+- 22f63c5: feat(layout): VeoStack, VeoCluster e VeoGrid + tier de gap `2xs`
+
+  Primitivas de composição de layout (flex/grid) com gap por token e prop `as`
+  para preservar a tag semântica (ul/dl/nav). `VeoCluster` cobre `justify`/`wrap`/
+  `baseline` — o que o `VeoRow` (grid 12-col) não faz; `VeoGrid` faz colunas fixas
+  (`cols`) ou auto-ajustáveis (`min` + `fit` para auto-fit vs auto-fill).
+
+  Adiciona o tier de gap `2xs` (= `--veo-space-1`) na escala compartilhada, também
+  disponível no `VeoRow`. Mudança aditiva — nada existente quebra.
+
+- 66a2c53: feat: VeoTabs, VeoBreadcrumb, VeoPageHeader, VeoSearchInput, VeoIconButton; KpiCard sparkline; MenuItem pulseDot; Sidebar/Topbar 240/56px
+
 ## 0.6.0-beta.0
 
 ### Minor Changes
