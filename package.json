@@ -31,8 +31,7 @@
     "tag": "beta"
   },
   "sideEffects": [
-    "**/*.css",
-    "**/*.vue"
+    "**/*.css"
   ],
   "scripts": {
     "prepare": "husky",

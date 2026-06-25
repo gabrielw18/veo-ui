@@ -35,9 +35,7 @@ export default defineConfig({
     cssCodeSplit: false,
     lib: {
       entry: resolve(dirname, 'src/index.ts'),
-      name: 'VeoUI',
       formats: ['es'],
-      fileName: 'index',
     },
     rollupOptions: {
       external: [
@@ -49,8 +47,18 @@ export default defineConfig({
         'embla-carousel-vue',
         'embla-carousel-autoplay',
         'embla-carousel-fade',
+        // dependencies (instaladas no consumidor) — externalizar evita bundlá-las
+        // no dist; o CSS do datepicker (subpath /dist/*.css) não casa e segue no index.css.
+        '@vuepic/vue-datepicker',
+        'maska',
       ],
       output: {
+        // D11: um arquivo por módulo (espelha src) → o barril fica tree-shakeable.
+        // Importar VeoStack não arrasta o módulo Chart (logo, nem chart.js/embla):
+        // cada dep pesada vive só no chunk do componente que a usa.
+        preserveModules: true,
+        preserveModulesRoot: 'src',
+        entryFileNames: '[name].js',
         exports: 'named',
         assetFileNames: 'index.[ext]',
       },
