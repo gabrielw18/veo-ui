@@ -6,6 +6,7 @@
   },
   "changesets": [
     "layout-primitives",
-    "shell-dashboard-components"
+    "shell-dashboard-components",
+    "tree-shakeable-dist"
   ]
 }
