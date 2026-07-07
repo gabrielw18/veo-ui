@@ -10,7 +10,7 @@ const meta: Meta<typeof VeoBadge> = {
   parameters: {
     docs: {
       description: {
-        component: 'Small status indicator used to label items with a color-coded category or state. Supports 6 color variants, 3 sizes, and an optional bullet.',
+        component: 'Small status indicator used to label items with a color-coded category or state. Supports color variants, semantic status variants, 3 sizes, and an optional bullet.',
       },
     },
   },
@@ -18,7 +18,7 @@ const meta: Meta<typeof VeoBadge> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'green', 'yellow', 'red', 'purple', 'blue'],
+      options: ['default', 'green', 'yellow', 'red', 'purple', 'blue', 'success', 'warning', 'error', 'info', 'neutral'],
     },
     size: {
       control: 'radio',
@@ -68,6 +68,28 @@ export const AllVariants: Story = {
           <VeoBadge variant="red"     label="Red"     size="sm" />
           <VeoBadge variant="purple"  label="Purple"  size="sm" />
         </div>
+      </div>
+    `,
+  }),
+}
+
+export const SemanticVariants: Story = {
+  render: () => ({
+    components: { VeoBadge },
+    parameters: {
+      docs: {
+        description: {
+          story: 'Semantic variants map to theme status tokens (`--veo-status-*`) instead of fixed colors, so they follow the active theme.',
+        },
+      },
+    },
+    template: `
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <VeoBadge variant="success" label="Success" />
+        <VeoBadge variant="warning" label="Warning" />
+        <VeoBadge variant="error"   label="Error" />
+        <VeoBadge variant="info"    label="Info" />
+        <VeoBadge variant="neutral" label="Neutral" />
       </div>
     `,
   }),

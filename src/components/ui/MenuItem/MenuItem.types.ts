@@ -11,7 +11,6 @@ export interface MenuItemProps {
   active?:     boolean
   disabled?:   boolean
   showArrow?:  boolean
-  badge?:          string
-  showBadgeBullet?: boolean
+  badge?:    string
   pulseDot?: MenuItemPulseDot
 }

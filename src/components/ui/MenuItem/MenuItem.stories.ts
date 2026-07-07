@@ -19,10 +19,9 @@ const meta: Meta<typeof VeoMenuItem> = {
   ],
 
   argTypes: {
-    icon:            { control: 'text' },
-    iconWeight:      { control: 'select', options: ['Linear', 'Bold', 'BoldDuotone', 'Outline', 'LineDuotone', 'Broken'] },
-    badge:           { control: 'text' },
-    showBadgeBullet: { control: 'boolean' },
+    icon:       { control: 'text' },
+    iconWeight: { control: 'select', options: ['Linear', 'Bold', 'BoldDuotone', 'Outline', 'LineDuotone', 'Broken'] },
+    badge:      { control: 'text' },
   },
 
   args: {
@@ -32,8 +31,7 @@ const meta: Meta<typeof VeoMenuItem> = {
     active:     false,
     disabled:   false,
     showArrow:  false,
-    badge:           '',
-    showBadgeBullet: true,
+    badge:      '',
   },
 }
 

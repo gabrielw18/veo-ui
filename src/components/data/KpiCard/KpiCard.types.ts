@@ -19,4 +19,6 @@ export interface KpiCardProps {
   monoValue?: boolean
   /** Mini bar sparkline rendered below the value when provided */
   sparklinePoints?: number[]
+  /** When true, the last sparkline bar renders in the accent color to highlight the most recent point */
+  sparklineHighlightLast?: boolean
 }

@@ -1,4 +1,15 @@
-export type BadgeVariant = 'default' | 'green' | 'yellow' | 'red' | 'purple' | 'blue'
+export type BadgeVariant =
+  | 'default'
+  | 'green'
+  | 'yellow'
+  | 'red'
+  | 'purple'
+  | 'blue'
+  | 'success'
+  | 'warning'
+  | 'error'
+  | 'info'
+  | 'neutral'
 
 export type BadgeSize = 'lg' | 'md' | 'sm'
 

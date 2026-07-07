@@ -14,9 +14,11 @@ const meta: Meta<typeof VeoKpiCard> = {
     value:        { control: 'text' },
     icon:         { control: 'text' },
     iconVariant:  { control: 'select', options: ['brand', 'green', 'amber', 'red', 'cyan'] },
-    change:       { control: 'number' },
-    changePeriod: { control: 'text' },
-    loading:      { control: 'boolean' },
+    change:                 { control: 'number' },
+    changePeriod:           { control: 'text' },
+    loading:                { control: 'boolean' },
+    sparklinePoints:        { control: 'object' },
+    sparklineHighlightLast: { control: 'boolean' },
   },
   args: {
     label:        'Active subscribers',
@@ -56,4 +58,19 @@ export const AllVariants: Story = {
 export const Loading: Story = {
   decorators: singleCardDecorator,
   args: { loading: true },
+}
+
+export const WithSparkline: Story = {
+  decorators: singleCardDecorator,
+  args: {
+    sparklinePoints: [4, 6, 5, 8, 7, 9, 12],
+  },
+}
+
+export const WithSparklineHighlightLast: Story = {
+  decorators: singleCardDecorator,
+  args: {
+    sparklinePoints:        [4, 6, 5, 8, 7, 9, 12],
+    sparklineHighlightLast: true,
+  },
 }

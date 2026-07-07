@@ -3,17 +3,14 @@ import { computed } from 'vue'
 
 import * as SolarIcons from '@solar-icons/vue'
 
-import { VeoBadge } from '@/components/primitives/Badge'
-
 import type { MenuItemProps } from './MenuItem.types'
 import type { Component } from 'vue'
 
 const props = withDefaults(defineProps<MenuItemProps>(), {
-  iconWeight:      'Bold',
-  active:          false,
-  disabled:        false,
-  showArrow:       false,
-  showBadgeBullet: true,
+  iconWeight: 'Bold',
+  active:     false,
+  disabled:   false,
+  showArrow:  false,
 })
 
 const classList = computed(() => [
@@ -55,7 +52,7 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
         class="veo-menu-item__pulse"
         aria-hidden="true"
       ></span>
-      <VeoBadge v-if="badge" :label="badge" variant="default" size="sm" :show-bullet="showBadgeBullet" />
+      <span v-if="badge" class="veo-menu-item__count">{{ badge }}</span>
       <component
         :is="ArrowRight"
         v-if="showArrow"
@@ -149,6 +146,17 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
     height: var(--veo-space-1-5);
     border-radius: var(--veo-radius-full);
     flex-shrink: 0;
+  }
+
+  &__count {
+    flex-shrink: 0;
+    font-family: var(--veo-font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: var(--veo-bg-surface-2);
+    color: var(--veo-text-secondary);
   }
 
   &.-pulse-green &__pulse {

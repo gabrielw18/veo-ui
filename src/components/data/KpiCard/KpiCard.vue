@@ -8,8 +8,9 @@ import { VeoIconBox } from '@/components/primitives/IconBox'
 import type { KpiCardProps } from './KpiCard.types'
 
 const props = withDefaults(defineProps<KpiCardProps>(), {
-  iconVariant: 'brand',
-  loading:     false,
+  iconVariant:            'brand',
+  loading:                false,
+  sparklineHighlightLast: false,
 })
 
 const iconBoxVariantMap = {
@@ -84,6 +85,7 @@ const sparklineMax = computed(() => {
         v-for="(point, index) in sparklinePoints"
         :key="index"
         class="veo-kpi-card__spark-bar"
+        :class="sparklineHighlightLast && index === sparklinePoints.length - 1 && '-last'"
         :style="{ height: `${Math.max(8, (point / sparklineMax) * 100)}%` }"
       ></span>
     </div>
@@ -171,6 +173,10 @@ const sparklineMax = computed(() => {
     min-height: var(--veo-space-1);
     border-radius: var(--veo-radius-xxs) var(--veo-radius-xxs) 0 0;
     background: color-mix(in srgb, var(--veo-brand-default) 55%, transparent);
+
+    &.-last {
+      background: var(--veo-accent-default);
+    }
   }
 
   &__chart {

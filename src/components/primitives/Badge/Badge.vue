@@ -96,5 +96,35 @@ const classList = computed(() => [`-${props.variant}`, `-${props.size}`])
     border-color:     var(--veo-status-info);
     background-color: var(--veo-status-info-bg);
   }
+
+  &.-success {
+    color:            var(--veo-status-success);
+    border-color:     var(--veo-status-success);
+    background-color: var(--veo-status-success-bg);
+  }
+
+  &.-warning {
+    color:            var(--veo-status-warning);
+    border-color:     var(--veo-status-warning);
+    background-color: var(--veo-status-warning-bg);
+  }
+
+  &.-error {
+    color:            var(--veo-status-error);
+    border-color:     var(--veo-status-error);
+    background-color: var(--veo-status-error-bg);
+  }
+
+  &.-info {
+    color:            var(--veo-status-info);
+    border-color:     var(--veo-status-info);
+    background-color: var(--veo-status-info-bg);
+  }
+
+  &.-neutral {
+    color:            var(--veo-text-secondary);
+    border-color:     var(--veo-border-strong);
+    background-color: var(--veo-bg-surface-2);
+  }
 }
 </style>
