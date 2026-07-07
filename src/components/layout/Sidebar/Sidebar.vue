@@ -52,6 +52,7 @@ function toggleCollapse() {
 .veo-sidebar {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   width: 240px;
   height: 100%;
   background-color: var(--veo-bg-overlay);
@@ -62,6 +63,12 @@ function toggleCollapse() {
 
   &.-collapsed {
     width: 64px;
+  }
+
+  &__logo,
+  &__nav,
+  &__footer {
+    box-sizing: border-box;
   }
 
   &__logo {

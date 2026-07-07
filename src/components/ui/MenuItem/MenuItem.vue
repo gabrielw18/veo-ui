@@ -73,6 +73,7 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
   display: flex;
   align-items: center;
   justify-content: space-between;
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
   padding: 12px 12px 12px 14px;
@@ -87,7 +88,7 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
   }
 
   &.-active {
-    background-color: var(--veo-transparent-blue);
+    background-color: var(--veo-menu-item-active-bg);
     color: var(--veo-brand-default);
   }
 
@@ -107,7 +108,7 @@ const ArrowRight     = SolarIcons.AltArrowRight as Component
     transform: translateY(-50%);
     width: 3px;
     height: 24px;
-    background-color: var(--veo-brand-default);
+    background-color: var(--veo-menu-item-active-bar);
     border-radius: 0 var(--veo-radius-md) var(--veo-radius-md) 0;
   }
 

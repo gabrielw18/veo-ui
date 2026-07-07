@@ -274,6 +274,10 @@ $veo-font-stack-mono:  'Courier New', Courier, monospace                        
     color-mix(in srgb, var(--veo-status-info) 55%, var(--veo-brand-default)) 100%
   );
 
+  // — Menu lateral (consumidores sobrescrevem p/ identidade — ex. Integra usa accent no active bar)
+  --veo-menu-item-active-bar: var(--veo-brand-default);
+  --veo-menu-item-active-bg:  var(--veo-transparent-blue);
+
   // — Charts (cores via CSS vars — sem Chart.js acoplado aqui)
   --veo-chart-color-1: var(--veo-brand-default);
   --veo-chart-color-2: var(--veo-accent-default);

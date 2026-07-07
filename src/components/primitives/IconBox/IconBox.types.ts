@@ -6,10 +6,13 @@ export type IconBoxVariant = 'blue' | 'green' | 'amber' | 'red' | 'purple' | 'gh
 
 export type IconBoxGradient = 'primary' | 'secondary' | 'tertiary' | 'quaternary'
 
+export type IconBoxSize = 'sm' | 'md'
+
 export interface IconBoxProps {
   variant?: IconBoxVariant
   icon?:    string
   weight?:  IconWeight
+  size?:    IconBoxSize
   /** Quando definido, substitui o preenchimento sólido do `variant` por um gradiente semântico. */
   gradient?: IconBoxGradient
 }

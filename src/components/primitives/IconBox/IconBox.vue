@@ -9,14 +9,20 @@ import type { Component } from 'vue'
 const props = withDefaults(defineProps<IconBoxProps>(), {
   variant: 'blue',
   weight:  'Linear',
+  size:    'md',
 })
 
 const classList = computed(() => {
+  const classes = [`-${props.size}`]
   if (props.gradient) {
-    return ['-gradient', `-grad-${props.gradient}`]
+    classes.push('-gradient', `-grad-${props.gradient}`)
+  } else {
+    classes.push(`-${props.variant}`)
   }
-  return [`-${props.variant}`]
+  return classes
 })
+
+const iconSize = computed(() => props.size === 'sm' ? 20 : 24)
 
 const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
 </script>
@@ -26,7 +32,7 @@ const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, 
     <component
       :is="iconComponent"
       v-if="iconComponent"
-      :size="18"
+      :size="iconSize"
       :weight="weight"
       aria-hidden="true"
     />
@@ -36,14 +42,23 @@ const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, 
 
 <style lang="scss">
 .veo-icon-box {
+  --veo-icon-box-dimension: 40px;
+  --veo-icon-box-padding: 8px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-sizing: border-box;
   border-radius: var(--veo-radius-md);
-  width: 38px;
-  height: 38px;
-  padding: 10px;
+  width: var(--veo-icon-box-dimension);
+  height: var(--veo-icon-box-dimension);
+  padding: var(--veo-icon-box-padding);
+
+  &.-sm {
+    --veo-icon-box-dimension: 32px;
+    --veo-icon-box-padding: 6px;
+  }
 
   &.-blue   { background-color: var(--veo-transparent-blue);   color: var(--veo-brand-default); }
   &.-green  { background-color: var(--veo-transparent-green);  color: var(--veo-status-success); }

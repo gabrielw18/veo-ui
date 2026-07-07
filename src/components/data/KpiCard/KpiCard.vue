@@ -121,8 +121,8 @@ const sparklineMax = computed(() => {
   }
 
   &__icon-placeholder {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
   }
 
