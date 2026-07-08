@@ -50,7 +50,14 @@ export default defineConfig({
         // dependencies (instaladas no consumidor) — externalizar evita bundlá-las
         // no dist; o CSS do datepicker (subpath /dist/*.css) não casa e segue no index.css.
         '@vuepic/vue-datepicker',
-        'maska',
+        // regex (não string exata): o Input importa o subpath `maska/vue`, que
+        // `'maska'` sozinho NÃO casa → o subpath era bundlado com caminho quebrado.
+        /^maska(\/|$)/,
+        // date-fns: o DatePicker importa `date-fns/locale` (ptBR). Sem externalizar,
+        // o preserveModules bundla em dist/node_modules/date-fns/... com um caminho
+        // que o loader ESM do Node NÃO resolve em produção (SSR/serverless) → 500.
+        // Externalizado + declarado em dependencies, resolve do node_modules do consumidor.
+        /^date-fns(\/|$)/,
       ],
       output: {
         // D11: um arquivo por módulo (espelha src) → o barril fica tree-shakeable.
