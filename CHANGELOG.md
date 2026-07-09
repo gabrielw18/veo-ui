@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.0-beta.6
+
+### Minor Changes
+
+- feat(patterns): VeoTableSection — wrapper que padroniza o ritmo vertical de uma seção de tabela
+
+  Novo componente aditivo que envolve a `VeoTable` e é dono do espaçamento vertical de ponta
+  a ponta: header (título/eyebrow/subtítulo + `#actions`) → toolbar de filtros (reusa o
+  `VeoTableToolbar` por dentro, com `#filters`/`#filter-actions`/`#bulk-actions` e
+  `selectedCount`) → corpo (a tabela) → `#footer` (paginação/contadores). Usa um único `gap`
+  de flex-column (`sm`/`md`/`lg` → tokens `--veo-space-3/4/6`), então regiões ausentes
+  colapsam sozinhas e o consumidor não precisa gerenciar margens ad-hoc.
+
+  Resolve a "alucinação de layout" no topo de telas com tabela: o DS passa a **entregar** o
+  padrão de espaçamento em vez de depender de CSS local por página. Nada existente muda —
+  `VeoTable`, `VeoTableToolbar` e `VeoPageHeader` seguem intactos.
+
 ## 0.6.0-beta.2
 
 ### Patch Changes
