@@ -10,17 +10,19 @@ const meta: Meta<typeof VeoPopover> = {
   argTypes: {
     placement:           {
       control: 'select',
-      options: ['top', 'bottom', 'bottom-start', 'bottom-end', 'left', 'right'],
+      options: ['top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left', 'right'],
     },
     offset:              { control: 'number' },
     closeOnClickOutside: { control: 'boolean' },
     disabled:            { control: 'boolean' },
+    teleport:            { control: 'boolean' },
   },
   args: {
     placement:           'bottom',
     offset:              8,
     closeOnClickOutside: true,
     disabled:            false,
+    teleport:            true,
   },
   decorators: [
     () => ({ template: '<div style="display:flex;align-items:center;justify-content:center;min-height:300px;padding:4rem"><story /></div>' }),
@@ -80,6 +82,30 @@ export const AllPlacements: Story = {
           <VeoButton variant="secondary" label="Right" />
           <template #content><p style="margin:0;font-size:0.875rem">Popover right</p></template>
         </VeoPopover>
+      </div>
+    `,
+  }),
+}
+
+/** Reproduz o clip clássico: overflow no wrapper + menu na última linha. */
+export const InsideOverflow: Story = {
+  render: () => ({
+    components: { VeoPopover, VeoButton },
+    template: `
+      <div style="max-height:160px;overflow:auto;border:1px solid var(--veo-border-default);border-radius:8px;padding:8px;width:280px">
+        <div v-for="n in 6" :key="n" style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--veo-border-default)">
+          <span style="font-size:0.875rem">Linha {{ n }}</span>
+          <VeoPopover placement="bottom-end">
+            <VeoButton variant="ghost" size="sm" label="⋯" />
+            <template #content>
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:10rem">
+                <button type="button" style="all:unset;padding:6px 8px;cursor:pointer;font-size:0.8125rem">Bloquear</button>
+                <button type="button" style="all:unset;padding:6px 8px;cursor:pointer;font-size:0.8125rem">Permissões</button>
+                <button type="button" style="all:unset;padding:6px 8px;cursor:pointer;font-size:0.8125rem;color:var(--veo-status-error)">Excluir</button>
+              </div>
+            </template>
+          </VeoPopover>
+        </div>
       </div>
     `,
   }),
