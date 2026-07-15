@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
           :id="listboxId"
           ref="listbox"
           class="veo-select__list"
-          :class="{ '-teleport': teleport, '-up': dropUp }"
+          :class="[`-${size}`, { '-teleport': teleport, '-up': dropUp }]"
           :style="teleport ? listStyle : undefined"
           role="listbox"
           :aria-labelledby="label ? `${fieldId}-label` : undefined"
@@ -415,8 +415,10 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: space-between;
     gap: var(--veo-space-3);
-    min-height: 40px;
-    padding: 10px 12px;
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 12px 0 15px;
     border-radius: var(--veo-radius-sm);
     @include text-body;
     color: var(--veo-text-primary);
@@ -468,9 +470,11 @@ onBeforeUnmount(() => {
     font-size: var(--veo-font-size-sm);
   }
 
-  &.-sm .veo-select__option {
-    min-height: 36px;
-    padding: 8px 10px;
+  /* size na listbox (teleport sai do ancestral .-sm) */
+  &__list.-sm .veo-select__option {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
     font-size: var(--veo-font-size-sm);
   }
 

@@ -8,6 +8,7 @@
     "fix-datefns-external",
     "layout-primitives",
     "popover-teleport-overflow",
+    "select-option-height-match-trigger",
     "shell-dashboard-components",
     "tree-shakeable-dist"
   ]

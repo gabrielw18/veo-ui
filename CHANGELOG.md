@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.8
+
+### Patch Changes
+
+- fix(Select): altura das opções do drop alinhada ao trigger (`md` 44px / `sm` 32px); size na listbox teleporta
+
 ## 0.6.0-beta.7
 
 ### Patch Changes
