@@ -10,9 +10,18 @@ export interface IntegrationStatusRowProps {
   lastSyncLabel?: string
   errorMessage?: string
   icon?: string
+  /** Segunda linha descritiva (fica acima de lastSyncLabel quando presente). */
+  description?: string
+  /** Mostra um toggle de ativação na linha (à esquerda das ações). */
+  showToggle?: boolean
+  /** Estado do toggle (v-model:enabled). */
+  enabled?: boolean
+  /** aria-label do toggle. */
+  toggleLabel?: string
 }
 
 export interface IntegrationStatusRowEmits {
   (e: 'sync', slug?: string): void
   (e: 'configure', slug?: string): void
+  (e: 'toggle', value: boolean, slug?: string): void
 }

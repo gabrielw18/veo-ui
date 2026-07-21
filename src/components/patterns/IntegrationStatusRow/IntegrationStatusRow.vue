@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import { VeoToggle } from '@/components/forms/Toggle'
 import { VeoBadge } from '@/components/primitives/Badge'
 import { VeoButton } from '@/components/primitives/Button'
 import { VeoIcon } from '@/components/primitives/Icon'
@@ -39,6 +40,7 @@ function statSummary() {
       </div>
       <div class="veo-integration-status-row__info">
         <p class="veo-integration-status-row__name">{{ name }}</p>
+        <p v-if="description" class="veo-integration-status-row__desc">{{ description }}</p>
         <p v-if="errorMessage && status === 'error'" class="veo-integration-status-row__error-msg">
           {{ errorMessage }}
         </p>
@@ -50,10 +52,17 @@ function statSummary() {
 
     <div class="veo-integration-status-row__meta">
       <span v-if="primaryStat" class="veo-integration-status-row__stat">{{ statSummary() }}</span>
+      <slot name="chips"></slot>
       <VeoBadge :label="statusInfo.label" :variant="statusInfo.variant" size="sm" />
     </div>
 
     <div class="veo-integration-status-row__actions">
+      <VeoToggle
+        v-if="showToggle"
+        :model-value="!!enabled"
+        :aria-label="toggleLabel ?? 'Ativar'"
+        @update:model-value="(v: boolean) => emit('toggle', v, slug)"
+      />
       <VeoButton
         variant="ghost"
         size="sm"
@@ -122,6 +131,12 @@ function statSummary() {
     font-size: var(--veo-font-size-sm);
     font-weight: var(--veo-font-weight-semibold);
     color: var(--veo-text-primary);
+    margin: 0;
+  }
+
+  &__desc {
+    font-size: var(--veo-font-size-xs);
+    color: var(--veo-text-secondary);
     margin: 0;
   }
 

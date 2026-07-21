@@ -1,3 +1,5 @@
+import { VeoBadge } from '@/components/primitives/Badge'
+
 import { VeoIntegrationStatusRow } from '.'
 
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
@@ -24,6 +26,27 @@ export default meta
 type Story = StoryObj<typeof VeoIntegrationStatusRow>
 
 export const Playground: Story = {}
+
+export const WithToggleAndChips: Story = {
+  render: (args) => ({
+    components: { VeoIntegrationStatusRow, VeoBadge },
+    setup:      () => ({ args }),
+    template:   `
+      <VeoIntegrationStatusRow v-bind="args">
+        <template #chips>
+          <VeoBadge label="Modo teste" variant="yellow" size="sm" />
+          <VeoBadge label="ERP → Loja" variant="default" size="sm" />
+        </template>
+      </VeoIntegrationStatusRow>
+    `,
+  }),
+  args: {
+    showToggle:  true,
+    enabled:     true,
+    description: 'Títulos, descrições e tags',
+    primaryStat: { value: 'Semanal', label: 'Agendamento' },
+  },
+}
 
 export const AllStatuses: Story = {
   render: () => ({
