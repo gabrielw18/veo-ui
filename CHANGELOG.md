@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.13
+
+### Minor Changes
+
+- fae6fbf: feat: `toggleDisabled` no IntegrationStatusRow; linhas de Table acessíveis por teclado (`interactiveRows`: tabindex + Enter/Espaço + focus ring); prop `loading` no Drawer (paridade com Modal). Tudo opt-in/retrocompatível.
+
 ## 0.6.0-beta.12
 
 ### Minor Changes
