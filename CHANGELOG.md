@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.11
+
+### Minor Changes
+
+- 7034371: feat(IntegrationStatusRow): prop `statusLabel` para i18n do badge de status
+
+  Sobrescreve o texto do badge (ex.: "Ativo"/"Indisponível"); a variante/cor continua vindo de `status`. Opcional — sem ela, o label default (inglês) é inalterado.
+
 ## 0.6.0-beta.10
 
 ### Patch Changes
