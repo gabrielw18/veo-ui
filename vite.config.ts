@@ -73,22 +73,32 @@ export default defineConfig({
     sourcemap: true,
   },
   test: {
-    projects: [{
-      extends: true,
-      plugins: [
-        storybookTest({ configDir: path.join(dirname, '.storybook') }),
-      ],
-      test: {
-        name: 'storybook',
-        browser: {
-          enabled: true,
-          headless: true,
-          provider: playwright({}),
-          instances: [{ browser: 'chromium' }],
+    projects: [
+      {
+        extends: true,
+        plugins: [
+          storybookTest({ configDir: path.join(dirname, '.storybook') }),
+        ],
+        test: {
+          name: 'storybook',
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({}),
+            instances: [{ browser: 'chromium' }],
+          },
+          pool: 'forks',
+          singleFork: true,
         },
-        pool: 'forks',
-        singleFork: true,
       },
-    }],
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'node',
+          include: ['src/**/*.test.ts'],
+        },
+      },
+    ],
   },
 })
