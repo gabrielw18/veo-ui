@@ -6,6 +6,7 @@
   },
   "changesets": [
     "fix-datefns-external",
+    "integration-status-row-hide-sync",
     "integration-status-row-mobile-stack",
     "integration-status-row-status-label",
     "integration-status-row-toggle",

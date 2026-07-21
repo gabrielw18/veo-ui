@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.12
+
+### Minor Changes
+
+- 7a1a993: feat(IntegrationStatusRow): prop `hideSync` — esconde o botão de sync em linhas cuja única ação é configurar (ex.: módulos). Opcional; default mantém o botão.
+
 ## 0.6.0-beta.11
 
 ### Minor Changes
