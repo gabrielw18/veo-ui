@@ -3,7 +3,7 @@ export interface VeoMessages {
   integrationActions: { sync: string; configure: string }
   inquiryStatus: { new: string; active: string; won: string; lost: string }
   listingStatus: { active: string; pending: string; draft: string; archived: string }
-  actions: { close: string; closeModal: string; closeDrawer: string; closeToast: string }
+  actions: { close: string; closeModal: string; closeDrawer: string; closeToast: string; edit: string; delete: string }
   search: { placeholder: string }
   table: { emptyDescription: string }
 }

@@ -8,10 +8,7 @@ import { useVeoLocale } from '@/locale'
 
 import type { IntegrationCardEmits, IntegrationCardProps, IntegrationStatus } from './IntegrationCard.types'
 
-const props = withDefaults(defineProps<IntegrationCardProps>(), {
-  syncLabel:      'Sync',
-  configureLabel: 'Configure',
-})
+const props = defineProps<IntegrationCardProps>()
 
 const emit = defineEmits<IntegrationCardEmits>()
 
@@ -33,6 +30,9 @@ const statusMap = computed<Record<IntegrationStatus, { label: string; variant: '
 const statusInfo = computed(() => statusMap.value[props.status])
 
 const isInactive = computed(() => props.status === 'inactive')
+
+const syncLabelResolved = computed(() => props.syncLabel ?? t('integrationActions.sync'))
+const configureLabelResolved = computed(() => props.configureLabel ?? t('integrationActions.configure'))
 </script>
 
 <template>
@@ -71,7 +71,7 @@ const isInactive = computed(() => props.status === 'inactive')
     <div class="veo-integration-card__actions">
       <slot name="actions">
         <VeoButton
-          :label="syncLabel"
+          :label="syncLabelResolved"
           variant="secondary"
           size="sm"
           leading-icon="Refresh"
@@ -79,7 +79,7 @@ const isInactive = computed(() => props.status === 'inactive')
           @click.stop="emit('sync')"
         />
         <VeoButton
-          :label="configureLabel"
+          :label="configureLabelResolved"
           variant="ghost"
           size="sm"
           @click.stop="emit('configure')"

@@ -12,8 +12,6 @@ const props = withDefaults(defineProps<ListingCardProps>(), {
   loading:          false,
   selected:         false,
   hideMedia:        false,
-  editAriaLabel:    'Edit item',
-  deleteAriaLabel:  'Delete item',
 })
 
 const emit = defineEmits<ListingCardEmits>()
@@ -40,6 +38,9 @@ const statusInfo = computed(() => {
   const base = statusMap.value[props.status]
   return { ...base, label: props.statusLabel ?? base.label }
 })
+
+const editAriaLabelResolved = computed(() => props.editAriaLabel ?? t('actions.edit'))
+const deleteAriaLabelResolved = computed(() => props.deleteAriaLabel ?? t('actions.delete'))
 
 function metaLine(item: NonNullable<ListingCardProps['detailLines']>[number]) {
   if (item.label) return `${item.label}: ${item.value}`
@@ -138,14 +139,14 @@ function onKeydown(e: KeyboardEvent) {
           variant="ghost"
           size="sm"
           leading-icon="Pen"
-          :aria-label="editAriaLabel"
+          :aria-label="editAriaLabelResolved"
           @click="emit('edit', id)"
         />
         <VeoButton
           variant="ghost"
           size="sm"
           leading-icon="TrashBinMinimalistic"
-          :aria-label="deleteAriaLabel"
+          :aria-label="deleteAriaLabelResolved"
           @click="emit('delete', id)"
         />
       </slot>
