@@ -1,4 +1,7 @@
+import { getCurrentInstance } from 'vue'
+
 import { VeoBadge } from '@/components/primitives/Badge'
+import { VeoUI, mergeMessages, ptBR } from '@/locale'
 
 import { VeoIntegrationStatusRow } from '.'
 
@@ -91,4 +94,22 @@ export const ToggleDisabled: Story = {
     toggleDisabled: true,
     description:    'Persistência em andamento — toggle bloqueado até concluir.',
   },
+}
+
+export const WithLocaleOverride: Story = {
+  args: {
+    status: 'active',
+    // statusLabel de propósito omitido: o rótulo abaixo ("Ligado") vem do
+    // locale injetado via VeoUI, não de override por-instância.
+  },
+  decorators: [
+    () => ({
+      setup() {
+        const app = getCurrentInstance()?.appContext.app
+        app?.use(VeoUI, { locale: mergeMessages(ptBR, { integrationStatus: { active: 'Ligado' } }) })
+        return {}
+      },
+      template: '<story />',
+    }),
+  ],
 }
