@@ -13,6 +13,7 @@ const props = withDefaults(defineProps<TableProps<T>>(), {
   emptyTitle:      'Nenhum resultado',
   emptyDescription: 'Tente ajustar os filtros ou adicione novos itens.',
   selectedRows:    () => [],
+  interactiveRows: false,
 })
 
 const emit = defineEmits<TableEmits<T>>()
@@ -67,6 +68,14 @@ function toggleRow(row: T) {
 
 function isSelected(row: T) {
   return findSelectedIndex(row) !== -1
+}
+
+function onRowKeydown(e: KeyboardEvent, row: T) {
+  if (!props.interactiveRows) return
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault()
+    emit('row-click', row)
+  }
 }
 </script>
 
@@ -143,8 +152,10 @@ function isSelected(row: T) {
             v-for="row in rows"
             :key="String(row[rowKey] ?? Math.random())"
             class="veo-table__row"
-            :class="isSelected(row) && '-selected'"
+            :class="[isSelected(row) && '-selected', interactiveRows && '-interactive']"
+            :tabindex="interactiveRows ? 0 : undefined"
             @click="emit('row-click', row)"
+            @keydown="onRowKeydown($event, row)"
           >
             <td v-if="selectable" class="veo-table__td -check" @click.stop>
               <VeoCheckbox
@@ -235,6 +246,10 @@ function isSelected(row: T) {
 
     &.-selected {
       background-color: var(--veo-brand-subtle);
+    }
+
+    &.-interactive {
+      @include focus-visible-ring;
     }
   }
 

@@ -11,6 +11,8 @@ export interface DrawerProps {
   hideClose?: boolean
   noCloseOnBackdrop?: boolean
   noCloseOnEsc?: boolean
+  /** Bloqueia fechar (ESC, backdrop, botão X) e mostra overlay com spinner. */
+  loading?: boolean
 }
 
 export interface DrawerEmits {

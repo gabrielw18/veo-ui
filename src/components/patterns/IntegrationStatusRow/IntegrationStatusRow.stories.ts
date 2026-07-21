@@ -82,3 +82,13 @@ export const ConfigureOnly: Story = {
     hideSync:    true,
   },
 }
+
+export const ToggleDisabled: Story = {
+  args: {
+    status:         'active',
+    showToggle:     true,
+    enabled:        true,
+    toggleDisabled: true,
+    description:    'Persistência em andamento — toggle bloqueado até concluir.',
+  },
+}

@@ -26,6 +26,7 @@ const meta: Meta<typeof VeoDrawer> = {
     hideClose:         { control: 'boolean' },
     noCloseOnBackdrop: { control: 'boolean' },
     noCloseOnEsc:      { control: 'boolean' },
+    loading:           { control: 'boolean' },
   },
 
   args: {
@@ -55,6 +56,40 @@ export const Playground: Story = {
           <template #footer>
             <VeoButton label="Cancelar" variant="secondary" @click="open = false" />
             <VeoButton label="Salvar" @click="open = false" />
+          </template>
+        </VeoDrawer>
+      </div>
+    `,
+  }),
+}
+
+export const Loading: Story = {
+  args: {
+    title:   'Processando',
+    caption: 'Aguarde enquanto concluímos a operação.',
+  },
+  render: (args) => ({
+    components: { VeoDrawer, VeoButton },
+    setup() {
+      const open = ref(false)
+      const busy = ref(true)
+      function openDrawer() {
+        busy.value = true
+        open.value = true
+      }
+      function finish() {
+        busy.value = false
+      }
+      return { args, open, busy, openDrawer, finish }
+    },
+    template: `
+      <div>
+        <VeoButton label="Abrir drawer loading" @click="openDrawer" />
+        <VeoDrawer v-bind="args" v-model="open" :loading="busy">
+          <p style="margin: 0; color: var(--veo-text-secondary);">O overlay bloqueia interação até <code>loading</code> ser falso.</p>
+          <template #footer>
+            <VeoButton label="Fechar" variant="secondary" :disabled="busy" @click="open = false" />
+            <VeoButton label="Simular fim" variant="secondary" @click="finish" />
           </template>
         </VeoDrawer>
       </div>

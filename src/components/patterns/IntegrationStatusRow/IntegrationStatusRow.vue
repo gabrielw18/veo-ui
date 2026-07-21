@@ -60,6 +60,7 @@ function statSummary() {
       <VeoToggle
         v-if="showToggle"
         :model-value="!!enabled"
+        :disabled="toggleDisabled"
         :aria-label="toggleLabel ?? 'Ativar'"
         @update:model-value="(v: boolean) => emit('toggle', v, slug)"
       />

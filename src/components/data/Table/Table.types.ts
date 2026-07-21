@@ -20,6 +20,8 @@ export interface TableProps<T = Record<string, unknown>> {
   emptyDescription?: string
   sortKey?: string
   sortDirection?: TableSortDirection
+  /** Torna as linhas focáveis e ativáveis por teclado (Enter/Espaço disparam `row-click`). Ligue quando o consumidor escutar `row-click`. */
+  interactiveRows?: boolean
 }
 
 export interface TableEmits<T = Record<string, unknown>> {

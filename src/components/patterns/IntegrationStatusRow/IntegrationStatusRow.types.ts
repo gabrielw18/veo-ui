@@ -22,6 +22,8 @@ export interface IntegrationStatusRowProps {
   statusLabel?: string
   /** Esconde o botão de sync — para linhas cuja única ação é configurar (ex.: módulo, que não tem "sincronizar" avulso). */
   hideSync?: boolean
+  /** Desabilita o toggle da linha (ex.: persistência em andamento). */
+  toggleDisabled?: boolean
 }
 
 export interface IntegrationStatusRowEmits {

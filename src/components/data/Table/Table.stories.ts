@@ -138,6 +138,31 @@ export const WithSelection = {
   }),
 }
 
+export const InteractiveRows = {
+  render: () => ({
+    components: { VeoTable, VeoBadge },
+    setup() {
+      const lastClicked = ref<string | null>(null)
+      function onRowClick(row: Record<string, unknown>) {
+        lastClicked.value = String(row.name)
+      }
+      return { columns, rows: allRows, statusLabel, statusVariant, lastClicked, onRowClick }
+    },
+    template: `
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <p style="font-size:13px;color:var(--veo-text-muted);margin:0">
+          Linhas focáveis via Tab; Enter/Espaço disparam o clique. Último clicado: {{ lastClicked ?? '—' }}
+        </p>
+        <VeoTable :columns="columns" :rows="rows" interactive-rows @row-click="onRowClick">
+          <template #cell-status="{ value }">
+            <VeoBadge :label="statusLabel[value]" :variant="statusVariant[value]" size="sm" />
+          </template>
+        </VeoTable>
+      </div>
+    `,
+  }),
+}
+
 export const Loading = {
   render: () => ({
     components: { VeoTable },
