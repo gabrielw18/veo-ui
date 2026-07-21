@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.14
+
+### Minor Changes
+
+- 7eaee2e: feat(locale): sistema de i18n leve (zero-dep). `VeoMessages`/`ptBR`/`useVeoLocale`/`VeoUI` plugin; strings de status, aria e placeholders passam por `t()` com default pt-BR (fallback embutido). Textos default de status mudam de inglês para pt-BR.
+
 ## 0.6.0-beta.13
 
 ### Minor Changes
