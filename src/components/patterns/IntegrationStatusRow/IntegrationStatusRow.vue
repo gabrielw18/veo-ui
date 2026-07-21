@@ -53,7 +53,7 @@ function statSummary() {
     <div class="veo-integration-status-row__meta">
       <span v-if="primaryStat" class="veo-integration-status-row__stat">{{ statSummary() }}</span>
       <slot name="chips"></slot>
-      <VeoBadge :label="statusInfo.label" :variant="statusInfo.variant" size="sm" />
+      <VeoBadge :label="statusLabel ?? statusInfo.label" :variant="statusInfo.variant" size="sm" />
     </div>
 
     <div class="veo-integration-status-row__actions">

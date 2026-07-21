@@ -66,3 +66,10 @@ export const AllStatuses: Story = {
     `,
   }),
 }
+
+export const WithLocalizedStatus: Story = {
+  args: {
+    status:      'inactive',
+    statusLabel: 'Indisponível',
+  },
+}

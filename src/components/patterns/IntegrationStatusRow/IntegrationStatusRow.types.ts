@@ -18,6 +18,8 @@ export interface IntegrationStatusRowProps {
   enabled?: boolean
   /** aria-label do toggle. */
   toggleLabel?: string
+  /** Sobrescreve o texto do badge de status (i18n); a variante/cor segue `status`. */
+  statusLabel?: string
 }
 
 export interface IntegrationStatusRowEmits {
