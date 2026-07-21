@@ -73,3 +73,12 @@ export const WithLocalizedStatus: Story = {
     statusLabel: 'Indisponível',
   },
 }
+export const ConfigureOnly: Story = {
+  args: {
+    status:      'active',
+    statusLabel: 'Ativo',
+    showToggle:  true,
+    enabled:     true,
+    hideSync:    true,
+  },
+}

@@ -64,6 +64,7 @@ function statSummary() {
         @update:model-value="(v: boolean) => emit('toggle', v, slug)"
       />
       <VeoButton
+        v-if="!hideSync"
         variant="ghost"
         size="sm"
         leading-icon="Refresh"

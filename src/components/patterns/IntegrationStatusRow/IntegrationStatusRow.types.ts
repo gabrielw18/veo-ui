@@ -20,6 +20,8 @@ export interface IntegrationStatusRowProps {
   toggleLabel?: string
   /** Sobrescreve o texto do badge de status (i18n); a variante/cor segue `status`. */
   statusLabel?: string
+  /** Esconde o botão de sync — para linhas cuja única ação é configurar (ex.: módulo, que não tem "sincronizar" avulso). */
+  hideSync?: boolean
 }
 
 export interface IntegrationStatusRowEmits {
