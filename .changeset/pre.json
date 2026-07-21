@@ -6,6 +6,7 @@
   },
   "changesets": [
     "fix-datefns-external",
+    "integration-status-row-mobile-stack",
     "integration-status-row-toggle",
     "layout-primitives",
     "popover-teleport-overflow",
