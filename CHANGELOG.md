@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.9
+
+### Minor Changes
+
+- d637e17: feat(IntegrationStatusRow): toggle de ativo, chips slot e descrição (retrocompat)
+
+  Props opcionais `showToggle`/`enabled`/`toggleLabel`/`description` + emit `toggle` + slot `#chips` — para a linha densa de módulos do painel. Todas opcionais; usos existentes inalterados.
+
 ## 0.6.0-beta.8
 
 ### Patch Changes
