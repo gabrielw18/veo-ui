@@ -6,6 +6,7 @@ import { VeoBadge } from '@/components/primitives/Badge'
 import { VeoButton } from '@/components/primitives/Button'
 import { VeoIcon } from '@/components/primitives/Icon'
 import { VeoSpinner } from '@/components/primitives/Spinner'
+import { useVeoLocale } from '@/locale'
 
 import type { IntegrationStatusRowEmits, IntegrationStatusRowProps } from './IntegrationStatusRow.types'
 
@@ -15,14 +16,16 @@ const props = withDefaults(defineProps<IntegrationStatusRowProps>(), {
 
 const emit = defineEmits<IntegrationStatusRowEmits>()
 
-const statusMap = {
-  active:   { label: 'Active',    variant: 'green'   as const },
-  error:    { label: 'Sync error', variant: 'red'    as const },
-  inactive: { label: 'Inactive',    variant: 'default' as const },
-  syncing:  { label: 'Syncing',     variant: 'yellow' as const },
-}
+const { t } = useVeoLocale()
 
-const statusInfo = computed(() => statusMap[props.status])
+const statusMap = computed(() => ({
+  active:   { label: t('integrationStatus.active'),    variant: 'green'   as const },
+  error:    { label: t('integrationStatus.syncError'), variant: 'red'     as const },
+  inactive: { label: t('integrationStatus.inactive'),  variant: 'default' as const },
+  syncing:  { label: t('integrationStatus.syncing'),   variant: 'yellow'  as const },
+}))
+
+const statusInfo = computed(() => statusMap.value[props.status])
 const isSyncing  = computed(() => props.status === 'syncing')
 
 function statSummary() {
@@ -70,7 +73,7 @@ function statSummary() {
         size="sm"
         leading-icon="Refresh"
         :loading="isSyncing"
-        aria-label="Sync integration"
+        :aria-label="t('integrationActions.sync')"
         class="veo-integration-status-row__action-btn"
         @click="emit('sync', slug)"
       />
@@ -78,7 +81,7 @@ function statSummary() {
         variant="ghost"
         size="sm"
         leading-icon="Settings"
-        aria-label="Configure integration"
+        :aria-label="t('integrationActions.configure')"
         class="veo-integration-status-row__action-btn"
         @click="emit('configure', slug)"
       />

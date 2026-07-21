@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { VeoBadge } from '@/components/primitives/Badge'
 import { VeoButton } from '@/components/primitives/Button'
 import { VeoIcon } from '@/components/primitives/Icon'
+import { useVeoLocale } from '@/locale'
 
 import type { IntegrationCardEmits, IntegrationCardProps, IntegrationStatus } from './IntegrationCard.types'
 
@@ -20,14 +21,16 @@ defineSlots<{
   actions?: () => unknown
 }>()
 
-const statusMap: Record<IntegrationStatus, { label: string; variant: 'default' | 'green' | 'yellow' | 'red' | 'purple' }> = {
-  active:   { label: 'Active',     variant: 'green'   },
-  error:    { label: 'Sync error', variant: 'red'     },
-  inactive: { label: 'Inactive',   variant: 'default' },
-  syncing:  { label: 'Syncing',    variant: 'yellow'  },
-}
+const { t } = useVeoLocale()
 
-const statusInfo = computed(() => statusMap[props.status])
+const statusMap = computed<Record<IntegrationStatus, { label: string; variant: 'default' | 'green' | 'yellow' | 'red' | 'purple' }>>(() => ({
+  active:   { label: t('integrationStatus.active'),    variant: 'green'   },
+  error:    { label: t('integrationStatus.syncError'), variant: 'red'     },
+  inactive: { label: t('integrationStatus.inactive'),  variant: 'default' },
+  syncing:  { label: t('integrationStatus.syncing'),   variant: 'yellow'  },
+}))
+
+const statusInfo = computed(() => statusMap.value[props.status])
 
 const isInactive = computed(() => props.status === 'inactive')
 </script>

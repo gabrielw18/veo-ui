@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { VeoAvatarRounded } from '@/components/primitives/Avatar'
 import { VeoBadge } from '@/components/primitives/Badge'
 import { VeoIcon } from '@/components/primitives/Icon'
+import { useVeoLocale } from '@/locale'
 
 import type { InquiryCardEmits, InquiryCardProps, InquiryStatus } from './InquiryCard.types'
 
@@ -15,16 +16,18 @@ defineSlots<{
   source?: () => unknown
 }>()
 
-const statusMap: Record<InquiryStatus, { label: string; variant: 'default' | 'green' | 'yellow' | 'red' | 'purple' }> = {
-  new:    { label: 'New',    variant: 'default' },
-  active: { label: 'Active', variant: 'yellow'  },
-  won:    { label: 'Won',    variant: 'green'   },
-  lost:   { label: 'Lost',   variant: 'red'     },
-}
+const { t } = useVeoLocale()
+
+const statusMap = computed<Record<InquiryStatus, { label: string; variant: 'default' | 'green' | 'yellow' | 'red' | 'purple' }>>(() => ({
+  new:    { label: t('inquiryStatus.new'),    variant: 'default' },
+  active: { label: t('inquiryStatus.active'), variant: 'yellow'  },
+  won:    { label: t('inquiryStatus.won'),    variant: 'green'   },
+  lost:   { label: t('inquiryStatus.lost'),   variant: 'red'     },
+}))
 
 const statusInfo = computed(() => {
   if (!props.status) return null
-  const base = statusMap[props.status]
+  const base = statusMap.value[props.status]
   return { ...base, label: props.statusLabel ?? base.label }
 })
 

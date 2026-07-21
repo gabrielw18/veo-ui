@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { VeoBadge } from '@/components/primitives/Badge'
 import { VeoButton } from '@/components/primitives/Button'
 import { VeoIcon } from '@/components/primitives/Icon'
+import { useVeoLocale } from '@/locale'
 
 import type { ListingCardEmits, ListingCardProps, ListingStatus } from './ListingCard.types'
 
@@ -25,16 +26,18 @@ defineSlots<{
   actions?: () => unknown
 }>()
 
-const statusMap: Record<ListingStatus, { label: string; variant: 'default' | 'green' | 'yellow' | 'red' | 'purple' }> = {
-  active:   { label: 'Active',   variant: 'green'   },
-  pending:  { label: 'Pending',  variant: 'yellow'  },
-  draft:    { label: 'Draft',    variant: 'default' },
-  archived: { label: 'Archived', variant: 'purple'  },
-}
+const { t } = useVeoLocale()
+
+const statusMap = computed<Record<ListingStatus, { label: string; variant: 'default' | 'green' | 'yellow' | 'red' | 'purple' }>>(() => ({
+  active:   { label: t('listingStatus.active'),   variant: 'green'   },
+  pending:  { label: t('listingStatus.pending'),   variant: 'yellow'  },
+  draft:    { label: t('listingStatus.draft'),     variant: 'default' },
+  archived: { label: t('listingStatus.archived'),  variant: 'purple'  },
+}))
 
 const statusInfo = computed(() => {
   if (!props.status) return null
-  const base = statusMap[props.status]
+  const base = statusMap.value[props.status]
   return { ...base, label: props.statusLabel ?? base.label }
 })
 
