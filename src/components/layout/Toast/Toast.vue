@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import { VeoIcon } from '@/components/primitives/Icon'
 import { useToast } from '@/composables/useToast'
+import { useVeoLocale } from '@/locale'
 
 import type { ToastProviderProps } from './Toast.types'
 
@@ -11,6 +12,7 @@ const props = withDefaults(defineProps<ToastProviderProps>(), {
 })
 
 const { toasts, remove } = useToast()
+const { t } = useVeoLocale()
 
 const variantIcon: Record<string, string> = {
   info:    'InfoCircle',
@@ -42,7 +44,7 @@ const placementClass = computed(() => `-${props.placement}`)
           </div>
           <button
             class="veo-toast__close"
-            aria-label="Fechar notificação"
+            :aria-label="t('actions.closeToast')"
             @click="remove(toast.id)"
           >
             <VeoIcon icon="CloseCircle" :size="16" aria-hidden="true" />

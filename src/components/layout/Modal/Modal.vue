@@ -5,6 +5,7 @@ import { VeoButton } from '@/components/primitives/Button'
 import { VeoSpinner } from '@/components/primitives/Spinner'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { lockDocumentScroll, unlockDocumentScroll } from '@/composables/useScrollLock'
+import { useVeoLocale } from '@/locale'
 
 import type { ModalEmits, ModalProps } from './Modal.types'
 
@@ -26,6 +27,8 @@ const dialogClassList = computed(() => [
 ].filter(Boolean))
 
 const emit = defineEmits<ModalEmits>()
+
+const { t } = useVeoLocale()
 
 const dialogRef          = ref<HTMLElement | null>(null)
 const loadingOverlayRef  = ref<HTMLElement | null>(null)
@@ -134,7 +137,7 @@ watch(
                 variant="ghost"
                 size="sm"
                 leading-icon="CloseCircle"
-                aria-label="Fechar modal"
+                :aria-label="t('actions.closeModal')"
                 :disabled="loading"
                 @click="close"
               />

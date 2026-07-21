@@ -6,6 +6,9 @@ const BANNED = [
   "'Active'", "'Sync error'", "'Inactive'", "'Syncing'",
   "'New'", "'Won'", "'Lost'", "'Pending'", "'Draft'", "'Archived'",
   '"Sync integration"', '"Configure integration"',
+  // pt-BR já centralizados no bundle (search/table/close) — não voltar a cravar.
+  "'Buscar...'", '"Fechar modal"', '"Fechar drawer"', '"Fechar notificação"',
+  "'Tente ajustar os filtros ou adicione novos itens.'",
 ]
 
 // import.meta.glob (built-in do Vite/Vitest) em vez de node:fs + node:path: o

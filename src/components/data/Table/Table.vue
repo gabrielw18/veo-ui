@@ -5,18 +5,22 @@ import { VeoEmptyState } from '@/components/data/EmptyState'
 import { VeoSkeleton } from '@/components/data/Skeleton'
 import { VeoCheckbox } from '@/components/forms/Checkbox'
 import { VeoIcon } from '@/components/primitives/Icon'
+import { useVeoLocale } from '@/locale'
 
 import type { TableColumn, TableEmits, TableProps, TableSortDirection } from './Table.types'
 
 const props = withDefaults(defineProps<TableProps<T>>(), {
   rowKey:          'id',
   emptyTitle:      'Nenhum resultado',
-  emptyDescription: 'Tente ajustar os filtros ou adicione novos itens.',
   selectedRows:    () => [],
   interactiveRows: false,
 })
 
 const emit = defineEmits<TableEmits<T>>()
+
+const { t } = useVeoLocale()
+
+const emptyDescription = computed(() => props.emptyDescription ?? t('table.emptyDescription'))
 
 function getCellValue(row: T, col: TableColumn<T>) {
   if (col.render) return col.render(row, col)

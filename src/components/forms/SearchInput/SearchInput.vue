@@ -1,28 +1,31 @@
 <script setup lang="ts">
-import { toRefs } from 'vue'
+import { computed, toRefs } from 'vue'
 
 import { VeoInput } from '@/components/forms/Input'
+import { useVeoLocale } from '@/locale'
 
 import type { SearchInputEmits, SearchInputProps } from './SearchInput.types'
 
 const props = withDefaults(defineProps<SearchInputProps>(), {
-  placeholder: 'Buscar...',
-  state:       'default',
+  state: 'default',
 })
 
 const emit = defineEmits<SearchInputEmits>()
+
+const { t } = useVeoLocale()
 
 const {
   id,
   modelValue,
   label,
-  placeholder,
   state,
   disabled,
   helperText,
   showHelperText,
   kbd,
 } = toRefs(props)
+
+const placeholder = computed(() => props.placeholder ?? t('search.placeholder'))
 
 function onUpdate(value: string | number | null | undefined) {
   emit('update:modelValue', value)

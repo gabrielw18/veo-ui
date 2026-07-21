@@ -5,6 +5,7 @@ import { VeoButton } from '@/components/primitives/Button'
 import { VeoSpinner } from '@/components/primitives/Spinner'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { lockDocumentScroll, unlockDocumentScroll } from '@/composables/useScrollLock'
+import { useVeoLocale } from '@/locale'
 
 import type { DrawerEmits, DrawerProps } from './Drawer.types'
 
@@ -27,6 +28,8 @@ const panelClassList = computed(() => [
 ].filter(Boolean))
 
 const emit = defineEmits<DrawerEmits>()
+
+const { t } = useVeoLocale()
 
 const panelRef         = ref<HTMLElement | null>(null)
 const loadingOverlayRef = ref<HTMLElement | null>(null)
@@ -129,7 +132,7 @@ watch(
                 variant="ghost"
                 size="sm"
                 leading-icon="CloseCircle"
-                aria-label="Fechar drawer"
+                :aria-label="t('actions.closeDrawer')"
                 :disabled="loading"
                 @click="close"
               />
