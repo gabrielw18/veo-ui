@@ -178,5 +178,22 @@ function statSummary() {
     min-width: var(--veo-space-10);
     min-height: var(--veo-space-10);
   }
+
+  // Empilha verticalmente em telas estreitas: identidade → meta → ações.
+  // Sem isso, meta/ações (flex-shrink: 0) espremem a identidade a ~0px e o
+  // nome/descrição quebram uma palavra por linha.
+  @media (max-width: 560px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__meta {
+      flex-wrap: wrap;
+    }
+
+    &__meta,
+    &__actions {
+      flex-shrink: 1;
+    }
+  }
 }
 </style>
