@@ -42,22 +42,27 @@ interface ToolButton {
   icon?: string
   run: () => void
   active: () => boolean
+  /** `true` = alterna um estado (negrito ligado/desligado) e por isso ganha
+   *  `aria-pressed`. `false` = ação de uma vez só (inserir linha divisória,
+   *  limpar formatação): `aria-pressed="false"` anunciaria "alternador
+   *  desligado" para algo que não alterna, então o atributo é omitido. */
+  toggle: boolean
 }
 
 const ALL: ToolButton[] = [
-  { tool: 'bold', label: t('richText.bold'), icon: 'TextBold', run: () => props.editor.chain().focus().toggleBold().run(), active: () => props.editor.isActive('bold') },
-  { tool: 'italic', label: t('richText.italic'), icon: 'TextItalic', run: () => props.editor.chain().focus().toggleItalic().run(), active: () => props.editor.isActive('italic') },
-  { tool: 'underline', label: t('richText.underline'), icon: 'TextUnderline', run: () => props.editor.chain().focus().toggleUnderline().run(), active: () => props.editor.isActive('underline') },
-  { tool: 'strike', label: t('richText.strike'), icon: 'TextCross', run: () => props.editor.chain().focus().toggleStrike().run(), active: () => props.editor.isActive('strike') },
-  { tool: 'heading2', label: t('richText.heading2'), run: () => props.editor.chain().focus().toggleHeading({ level: 2 }).run(), active: () => props.editor.isActive('heading', { level: 2 }) },
-  { tool: 'heading3', label: t('richText.heading3'), run: () => props.editor.chain().focus().toggleHeading({ level: 3 }).run(), active: () => props.editor.isActive('heading', { level: 3 }) },
-  { tool: 'heading4', label: t('richText.heading4'), run: () => props.editor.chain().focus().toggleHeading({ level: 4 }).run(), active: () => props.editor.isActive('heading', { level: 4 }) },
-  { tool: 'bulletList', label: t('richText.bulletList'), icon: 'List', run: () => props.editor.chain().focus().toggleBulletList().run(), active: () => props.editor.isActive('bulletList') },
-  { tool: 'orderedList', label: t('richText.orderedList'), icon: 'Playlist', run: () => props.editor.chain().focus().toggleOrderedList().run(), active: () => props.editor.isActive('orderedList') },
-  { tool: 'blockquote', label: t('richText.blockquote'), icon: 'ChatSquare2', run: () => props.editor.chain().focus().toggleBlockquote().run(), active: () => props.editor.isActive('blockquote') },
-  { tool: 'horizontalRule', label: t('richText.horizontalRule'), icon: 'MinusSquare', run: () => props.editor.chain().focus().setHorizontalRule().run(), active: () => false },
-  { tool: 'table', label: t('richText.table'), icon: 'Widget', run: () => props.editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), active: () => props.editor.isActive('table') },
-  { tool: 'clearFormatting', label: t('richText.clearFormatting'), icon: 'Eraser', run: () => props.editor.chain().focus().unsetAllMarks().clearNodes().run(), active: () => false },
+  { tool: 'bold', label: t('richText.bold'), icon: 'TextBold', run: () => props.editor.chain().focus().toggleBold().run(), active: () => props.editor.isActive('bold'), toggle: true },
+  { tool: 'italic', label: t('richText.italic'), icon: 'TextItalic', run: () => props.editor.chain().focus().toggleItalic().run(), active: () => props.editor.isActive('italic'), toggle: true },
+  { tool: 'underline', label: t('richText.underline'), icon: 'TextUnderline', run: () => props.editor.chain().focus().toggleUnderline().run(), active: () => props.editor.isActive('underline'), toggle: true },
+  { tool: 'strike', label: t('richText.strike'), icon: 'TextCross', run: () => props.editor.chain().focus().toggleStrike().run(), active: () => props.editor.isActive('strike'), toggle: true },
+  { tool: 'heading2', label: t('richText.heading2'), run: () => props.editor.chain().focus().toggleHeading({ level: 2 }).run(), active: () => props.editor.isActive('heading', { level: 2 }), toggle: true },
+  { tool: 'heading3', label: t('richText.heading3'), run: () => props.editor.chain().focus().toggleHeading({ level: 3 }).run(), active: () => props.editor.isActive('heading', { level: 3 }), toggle: true },
+  { tool: 'heading4', label: t('richText.heading4'), run: () => props.editor.chain().focus().toggleHeading({ level: 4 }).run(), active: () => props.editor.isActive('heading', { level: 4 }), toggle: true },
+  { tool: 'bulletList', label: t('richText.bulletList'), icon: 'List', run: () => props.editor.chain().focus().toggleBulletList().run(), active: () => props.editor.isActive('bulletList'), toggle: true },
+  { tool: 'orderedList', label: t('richText.orderedList'), icon: 'Playlist', run: () => props.editor.chain().focus().toggleOrderedList().run(), active: () => props.editor.isActive('orderedList'), toggle: true },
+  { tool: 'blockquote', label: t('richText.blockquote'), icon: 'ChatSquare2', run: () => props.editor.chain().focus().toggleBlockquote().run(), active: () => props.editor.isActive('blockquote'), toggle: true },
+  { tool: 'horizontalRule', label: t('richText.horizontalRule'), icon: 'MinusSquare', run: () => props.editor.chain().focus().setHorizontalRule().run(), active: () => false, toggle: false },
+  { tool: 'table', label: t('richText.table'), icon: 'Widget', run: () => props.editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), active: () => props.editor.isActive('table'), toggle: true },
+  { tool: 'clearFormatting', label: t('richText.clearFormatting'), icon: 'Eraser', run: () => props.editor.chain().focus().unsetAllMarks().clearNodes().run(), active: () => false, toggle: false },
 ]
 
 // Só as ferramentas presentes em `tools`: uma ferramenta ausente não existe
@@ -76,7 +81,7 @@ const HEADING_BADGE: Partial<Record<RichTextTool, string>> = {
 </script>
 
 <template>
-  <div class="veo-rich-text__toolbar" role="toolbar">
+  <div class="veo-rich-text__toolbar" role="toolbar" :aria-label="t('richText.toolbar')">
     <button
       v-for="b in buttons"
       :key="b.tool"
@@ -85,7 +90,7 @@ const HEADING_BADGE: Partial<Record<RichTextTool, string>> = {
       :class="{ '-active': b.active() }"
       :title="b.label"
       :aria-label="b.label"
-      :aria-pressed="b.active()"
+      :aria-pressed="b.toggle ? b.active() : undefined"
       :disabled="disabled"
       @click="b.run()"
     >

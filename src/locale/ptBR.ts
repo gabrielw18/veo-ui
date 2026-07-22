@@ -14,6 +14,7 @@ export const ptBR: VeoMessages = {
     bulletList: 'Lista com marcadores', orderedList: 'Lista numerada', blockquote: 'Citação',
     horizontalRule: 'Linha divisória', table: 'Tabela', image: 'Imagem', link: 'Link',
     clearFormatting: 'Limpar formatação',
+    toolbar: 'Ferramentas de formatação',
     sourceView: 'Ver HTML', visualView: 'Ver editor',
     conversionWarning: 'Ao abrir no editor visual, parte da formatação será perdida:',
   },

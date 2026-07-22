@@ -12,6 +12,8 @@ export interface VeoMessages {
     bulletList: string; orderedList: string; blockquote: string
     horizontalRule: string; table: string; image: string; link: string
     clearFormatting: string
+    /** Nome acessível da barra (`role="toolbar"` sem nome não se distingue de outra). */
+    toolbar: string
     sourceView: string; visualView: string
     conversionWarning: string
   }
