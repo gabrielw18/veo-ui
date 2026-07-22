@@ -36,11 +36,23 @@ Instale apenas o que for usar:
 | Gráficos (`VeoBarChart`, `VeoLineChart`, `VeoAreaChart`) | `chart.js` `vue-chartjs` |
 | Carrosséis (`VeoCarousel`, `VeoMediaGallery`) | `embla-carousel` `embla-carousel-vue` |
 | Hero com fade / autoplay | + `embla-carousel-fade` `embla-carousel-autoplay` |
+| Editor de texto rico (`VeoRichText`) | `@tiptap/vue-3` `@tiptap/starter-kit` `@tiptap/extensions` `@tiptap/html` |
+| + ferramenta `table` | `@tiptap/extension-table` |
+| + ferramenta `image` | `@tiptap/extension-image` |
 
 ```bash
 # Exemplo: app com tabelas + carrossel de produtos
 npm install embla-carousel embla-carousel-vue embla-carousel-autoplay embla-carousel-fade
+
+# Exemplo: app com VeoRichText (todas as ferramentas)
+npm install @tiptap/vue-3 @tiptap/starter-kit @tiptap/extensions @tiptap/html \
+  @tiptap/extension-table @tiptap/extension-image
 ```
+
+> `@tiptap/html` é obrigatório mesmo sem `table`/`image`: o componente o usa para
+> comparar o HTML com o schema (aviso de conversão e conformação ao alternar de
+> modo). Nenhum outro pacote `@tiptap/*` o traz junto — sem ele, o import de
+> `VeoRichText` falha na resolução.
 
 ---
 

@@ -6,6 +6,19 @@ export interface VeoMessages {
   actions: { close: string; closeModal: string; closeDrawer: string; closeToast: string; edit: string; delete: string }
   search: { placeholder: string }
   table: { emptyDescription: string }
+  richText: {
+    bold: string; italic: string; underline: string; strike: string
+    heading2: string; heading3: string; heading4: string
+    bulletList: string; orderedList: string; blockquote: string
+    horizontalRule: string; table: string; image: string; link: string
+    clearFormatting: string
+    /** Nome acessível da barra (`role="toolbar"` sem nome não se distingue de outra). */
+    toolbar: string
+    sourceView: string; visualView: string
+    /** Nome acessível do campo `<textarea>` do modo código (fallback sem `label`) — não é o rótulo do botão que alterna modo, ver `sourceView`. */
+    sourceFieldName: string
+    conversionWarning: string
+  }
 }
 
 /**

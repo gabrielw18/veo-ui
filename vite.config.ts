@@ -58,7 +58,26 @@ export default defineConfig({
         // que o loader ESM do Node NÃO resolve em produção (SSR/serverless) → 500.
         // Externalizado + declarado em dependencies, resolve do node_modules do consumidor.
         /^date-fns(\/|$)/,
+        // TipTap (RichText): `@tiptap/starter-kit` arrasta uma dezena de subpacotes
+        // (`@tiptap/core`, `@tiptap/extension-*`, `@tiptap/extensions`) e cada um
+        // deles importa `@tiptap/pm/*` (o pacote pm reexporta prosemirror-view,
+        // prosemirror-model etc. — ~140KB só o prosemirror-view). Regex no
+        // namespace inteiro cobre tudo isso de uma vez; string exata por subpacote
+        // ficaria obsoleta a cada extensão nova que o StarterKit passar a puxar.
+        /^@tiptap\//,
+        // linkifyjs: usado internamente por `@tiptap/extension-link` (import bare,
+        // sem subpath).
+        'linkifyjs',
       ],
+      // Correção de um comentário anterior que dizia que `@tiptap/html` podia
+      // sair do dist por tree-shaking, porque só seria usado por uma função
+      // interna e não reexportada. É FALSO: `lostTagsOnConversion`
+      // (`schema.ts`) usa `generateHTML`/`generateJSON` e é chamada por
+      // `RichText.vue` na alternância de modo — o import é vivo e chega ao dist
+      // (`dist/components/forms/RichText/schema.js`). Nenhum dos outros pacotes
+      // `@tiptap/*` o traz junto, então ele é declarado como peer OPCIONAL no
+      // `package.json`, como os demais do TipTap. Nada a fazer aqui além da
+      // regex de `external` acima, que já o cobre.
       output: {
         // D11: um arquivo por módulo (espelha src) → o barril fica tree-shakeable.
         // Importar VeoStack não arrasta o módulo Chart (logo, nem chart.js/embla):

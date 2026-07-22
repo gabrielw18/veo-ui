@@ -52,6 +52,12 @@
   },
   "peerDependencies": {
     "@solar-icons/vue": "^1.2.0",
+    "@tiptap/extension-image": "^3.28.0",
+    "@tiptap/extension-table": "^3.28.0",
+    "@tiptap/extensions": "^3.28.0",
+    "@tiptap/html": "^3.28.0",
+    "@tiptap/starter-kit": "^3.28.0",
+    "@tiptap/vue-3": "^3.28.0",
     "chart.js": "^4.4.0",
     "embla-carousel": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
@@ -61,6 +67,24 @@
     "vue-chartjs": "^5.3.0"
   },
   "peerDependenciesMeta": {
+    "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extension-table": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/html": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    },
     "chart.js": {
       "optional": true
     },
@@ -89,6 +113,12 @@
     "@storybook/addon-onboarding": "^10.3.1",
     "@storybook/addon-vitest": "^10.3.1",
     "@storybook/vue3-vite": "^10.3.1",
+    "@tiptap/extension-image": "^3.28.0",
+    "@tiptap/extension-table": "^3.28.0",
+    "@tiptap/extensions": "^3.28.0",
+    "@tiptap/html": "^3.28.0",
+    "@tiptap/starter-kit": "^3.28.0",
+    "@tiptap/vue-3": "^3.28.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser-playwright": "^4.1.0",
     "@vitest/coverage-v8": "^4.1.0",

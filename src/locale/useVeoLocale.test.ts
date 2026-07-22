@@ -36,3 +36,15 @@ describe('useVeoLocale', () => {
     expect(withLocale().t('nope.nada')).toBe('nope.nada')
   })
 })
+
+describe('locale do RichText', () => {
+  it('traz os rótulos da barra em pt-BR', () => {
+    expect(ptBR.richText.bold).toBe('Negrito')
+    expect(ptBR.richText.table).toBe('Tabela')
+    expect(ptBR.richText.sourceView).toBe('Ver HTML')
+  })
+
+  it('avisa sobre perda na conversão', () => {
+    expect(ptBR.richText.conversionWarning).toContain('editor visual')
+  })
+})
