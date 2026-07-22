@@ -16,6 +16,7 @@ export const ptBR: VeoMessages = {
     clearFormatting: 'Limpar formatação',
     toolbar: 'Ferramentas de formatação',
     sourceView: 'Ver HTML', visualView: 'Ver editor',
+    sourceFieldName: 'Código HTML',
     conversionWarning: 'Ao abrir no editor visual, parte da formatação será perdida:',
   },
 }

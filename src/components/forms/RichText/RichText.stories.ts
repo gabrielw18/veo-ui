@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-import { expect, userEvent, within, waitFor } from 'storybook/test'
+import { expect, fireEvent, userEvent, within, waitFor } from 'storybook/test'
 
 import { DEFAULT_TOOLS } from './schema'
 
@@ -248,6 +248,62 @@ export const ToolsChangingAtRuntime: Story = {
     const listButton = await canvas.findByRole('button', { name: 'Lista com marcadores' })
     await userEvent.click(listButton)
     await waitFor(() => { expect(value()).toContain('<ul>') })
+  },
+}
+
+// Mesma troca de `tools` do teste anterior, mas com o usuário NO MODO CÓDIGO
+// no momento em que ela acontece. A regra do produto — conformar ao schema só
+// no modo visual, e só avisado — não pode vazar por essa porta: a instância do
+// editor por baixo é recriada (schema e barra seguem juntos, para quando o
+// usuário voltar ao visual), mas o `<textarea>` que está na tela é o rascunho
+// dele, e ninguém reescreve rascunho de usuário em silêncio.
+export const ToolsChangingInSourceMode: Story = {
+  args: { label: 'Conteúdo', allowSourceView: true },
+  render: (args) => ({
+    components: { VeoRichText },
+    setup() {
+      const withList: RichTextTool[] = ['bold', 'italic', 'bulletList']
+      const withoutList: RichTextTool[] = ['bold', 'italic']
+      const tools = ref<RichTextTool[]>(withList)
+      const v = ref('<p>Conteúdo inicial</p>')
+      const toggle = () => {
+        tools.value = tools.value.includes('bulletList') ? withoutList : withList
+      }
+      return { args, tools, v, toggle }
+    },
+    template: `
+      <button type="button" data-testid="toggle-tools" style="margin-bottom:0.5rem;" @click="toggle()">Alternar lista nas ferramentas</button>
+      <VeoRichText v-bind="args" :tools="tools" v-model="v" />
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const RASCUNHO = '<p>a</p><ul><li>rascunho do usuario</li></ul>'
+
+    // 1. Vai ao modo código…
+    await userEvent.click(canvas.getByRole('button', { name: 'Ver HTML' }))
+    const textarea = await canvas.findByRole('textbox', { name: 'Conteúdo' })
+
+    // …e o usuário digita algo que o editor visual atual não produziria assim
+    // (o `<ul>` está fora de ordem/estrutura de um HTML gerado pelo TipTap) —
+    // o ponto é que isto é o BUFFER do usuário, não o HTML de um editor.
+    await fireEvent.input(textarea, { target: { value: RASCUNHO } })
+    await waitFor(() => { expect((textarea as HTMLTextAreaElement).value).toBe(RASCUNHO) })
+
+    // 2. O consumidor troca `tools` por baixo — em qualquer outro momento isto
+    // recriaria o editor e reprocessaria o conteúdo pelo schema novo.
+    await userEvent.click(canvas.getByTestId('toggle-tools'))
+
+    // 3. No modo código isto NÃO pode tocar o que está na tela: nem reescrever
+    // para o HTML conformado, nem para nenhum outro valor — e sem faixa de
+    // aviso nenhuma (essa regra só vale para a ida ao modo visual).
+    await waitFor(() => {
+      expect((textarea as HTMLTextAreaElement).value).toBe(RASCUNHO)
+    })
+    expect(canvasElement.querySelector('.veo-rich-text__warning')).toBeNull()
+    // …e continua no modo código: o botão ainda oferece ir ao editor, não voltou
+    // sozinho para o visual.
+    expect(canvas.getByRole('button', { name: 'Ver editor' })).toBeInTheDocument()
   },
 }
 

@@ -15,6 +15,8 @@ export interface VeoMessages {
     /** Nome acessível da barra (`role="toolbar"` sem nome não se distingue de outra). */
     toolbar: string
     sourceView: string; visualView: string
+    /** Nome acessível do campo `<textarea>` do modo código (fallback sem `label`) — não é o rótulo do botão que alterna modo, ver `sourceView`. */
+    sourceFieldName: string
     conversionWarning: string
   }
 }

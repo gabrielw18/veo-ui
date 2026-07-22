@@ -136,8 +136,7 @@ function toVisualMode() {
 // antes, a barra passava a mostrar o botão novo (lê `props.tools`) enquanto o
 // editor continuava com o schema velho — botão que não faz nada, em silêncio.
 // Aqui o schema ganha: o editor é recriado com as extensões novas e o conteúdo
-// atual é reprocessado por elas (o que não couber no schema novo sai, e o
-// `modelValue` acompanha, para não repetir a divergência que o C2 corrigiu).
+// atual é reprocessado por elas (o que não couber no schema novo sai).
 const toolsKey = computed(() => props.tools.join('|'))
 
 watch(toolsKey, () => {
@@ -146,7 +145,13 @@ watch(toolsKey, () => {
   editorInstance.value++
   editor.value = new Editor(editorOptions(atual))
   const conformado = editor.value.getHTML()
-  if (conformado !== props.modelValue) emit('update:modelValue', conformado)
+  // A regra do produto é: conformar ao schema só acontece no modo visual, e só
+  // avisado (`toVisualMode`). No modo código o `<textarea>` mostra o
+  // `modelValue` cru — reescrevê-lo aqui trocaria o que o usuário está digitando
+  // por baixo dele, sem aviso nenhum, só porque `tools` mudou. A instância É
+  // recriada de qualquer forma (barra e schema seguem juntos); a conformação
+  // fica para a próxima ida ao modo visual.
+  if (!sourceMode.value && conformado !== props.modelValue) emit('update:modelValue', conformado)
 })
 
 // Só reescreve o conteúdo quando a mudança veio de FORA: `getHTML()` normaliza,
@@ -181,7 +186,7 @@ watch(() => [props.disabled, props.readonly], () => {
         ref="sourceEl"
         class="veo-rich-text__source"
         :aria-labelledby="label ? labelId : undefined"
-        :aria-label="label ? undefined : t('richText.sourceView')"
+        :aria-label="label ? undefined : t('richText.sourceFieldName')"
         :rows="rows"
         :value="modelValue"
         :disabled="disabled"

@@ -42,9 +42,6 @@ function isBareImport(specifier: string): boolean {
 // Só o que roda no consumidor: arquivos de teste e stories não vão para o dist.
 const RUNTIME_ONLY = /\.(test|stories)\.ts$/
 
-// Ferramenta de build/teste, nunca importada pelo pacote publicado.
-const TOOLING = new Set(['vitest', 'vue', 'storybook'])
-
 describe('imports externos declarados como peer/dependency', () => {
   it('nenhum pacote importado por src/ fica de fora do package.json', () => {
     const declared = new Set([
@@ -59,7 +56,7 @@ describe('imports externos declarados como peer/dependency', () => {
         const specifier = match[1]
         if (specifier === undefined || !isBareImport(specifier)) continue
         const name = packageName(specifier)
-        if (TOOLING.has(name) || declared.has(name)) continue
+        if (declared.has(name)) continue
         missing.add(`${name} (em ${path})`)
       }
     }
