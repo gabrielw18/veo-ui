@@ -54,6 +54,16 @@ Job **`publish-check`** (só em `main`): build + `npm publish --dry-run`.
 
 API pública (`src/index.ts`), valores default de props e stories principais são **vertical-agnósticos**: não prescrevem negócio específico (ex.: veículos, imóveis, saúde). Cenários de produto ficam no app consumidor; exemplos compostos podem ir em `patterns/_recipes/` (somente Storybook).
 
+## Idioma: código em inglês, texto de UI no bundle de locale
+
+**Todo identificador é em inglês** — nomes de componente, props, tipos, emits, slots, variáveis, funções, classes CSS e arquivos. `TextareaProps`, `helperText`, `showCount`, não `PropsDeTextarea` nem `textoDeAjuda`. Vale inclusive para valores de enum de prop (`'default' | 'error' | 'success'`).
+
+Isso é **independente** do idioma do produto: o app consumidor é pt-BR, a biblioteca não. Um design system é consumido por mais de um app e por gente que não fala português; API em português trava a reutilização e mistura duas camadas.
+
+**Texto que o usuário lê nunca é identificador** — vem do bundle de locale (`useVeoLocale().t('chave')`), com pt-BR como default embutido. Nunca hardcoded no componente. O guard `src/locale/no-hardcoded-strings.test.ts` trava a regressão.
+
+Comentário e documentação (este arquivo, `.cursor/rules/`, comentários de código) seguem em **pt-BR** — são para o time, não para a API.
+
 ---
 
 ## Estrutura de pastas
