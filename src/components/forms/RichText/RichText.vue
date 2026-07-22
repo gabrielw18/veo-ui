@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, useId, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 
 import { Placeholder } from '@tiptap/extensions'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 
+import { useVeoLocale } from '../../../locale'
+
 import RichTextToolbar from './RichTextToolbar.vue'
-import { extensionsFor, DEFAULT_TOOLS } from './schema'
+import { extensionsFor, DEFAULT_TOOLS, lostTagsOnConversion } from './schema'
 
 import type { RichTextEmits, RichTextProps } from './RichText.types'
 
@@ -19,6 +21,8 @@ const props = withDefaults(defineProps<RichTextProps>(), {
 })
 
 const emit = defineEmits<RichTextEmits>()
+
+const { t } = useVeoLocale()
 
 const autoId   = useId()
 const editorId = computed(() => props.id ?? autoId)
@@ -71,6 +75,26 @@ function focusEditor() {
   editor.value?.chain().focus().run()
 }
 
+const sourceMode = ref(false)
+const lostTags = ref<string[]>([])
+
+function toSourceMode() {
+  sourceMode.value = true
+  lostTags.value = []
+}
+
+/**
+ * Ir do HTML cru para o visual é destrutivo por natureza: o TipTap converte ao
+ * schema e o que não couber vira texto. Por isso avisamos ANTES, em vez de
+ * alterar o conteúdo do usuário em silêncio.
+ */
+function toVisualMode() {
+  const perdidas = lostTagsOnConversion(props.modelValue ?? '', props.tools)
+  lostTags.value = perdidas
+  if (perdidas.length > 0) emit('conversionWarning', { lostTags: perdidas })
+  sourceMode.value = false
+}
+
 // Só reescreve o conteúdo quando a mudança veio de FORA: `getHTML()` normaliza,
 // então comparar com o próprio HTML do editor evita o laço
 // (update → modelValue → setContent → update…) e o cursor pulando a cada tecla.
@@ -91,13 +115,31 @@ watch(() => [props.disabled, props.readonly], () => {
     <label v-if="label" :id="labelId" class="veo-rich-text__label" @click="focusEditor">{{ label }}</label>
 
     <div class="veo-rich-text__frame">
-      <RichTextToolbar
-        v-if="editor"
-        :editor="editor"
-        :tools="tools"
-        :disabled="disabled || readonly"
-      />
-      <EditorContent :editor="editor" class="veo-rich-text__content" v-bind="$attrs" />
+      <div v-if="allowSourceView" class="veo-rich-text__modes">
+        <button type="button" class="veo-rich-text__mode" :disabled="disabled" @click="sourceMode ? toVisualMode() : toSourceMode()">
+          {{ sourceMode ? t('richText.visualView') : t('richText.sourceView') }}
+        </button>
+      </div>
+
+      <textarea
+        v-if="sourceMode"
+        :id="editorId"
+        class="veo-rich-text__source"
+        :rows="rows"
+        :value="modelValue"
+        :disabled="disabled"
+        :readonly="readonly"
+        @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
+      ></textarea>
+
+      <template v-else>
+        <RichTextToolbar v-if="editor" :editor="editor" :tools="tools" :disabled="disabled || readonly" />
+        <EditorContent :id="editorId" :editor="editor" class="veo-rich-text__content" v-bind="$attrs" />
+      </template>
+
+      <p v-if="lostTags.length > 0" class="veo-rich-text__warning">
+        {{ t('richText.conversionWarning') }} {{ lostTags.join(', ') }}
+      </p>
     </div>
 
     <p v-if="showHelperText && helperText" class="veo-rich-text__helper">{{ helperText }}</p>
@@ -153,6 +195,59 @@ watch(() => [props.disabled, props.readonly], () => {
       pointer-events: none;
       color: var(--veo-text-muted);
     }
+  }
+
+  &__modes {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--veo-space-1-5) var(--veo-space-2);
+    border-bottom: 1px solid var(--veo-border-default);
+    background: var(--veo-bg-surface-2);
+  }
+
+  &__mode {
+    @include text-body-small;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--veo-brand-default);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+
+    &:disabled {
+      color: var(--veo-text-disabled);
+      cursor: default;
+    }
+
+    @include focus-visible-ring;
+  }
+
+  &__source {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    border: none;
+    resize: vertical;
+    background: transparent;
+    color: var(--veo-text-primary);
+    font-family: var(--veo-font-mono);
+    @include text-body-small;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__warning {
+    @include text-body-small;
+    margin: 0;
+    padding: var(--veo-space-1-5) var(--veo-space-2);
+    border-top: 1px solid var(--veo-border-default);
+    color: var(--veo-status-warning);
   }
 
   &__helper {
