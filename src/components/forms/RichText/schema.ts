@@ -1,0 +1,68 @@
+/**
+ * `tools[]` → extensões do TipTap.
+ *
+ * Este arquivo é o contrato do componente. O ponto NÃO é montar a barra de
+ * botões: é montar o SCHEMA do ProseMirror, que torna impossível o editor
+ * produzir uma tag fora de `tools` — nem digitando, nem colando. Uma barra que
+ * esconde botões mas mantém o schema aberto deixaria HTML indesejado entrar por
+ * colagem, para ser descartado depois, em silêncio, pelo servidor do consumidor.
+ *
+ * O `StarterKit` vem com bold/italic/strike/underline/code/codeBlock/h1-h6/
+ * listas/blockquote/hr/link LIGADOS (verificado na lib real). Por isso cada um é
+ * desligado explicitamente quando não pedido — omitir da lista não desliga nada.
+ */
+import Image from '@tiptap/extension-image'
+import { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table'
+import StarterKit, { type StarterKitOptions } from '@tiptap/starter-kit'
+
+import type { RichTextTool } from './RichText.types'
+import type { Extensions } from '@tiptap/vue-3'
+
+/** Sem `link` e sem `image`: ambos exigem decisão do consumidor. */
+export const DEFAULT_TOOLS: RichTextTool[] = [
+  'bold', 'italic', 'underline', 'strike',
+  'heading2', 'heading3', 'heading4',
+  'bulletList', 'orderedList', 'blockquote',
+  'horizontalRule', 'clearFormatting',
+]
+
+const HEADING_LEVELS: Record<string, number> = { heading2: 2, heading3: 3, heading4: 4 }
+
+// Desvio do brief: o brief pede `Extension[]` como retorno, mas
+// `Table`/`TableRow`/`TableHeader`/`TableCell`/`Image` são `Node`, não
+// `Extension` — não compila com os tipos reais do TipTap 3.28.0. `Extensions`
+// é o tipo que o próprio `@tiptap/core` usa em `EditorOptions.extensions` e em
+// `generateHTML`/`generateJSON` (é `AnyExtension[]`, cobre Extension|Node|Mark).
+export function extensionsFor(tools: RichTextTool[]): Extensions {
+  const has = (t: RichTextTool) => tools.includes(t)
+  const levels = Object.entries(HEADING_LEVELS)
+    .filter(([tool]) => has(tool as RichTextTool))
+    .map(([, level]) => level)
+
+  const extensions: Extensions = [
+    StarterKit.configure({
+      bold: has('bold') ? undefined : false,
+      italic: has('italic') ? undefined : false,
+      underline: has('underline') ? undefined : false,
+      strike: has('strike') ? undefined : false,
+      bulletList: has('bulletList') ? undefined : false,
+      orderedList: has('orderedList') ? undefined : false,
+      blockquote: has('blockquote') ? undefined : false,
+      horizontalRule: has('horizontalRule') ? undefined : false,
+      link: has('link') ? undefined : false,
+      // `levels` é tipado como `Level` (1..6) no pacote de heading, que não
+      // está entre as deps diretas — o cast usa o tipo do próprio campo do
+      // StarterKit em vez de importar um tipo de um pacote transitivo.
+      heading: (levels.length > 0 ? { levels } : false) as StarterKitOptions['heading'],
+      // Não expostos como ferramenta nesta versão — desligados para não
+      // entrarem por colagem sem ninguém ter pedido.
+      code: false,
+      codeBlock: false,
+    }),
+  ]
+
+  if (has('table')) extensions.push(Table.configure({ resizable: false }), TableRow, TableHeader, TableCell)
+  if (has('image')) extensions.push(Image)
+
+  return extensions
+}
