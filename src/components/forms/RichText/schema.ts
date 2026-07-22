@@ -87,6 +87,19 @@ function tagsIn(html: string): Set<string> {
 }
 
 /**
+ * `html` reescrito exatamente como o schema de `tools` o representa.
+ *
+ * É a mesma ida e volta que o editor faz ao receber conteúdo: o que não couber
+ * no schema some (ou vira texto). Serve para deixar o `modelValue` igual ao que
+ * o editor mostra — ver `toVisualMode` em `RichText.vue`.
+ */
+export function conformToSchema(html: string, tools: RichTextTool[]): string {
+  if (!html) return html
+  const exts = extensionsFor(tools)
+  return generateHTML(generateJSON(html, exts), exts)
+}
+
+/**
  * Quais tags desaparecem ao converter `html` para o schema de `tools`.
  *
  * Compara o conjunto de tags ANTES e DEPOIS da ida e volta pelo schema. Compara
@@ -102,7 +115,6 @@ function tagsIn(html: string): Set<string> {
  */
 export function lostTagsOnConversion(html: string, tools: RichTextTool[]): string[] {
   if (!html) return []
-  const exts = extensionsFor(tools)
-  const depois = tagsIn(generateHTML(generateJSON(html, exts), exts))
+  const depois = tagsIn(conformToSchema(html, tools))
   return [...tagsIn(html)].filter(tag => !depois.has(tag))
 }
