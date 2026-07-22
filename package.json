@@ -65,6 +65,18 @@
     "vue-chartjs": "^5.3.0"
   },
   "peerDependenciesMeta": {
+    "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extension-table": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    },
     "chart.js": {
       "optional": true
     },
