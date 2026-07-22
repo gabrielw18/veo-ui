@@ -6,6 +6,15 @@ export interface VeoMessages {
   actions: { close: string; closeModal: string; closeDrawer: string; closeToast: string; edit: string; delete: string }
   search: { placeholder: string }
   table: { emptyDescription: string }
+  richText: {
+    bold: string; italic: string; underline: string; strike: string
+    heading2: string; heading3: string; heading4: string
+    bulletList: string; orderedList: string; blockquote: string
+    horizontalRule: string; table: string; image: string; link: string
+    clearFormatting: string
+    sourceView: string; visualView: string
+    conversionWarning: string
+  }
 }
 
 /**

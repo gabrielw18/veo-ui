@@ -8,4 +8,13 @@ export const ptBR: VeoMessages = {
   actions: { close: 'Fechar', closeModal: 'Fechar modal', closeDrawer: 'Fechar drawer', closeToast: 'Fechar notificação', edit: 'Editar', delete: 'Excluir' },
   search: { placeholder: 'Buscar...' },
   table: { emptyDescription: 'Tente ajustar os filtros ou adicione novos itens.' },
+  richText: {
+    bold: 'Negrito', italic: 'Itálico', underline: 'Sublinhado', strike: 'Tachado',
+    heading2: 'Título', heading3: 'Subtítulo', heading4: 'Subtítulo menor',
+    bulletList: 'Lista com marcadores', orderedList: 'Lista numerada', blockquote: 'Citação',
+    horizontalRule: 'Linha divisória', table: 'Tabela', image: 'Imagem', link: 'Link',
+    clearFormatting: 'Limpar formatação',
+    sourceView: 'Ver HTML', visualView: 'Ver editor',
+    conversionWarning: 'Ao abrir no editor visual, parte da formatação será perdida:',
+  },
 }
