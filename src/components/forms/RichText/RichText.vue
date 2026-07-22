@@ -4,6 +4,7 @@ import { computed, useId, watch } from 'vue'
 import { Placeholder } from '@tiptap/extensions'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 
+import RichTextToolbar from './RichTextToolbar.vue'
 import { extensionsFor, DEFAULT_TOOLS } from './schema'
 
 import type { RichTextEmits, RichTextProps } from './RichText.types'
@@ -90,6 +91,12 @@ watch(() => [props.disabled, props.readonly], () => {
     <label v-if="label" :id="labelId" class="veo-rich-text__label" @click="focusEditor">{{ label }}</label>
 
     <div class="veo-rich-text__frame">
+      <RichTextToolbar
+        v-if="editor"
+        :editor="editor"
+        :tools="tools"
+        :disabled="disabled || readonly"
+      />
       <EditorContent :editor="editor" class="veo-rich-text__content" v-bind="$attrs" />
     </div>
 
