@@ -13,6 +13,7 @@
  */
 import Image from '@tiptap/extension-image'
 import { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table'
+import { generateJSON, generateHTML } from '@tiptap/html'
 import StarterKit, { type StarterKitOptions } from '@tiptap/starter-kit'
 
 import type { RichTextTool } from './RichText.types'
@@ -65,4 +66,32 @@ export function extensionsFor(tools: RichTextTool[]): Extensions {
   if (has('image')) extensions.push(Image)
 
   return extensions
+}
+
+const TAG_RE = /<\s*([a-zA-Z][a-zA-Z0-9-]*)/g
+
+function tagsIn(html: string): Set<string> {
+  const tags = new Set<string>()
+  for (const match of html.matchAll(TAG_RE)) {
+    const tag = match[1]
+    if (tag !== undefined) tags.add(tag.toLowerCase())
+  }
+  return tags
+}
+
+/**
+ * Quais tags desaparecem ao converter `html` para o schema de `tools`.
+ *
+ * Compara o conjunto de tags ANTES e DEPOIS da ida e volta pelo schema. Compara
+ * conjuntos, não strings, porque a conversão normaliza (`<li>x</li>` vira
+ * `<li><p>x</p></li>`) — comparar texto acusaria normalização como perda e o
+ * aviso dispararia à toa, treinando o usuário a ignorá-lo. A varredura por regex
+ * só nomeia o que sumiu; quem decide o que sobrevive é o próprio TipTap, na ida
+ * e volta.
+ */
+export function lostTagsOnConversion(html: string, tools: RichTextTool[]): string[] {
+  if (!html) return []
+  const exts = extensionsFor(tools)
+  const depois = tagsIn(generateHTML(generateJSON(html, exts), exts))
+  return [...tagsIn(html)].filter(tag => !depois.has(tag))
 }

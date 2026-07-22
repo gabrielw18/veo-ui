@@ -1,7 +1,7 @@
 import { generateJSON, generateHTML } from '@tiptap/html'
 import { describe, it, expect } from 'vitest'
 
-import { extensionsFor, DEFAULT_TOOLS } from './schema'
+import { extensionsFor, DEFAULT_TOOLS, lostTagsOnConversion } from './schema'
 
 import type { RichTextTool } from './RichText.types'
 
@@ -96,5 +96,32 @@ describe('extensionsFor — a garantia estrutural', () => {
     // âncora, image porque exige um destino de upload que o componente não tem.
     expect(DEFAULT_TOOLS).not.toContain('link')
     expect(DEFAULT_TOOLS).not.toContain('image')
+  })
+})
+
+describe('lostTagsOnConversion', () => {
+  it('nomeia as tags que não sobrevivem', () => {
+    const perdidas = lostTagsOnConversion('<p>a</p><table><tbody><tr><td>x</td></tr></tbody></table>', ['bold'])
+    expect(perdidas).toContain('table')
+  })
+
+  it('não nomeia o que sobrevive', () => {
+    expect(lostTagsOnConversion('<p><strong>x</strong></p>', ['bold'])).toEqual([])
+  })
+
+  it('devolve vazio para entrada vazia', () => {
+    expect(lostTagsOnConversion('', ['bold'])).toEqual([])
+  })
+
+  it('não acusa a normalização de lista como perda', () => {
+    // `<li>x</li>` vira `<li><p>x</p></li>`: o HTML MUDA, mas nada se perdeu.
+    // Confundir normalização com perda faria o aviso disparar à toa e treinar
+    // o usuário a ignorá-lo.
+    expect(lostTagsOnConversion('<ul><li>x</li></ul>', ['bulletList'])).toEqual([])
+  })
+
+  it('deduplica', () => {
+    const perdidas = lostTagsOnConversion('<p><a href="#">1</a> <a href="#">2</a></p>', ['bold'])
+    expect(perdidas.filter(t => t === 'a')).toHaveLength(1)
   })
 })
