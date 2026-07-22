@@ -69,10 +69,17 @@ export function extensionsFor(tools: RichTextTool[]): Extensions {
 }
 
 const TAG_RE = /<\s*([a-zA-Z][a-zA-Z0-9-]*)/g
+const COMMENT_RE = /<!--[\s\S]*?-->/g
 
 function tagsIn(html: string): Set<string> {
+  // Comentários somem antes da varredura: o TipTap descarta o comentário
+  // inteiro ao montar a árvore, então tag dentro dele nunca foi conteúdo vivo
+  // (inclui condicionais do Word/Google Docs, ex. `<!--[if gte mso 9]>...`).
+  // Sem isso, colar HTML do Word acusa perda de tags que nunca existiram de
+  // fato — falso positivo que treina o usuário a ignorar o aviso.
+  const semComentarios = html.replace(COMMENT_RE, '')
   const tags = new Set<string>()
-  for (const match of html.matchAll(TAG_RE)) {
+  for (const match of semComentarios.matchAll(TAG_RE)) {
     const tag = match[1]
     if (tag !== undefined) tags.add(tag.toLowerCase())
   }
@@ -87,7 +94,11 @@ function tagsIn(html: string): Set<string> {
  * `<li><p>x</p></li>`) — comparar texto acusaria normalização como perda e o
  * aviso dispararia à toa, treinando o usuário a ignorá-lo. A varredura por regex
  * só nomeia o que sumiu; quem decide o que sobrevive é o próprio TipTap, na ida
- * e volta.
+ * e volta. Tag dentro de comentário HTML não entra na contagem de "antes": o
+ * comentário nunca foi conteúdo vivo (o TipTap o descarta inteiro), então
+ * reportar perda ali seria falso positivo — e é justamente o caso comum de
+ * colar HTML exportado do Word/Google Docs, que embute markup em comentários
+ * condicionais.
  */
 export function lostTagsOnConversion(html: string, tools: RichTextTool[]): string[] {
   if (!html) return []

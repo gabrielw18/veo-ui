@@ -124,4 +124,32 @@ describe('lostTagsOnConversion', () => {
     const perdidas = lostTagsOnConversion('<p><a href="#">1</a> <a href="#">2</a></p>', ['bold'])
     expect(perdidas.filter(t => t === 'a')).toHaveLength(1)
   })
+
+  it('não acusa tag dentro de comentário HTML — nunca foi conteúdo vivo', () => {
+    const perdidas = lostTagsOnConversion(
+      '<p>a</p><!-- <table><tr><td>x</td></tr></table> -->',
+      ['bold'],
+    )
+    expect(perdidas).toEqual([])
+  })
+
+  it('não acusa comentário condicional estilo Word/Google Docs', () => {
+    const perdidas = lostTagsOnConversion(
+      '<p>a</p><!--[if gte mso 9]><table><tr><td>x</td></tr></table><![endif]-->',
+      ['bold'],
+    )
+    expect(perdidas).toEqual([])
+  })
+
+  it('não fica cego: tag perdida FORA do comentário continua reportada', () => {
+    const perdidas = lostTagsOnConversion(
+      '<table><tr><td>x</td></tr></table><!-- nada -->',
+      ['bold'],
+    )
+    expect(perdidas).toContain('table')
+  })
+
+  it('comentário no meio do texto não atrapalha o que sobrevive', () => {
+    expect(lostTagsOnConversion('<p>a<!-- c -->b</p>', ['bold'])).toEqual([])
+  })
 })
