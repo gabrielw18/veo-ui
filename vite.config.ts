@@ -69,17 +69,15 @@ export default defineConfig({
         // sem subpath).
         'linkifyjs',
       ],
-      // `@tiptap/html` (usado só por `lostTagsOnConversion`, função interna do
-      // schema, não reexportada no barril público) ficava de fora do dist porque
-      // o Rollup enxergava o módulo inteiro (bundlado) e provava que nada dele
-      // sobrevivia ao tree-shaking. Ao externalizar `@tiptap/*` acima, o Rollup
-      // deixa de conseguir provar isso — módulo externo é assumido com side
-      // effects por padrão — e passa a manter `import "@tiptap/html"` morto no
-      // chunk, exigindo do consumidor um pacote que não é peerDependency. Marcar
-      // side-effects:false só para esse id restaura o corte.
-      treeshake: {
-        moduleSideEffects: (id: string) => id !== '@tiptap/html',
-      },
+      // Correção de um comentário anterior que dizia que `@tiptap/html` podia
+      // sair do dist por tree-shaking, porque só seria usado por uma função
+      // interna e não reexportada. É FALSO: `lostTagsOnConversion`
+      // (`schema.ts`) usa `generateHTML`/`generateJSON` e é chamada por
+      // `RichText.vue` na alternância de modo — o import é vivo e chega ao dist
+      // (`dist/components/forms/RichText/schema.js`). Nenhum dos outros pacotes
+      // `@tiptap/*` o traz junto, então ele é declarado como peer OPCIONAL no
+      // `package.json`, como os demais do TipTap. Nada a fazer aqui além da
+      // regex de `external` acima, que já o cobre.
       output: {
         // D11: um arquivo por módulo (espelha src) → o barril fica tree-shakeable.
         // Importar VeoStack não arrasta o módulo Chart (logo, nem chart.js/embla):

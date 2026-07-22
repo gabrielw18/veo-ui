@@ -55,6 +55,7 @@
     "@tiptap/extension-image": "^3.28.0",
     "@tiptap/extension-table": "^3.28.0",
     "@tiptap/extensions": "^3.28.0",
+    "@tiptap/html": "^3.28.0",
     "@tiptap/starter-kit": "^3.28.0",
     "@tiptap/vue-3": "^3.28.0",
     "chart.js": "^4.4.0",
@@ -73,6 +74,9 @@
       "optional": true
     },
     "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/html": {
       "optional": true
     },
     "@tiptap/starter-kit": {
