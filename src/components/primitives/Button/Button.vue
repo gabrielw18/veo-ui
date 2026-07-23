@@ -97,6 +97,12 @@ const classList = computed(() => [
 
 <style lang="scss">
 .veo-button {
+  // Sem isto o botão herda `content-box` e soma padding + borda por cima da
+  // largura: um `<a>` (variante `href`) com `-block` (width:100%) estoura o
+  // container em ~42px, porque anchors não recebem o `border-box` que o UA
+  // dá aos <button>. O componente fixa o próprio box model em vez de depender
+  // de um reset global do consumidor.
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
