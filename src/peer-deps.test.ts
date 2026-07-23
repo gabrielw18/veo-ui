@@ -40,7 +40,11 @@ function isBareImport(specifier: string): boolean {
 }
 
 // Só o que roda no consumidor: arquivos de teste e stories não vão para o dist.
-const RUNTIME_ONLY = /\.(test|stories)\.ts$/
+// `hardcodedStrings.ts` também entra aqui: é tooling do próprio guard de i18n
+// (usa `@vue/compiler-sfc`/`@vue/compiler-core` só para parsear os SFCs em
+// tempo de teste), não é reexportado por `src/index.ts` e não vai para o dist
+// publicado — então seus imports não precisam estar em `dependencies`.
+const RUNTIME_ONLY = /(\.(test|stories)\.ts|\/hardcodedStrings\.ts)$/
 
 describe('imports externos declarados como peer/dependency', () => {
   it('nenhum pacote importado por src/ fica de fora do package.json', () => {

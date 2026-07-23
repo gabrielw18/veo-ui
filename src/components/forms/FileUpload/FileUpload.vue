@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 
 import { VeoButton } from '@/components/primitives/Button'
 import { VeoIcon } from '@/components/primitives/Icon'
+import { useVeoLocale } from '@/locale'
 
 import type { FileUploadEmits, FileUploadProps, FileUploadRejectDetail } from './FileUpload.types'
 
@@ -16,13 +17,15 @@ const props = withDefaults(defineProps<FileUploadProps>(), {
   showThumbs:           true,
   layout:               'list',
   showDropzoneActions:  true,
-  placeholder:          'Drag files here or click to browse',
-  browseLabel:          'Browse files',
-  addMoreLabel:         'Add more',
-  clearAllLabel:        'Clear all',
 })
 
 const emit = defineEmits<FileUploadEmits>()
+
+const { t } = useVeoLocale()
+const placeholderText = computed(() => props.placeholder ?? t('fileUpload.placeholder'))
+const browseLabelText = computed(() => props.browseLabel ?? t('fileUpload.browseLabel'))
+const addMoreLabelText = computed(() => props.addMoreLabel ?? t('fileUpload.addMoreLabel'))
+const clearAllLabelText = computed(() => props.clearAllLabel ?? t('fileUpload.clearAllLabel'))
 
 const autoId = useId()
 const fieldId = computed(() => props.id ?? autoId)
@@ -306,12 +309,12 @@ const fileCountLabel = computed(() => {
             <button
               type="button"
               class="veo-file-upload__grid-add"
-              :aria-label="addMoreLabel"
+              :aria-label="addMoreLabelText"
               data-no-dropzone-click
               @click.stop="openPicker"
             >
               <VeoIcon icon="AddCircle" :size="24" aria-hidden="true" />
-              <span>{{ addMoreLabel }}</span>
+              <span>{{ addMoreLabelText }}</span>
             </button>
           </li>
         </ul>
@@ -336,7 +339,7 @@ const fileCountLabel = computed(() => {
                 v-if="canAddMore"
                 variant="secondary"
                 size="sm"
-                :label="addMoreLabel"
+                :label="addMoreLabelText"
                 leading-icon="AddCircle"
                 :disabled="disabled"
                 data-no-dropzone-click
@@ -346,7 +349,7 @@ const fileCountLabel = computed(() => {
                 v-if="hasFiles"
                 variant="ghost"
                 size="sm"
-                :label="clearAllLabel"
+                :label="clearAllLabelText"
                 leading-icon="TrashBinMinimalistic"
                 :disabled="disabled"
                 data-no-dropzone-click
@@ -365,7 +368,7 @@ const fileCountLabel = computed(() => {
           class="veo-file-upload__icon"
           aria-hidden="true"
         />
-        <p class="veo-file-upload__text">{{ placeholder }}</p>
+        <p class="veo-file-upload__text">{{ placeholderText }}</p>
         <p
           v-if="accept || maxSize || maxFiles"
           class="veo-file-upload__hint"
@@ -396,7 +399,7 @@ const fileCountLabel = computed(() => {
             <VeoButton
               variant="secondary"
               size="sm"
-              :label="browseLabel"
+              :label="browseLabelText"
               leading-icon="Upload"
               :disabled="disabled"
               data-no-dropzone-click
@@ -465,7 +468,7 @@ const fileCountLabel = computed(() => {
           v-if="canAddMore"
           variant="secondary"
           size="sm"
-          :label="addMoreLabel"
+          :label="addMoreLabelText"
           leading-icon="AddCircle"
           :disabled="disabled"
           @click="openPicker"
@@ -473,7 +476,7 @@ const fileCountLabel = computed(() => {
         <VeoButton
           variant="ghost"
           size="sm"
-          :label="clearAllLabel"
+          :label="clearAllLabelText"
           leading-icon="TrashBinMinimalistic"
           :disabled="disabled"
           @click="clearAll"

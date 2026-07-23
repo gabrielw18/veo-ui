@@ -19,6 +19,7 @@ export interface VeoMessages {
     sourceFieldName: string
     conversionWarning: string
   }
+  fileUpload: { placeholder: string; browseLabel: string; addMoreLabel: string; clearAllLabel: string }
 }
 
 /**

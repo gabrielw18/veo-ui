@@ -66,10 +66,12 @@ function onUpdate(value: string | number | null | undefined) {
 
   &__field {
     width: 100%;
+  }
 
-    :deep(.veo-input__control) {
-      padding-right: calc(var(--veo-space-8) + var(--veo-space-2));
-    }
+  // estilo não é scoped: seletor descendente pela classe raiz, não :deep()
+  // classe real do <input> do VeoInput é .veo-input__field (ver Input.vue)
+  .veo-input__field {
+    padding-right: calc(var(--veo-space-8) + var(--veo-space-2));
   }
 
   &__kbd {
