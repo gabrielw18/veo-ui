@@ -69,7 +69,8 @@ function onUpdate(value: string | number | null | undefined) {
   }
 
   // estilo não é scoped: seletor descendente pela classe raiz, não :deep()
-  .veo-input__control {
+  // classe real do <input> do VeoInput é .veo-input__field (ver Input.vue)
+  .veo-input__field {
     padding-right: calc(var(--veo-space-8) + var(--veo-space-2));
   }
 
