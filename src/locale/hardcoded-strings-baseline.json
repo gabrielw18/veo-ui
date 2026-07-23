@@ -1,0 +1,66 @@
+[
+  {
+    "file": "src/components/data/Pagination/Pagination.vue",
+    "text": "Página anterior"
+  },
+  {
+    "file": "src/components/data/Pagination/Pagination.vue",
+    "text": "Paginação"
+  },
+  {
+    "file": "src/components/data/Pagination/Pagination.vue",
+    "text": "Próxima página"
+  },
+  {
+    "file": "src/components/data/Skeleton/Skeleton.vue",
+    "text": "Carregando"
+  },
+  {
+    "file": "src/components/data/Table/Table.vue",
+    "text": "Selecionar todos"
+  },
+  {
+    "file": "src/components/forms/FileUpload/FileUpload.vue",
+    "text": "files"
+  },
+  {
+    "file": "src/components/forms/FileUpload/FileUpload.vue",
+    "text": "Max"
+  },
+  {
+    "file": "src/components/forms/FileUpload/FileUpload.vue",
+    "text": "Multiple files allowed"
+  },
+  {
+    "file": "src/components/forms/FileUpload/FileUpload.vue",
+    "text": "Up to"
+  },
+  {
+    "file": "src/components/patterns/Diff/Diff.vue",
+    "text": "Antes"
+  },
+  {
+    "file": "src/components/patterns/MediaGallery/MediaGallery.vue",
+    "text": "Media gallery"
+  },
+  {
+    "file": "src/components/patterns/MediaGallery/MediaGallery.vue",
+    "text": "Media gallery thumbnails"
+  },
+  {
+    "file": "src/components/patterns/TableToolbar/TableToolbar.vue",
+    "text": "selected"
+  },
+  {
+    "file": "src/components/primitives/Spinner/Spinner.vue",
+    "text": "Carregando"
+  },
+  {
+    "file": "src/components/ui/Banner/Banner.vue",
+    "text": "Banner carousel"
+  },
+  {
+    "file": "src/components/ui/Breadcrumb/Breadcrumb.vue",
+    "text": "Breadcrumb"
+  }
+]
