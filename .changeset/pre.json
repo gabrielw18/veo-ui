@@ -6,6 +6,7 @@
   },
   "changesets": [
     "beta13-a11y-loading",
+    "button-box-sizing-border-box",
     "fix-datefns-external",
     "i18n-guard-bugs-qualidade",
     "i18n-locale",
