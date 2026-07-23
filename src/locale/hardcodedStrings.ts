@@ -18,7 +18,7 @@ export interface Violation { file: string; text: string; loc: string }
 export const USER_FACING_ATTRS = ['title', 'placeholder', 'aria-label', 'alt'] as const
 
 /** Tem ao menos uma letra (unicode)? Número/símbolo/espaço puros não contam. */
-function temLetra(s: string): boolean {
+function hasLetter(s: string): boolean {
   return /\p{L}/u.test(s)
 }
 
@@ -27,14 +27,14 @@ export function findHardcodedStrings(vueSource: string, filePath: string): Viola
   const root = descriptor.template?.ast
   if (!root) return []
 
-  const violacoes: Violation[] = []
+  const violations: Violation[] = []
   const attrSet = new Set<string>(USER_FACING_ATTRS)
 
-  function visitar(node: RootNode | TemplateChildNode) {
+  function visit(node: RootNode | TemplateChildNode) {
     if (node.type === NodeTypes.TEXT) {
-      const texto = node.content
-      if (texto && temLetra(texto)) {
-        violacoes.push({ file: filePath, text: texto.trim(), loc: `linha ${node.loc.start.line}` })
+      const text = node.content
+      if (text && hasLetter(text)) {
+        violations.push({ file: filePath, text: text.trim(), loc: `linha ${node.loc.start.line}` })
       }
       return
     }
@@ -43,18 +43,18 @@ export function findHardcodedStrings(vueSource: string, filePath: string): Viola
       for (const prop of el.props) {
         // ATTRIBUTE (6) = literal; DIRECTIVE (7, `:title`) = binding, ignora.
         if (prop.type === NodeTypes.ATTRIBUTE && attrSet.has(prop.name)) {
-          const valor = prop.value?.content
-          if (valor && temLetra(valor)) {
-            violacoes.push({ file: filePath, text: valor.trim(), loc: `linha ${prop.loc.start.line}` })
+          const value = prop.value?.content
+          if (value && hasLetter(value)) {
+            violations.push({ file: filePath, text: value.trim(), loc: `linha ${prop.loc.start.line}` })
           }
         }
       }
     }
     // desce nos filhos de ROOT e ELEMENT
-    const filhos = (node as RootNode | ElementNode).children
-    if (filhos) for (const c of filhos) visitar(c)
+    const children = (node as RootNode | ElementNode).children
+    if (children) for (const c of children) visit(c)
   }
 
-  visitar(root)
-  return violacoes
+  visit(root)
+  return violations
 }
