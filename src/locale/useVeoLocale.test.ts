@@ -48,3 +48,12 @@ describe('locale do RichText', () => {
     expect(ptBR.richText.conversionWarning).toContain('editor visual')
   })
 })
+
+describe('locale do FileUpload', () => {
+  it('traz os rótulos da dropzone em pt-BR', () => {
+    expect(ptBR.fileUpload.placeholder).toBe('Arraste arquivos aqui ou clique para escolher')
+    expect(ptBR.fileUpload.browseLabel).toBe('Escolher arquivos')
+    expect(ptBR.fileUpload.addMoreLabel).toBe('Adicionar mais')
+    expect(ptBR.fileUpload.clearAllLabel).toBe('Limpar tudo')
+  })
+})

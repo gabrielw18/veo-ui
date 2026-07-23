@@ -19,4 +19,10 @@ export const ptBR: VeoMessages = {
     sourceFieldName: 'Código HTML',
     conversionWarning: 'Ao abrir no editor visual, parte da formatação será perdida:',
   },
+  fileUpload: {
+    placeholder: 'Arraste arquivos aqui ou clique para escolher',
+    browseLabel: 'Escolher arquivos',
+    addMoreLabel: 'Adicionar mais',
+    clearAllLabel: 'Limpar tudo',
+  },
 }
