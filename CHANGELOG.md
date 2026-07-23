@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.17
+
+### Patch Changes
+
+- 8056404: fix(FileUpload): textos da dropzone vêm do locale (default undefined + t()); :deep() morto vira seletor descendente (os <style> do repo não são scoped) — corrige de quebra o SearchInput que mirava a classe inexistente .veo-input\_\_control; guard de i18n deixa de ser denylist e vira heurística sobre a AST do template (@vue/compiler-sfc) com baseline de catraca de mão única (dívida conhecida não bloqueia, string nova bloqueia, baseline só encolhe).
+
 ## 0.6.0-beta.16
 
 ### Patch Changes
