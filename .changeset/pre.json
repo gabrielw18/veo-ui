@@ -15,6 +15,7 @@
     "layout-primitives",
     "popover-teleport-overflow",
     "rich-text-component",
+    "rich-text-icons",
     "select-option-height-match-trigger",
     "shell-dashboard-components",
     "tree-shakeable-dist"
