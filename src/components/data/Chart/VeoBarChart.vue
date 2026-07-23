@@ -55,7 +55,8 @@ const chartOptions = computed(() => {
   width: 100%;
   min-height: 0;
 
-  :deep(canvas) {
+  // estilo não é scoped: seletor descendente pela classe raiz, não :deep()
+  canvas {
     max-width: 100%;
   }
 }
