@@ -5,7 +5,10 @@ import tseslint from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
 
 export default [
-  { ignores: ['dist/**', 'storybook-static/**', 'node_modules/**', '!.storybook'] },
+  // `.claude/**`: worktrees de sessão de agente vivem aí (cópia inteira do
+  // repo). Sem este ignore, `eslint .` lintava a cópia e reportava centenas de
+  // erros de código que já está na master — travando o gate por engano.
+  { ignores: ['dist/**', 'storybook-static/**', 'node_modules/**', '.claude/**', '!.storybook'] },
 
   ...pluginVue.configs['flat/recommended'].map(config => ({
     ...config,
