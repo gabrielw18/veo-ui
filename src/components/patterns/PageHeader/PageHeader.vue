@@ -39,12 +39,17 @@ defineProps<PageHeaderProps>()
 </template>
 
 <style lang="scss">
+/*
+ * Sem margin-bottom de propósito: o PageHeader é sempre filho de um container
+ * com `gap` (VeoPage, VeoStack), e margem SOMA ao gap em vez de colapsar nele
+ * — era isso que dava 48px abaixo do título e 24px entre as demais seções.
+ * Espaçamento é responsabilidade do container.
+ */
 .veo-page-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--veo-space-4);
-  margin-bottom: var(--veo-space-6);
 
   &__content {
     min-width: 0;
