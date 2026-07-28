@@ -35,9 +35,15 @@ const classList = computed(() => [
  * O `@click` vem de quem usa o card (fallthrough de atributo na raiz), não de
  * um emit próprio. Para o teclado ativar o MESMO handler sem duplicar API,
  * disparamos o clique nativo no próprio elemento em vez de emitir um evento.
+ *
+ * O preventDefault() fica DENTRO do handler (não no template via .prevent) porque
+ * o modificador Vue `.prevent` cancela a ação padrão ANTES de chamar o handler.
+ * Assim, em um card não-clicável, a prevenção não correria e Enter/Space de
+ * descendentes focáveis (botões, inputs, checkboxes) funcionariam normalmente.
  */
 function onActivate(event: KeyboardEvent) {
   if (!props.clickable) return
+  event.preventDefault()
   ;(event.currentTarget as HTMLElement).click()
 }
 </script>
@@ -47,8 +53,8 @@ function onActivate(event: KeyboardEvent) {
     :class="classList"
     :role="clickable ? 'button' : undefined"
     :tabindex="clickable ? 0 : undefined"
-    @keydown.enter.prevent="onActivate"
-    @keydown.space.prevent="onActivate"
+    @keydown.enter="onActivate"
+    @keydown.space="onActivate"
   >
     <div v-if="loading" class="veo-card__loader" aria-live="polite">
       <VeoSpinner size="lg" />
