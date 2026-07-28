@@ -94,3 +94,20 @@ export const Loading: Story = {
     `,
   }),
 }
+
+export const Clicavel: Story = {
+  args: {
+    clickable: true,
+    title:     'Aguardando você',
+    caption:   'Card inteiro é alvo de clique — cursor pointer e Enter/Espaço.',
+  },
+  render: (args) => ({
+    components: { VeoCard },
+    setup: () => ({ args }),
+    template: `
+      <VeoCard v-bind="args">
+        <p style="margin: 0; font-size: 14px; color: #5A6A8A;">Conteúdo do card vai aqui.</p>
+      </VeoCard>
+    `,
+  }),
+}

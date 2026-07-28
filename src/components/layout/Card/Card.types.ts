@@ -12,6 +12,12 @@ export interface CardProps {
   accent?: CardAccent
   variant?: CardVariant
   glowOnHover?: boolean
+  /**
+   * Card inteiro é um alvo de clique: cursor pointer e ativação por teclado
+   * (Enter/Espaço). O handler continua sendo o `@click` de quem usa — a prop
+   * só declara a affordance.
+   */
+  clickable?: boolean
 }
 
 export interface CardEmits {

@@ -54,6 +54,7 @@ const iconSize = computed(() => {
   flex-shrink: 0;
   border-radius: var(--veo-radius-md);
   color: var(--veo-text-secondary);
+  cursor: pointer;
   transition:
     background-color var(--veo-transition-fast),
     border-color var(--veo-transition-fast),

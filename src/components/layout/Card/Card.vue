@@ -28,11 +28,28 @@ const classList = computed(() => [
   props.accent        && `-accent-${props.accent}`,
   props.variant       && props.variant !== 'default' && `-variant-${props.variant}`,
   props.glowOnHover   && '-glow-on-hover',
+  props.clickable     && '-clickable',
 ].filter(Boolean))
+
+/*
+ * O `@click` vem de quem usa o card (fallthrough de atributo na raiz), não de
+ * um emit próprio. Para o teclado ativar o MESMO handler sem duplicar API,
+ * disparamos o clique nativo no próprio elemento em vez de emitir um evento.
+ */
+function onActivate(event: KeyboardEvent) {
+  if (!props.clickable) return
+  ;(event.currentTarget as HTMLElement).click()
+}
 </script>
 
 <template>
-  <div :class="classList">
+  <div
+    :class="classList"
+    :role="clickable ? 'button' : undefined"
+    :tabindex="clickable ? 0 : undefined"
+    @keydown.enter.prevent="onActivate"
+    @keydown.space.prevent="onActivate"
+  >
     <div v-if="loading" class="veo-card__loader" aria-live="polite">
       <VeoSpinner size="lg" />
     </div>
@@ -146,6 +163,10 @@ const classList = computed(() => [
 
   &.-loading {
     pointer-events: none;
+  }
+
+  &.-clickable {
+    cursor: pointer;
   }
 
   &.-variant-elevated {
