@@ -127,6 +127,7 @@ function select(value: string | number) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
     flex-shrink: 0;
@@ -147,8 +148,12 @@ function select(value: string | number) {
   }
 
   &__dot {
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
+    // trava o círculo: sem isso o flex do __control esmaga só a largura e vira oval
+    flex: 0 0 18px;
+    aspect-ratio: 1;
     border-radius: var(--veo-radius-full);
     border: 1.5px solid var(--veo-border-strong);
     background-color: var(--veo-bg-surface);
@@ -161,8 +166,11 @@ function select(value: string | number) {
 
     &::after {
       content: '';
+      box-sizing: border-box;
       width: 8px;
       height: 8px;
+      flex: 0 0 8px;
+      aspect-ratio: 1;
       border-radius: var(--veo-radius-full);
       background-color: var(--veo-color-white);
       opacity: 0;
