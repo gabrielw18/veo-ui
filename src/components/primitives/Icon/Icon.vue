@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import * as SolarIcons from '@solar-icons/vue'
+// @solar-icons/vue 2.x exporta cada ícone como `<Nome>Icon` (dinâmico, com
+// prop `weight` para trocar de estilo em runtime) a partir do subpath `/dynamic`.
+// O barrel raiz do pacote não expõe mais os ícones individualmente.
+import * as SolarIcons from '@solar-icons/vue/dynamic'
 
 import type { IconProps } from './Icon.types'
 import type { Component } from 'vue'
@@ -13,7 +16,7 @@ const props = withDefaults(defineProps<IconProps>(), {
 })
 
 const classList      = computed(() => [`-${props.variant}`])
-const iconComponent  = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
+const iconComponent  = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[`${props.icon}Icon`] : null)
 </script>
 
 <template>

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import * as SolarIcons from '@solar-icons/vue'
+// @solar-icons/vue 2.x: `icon` (prop dinâmica, nome runtime) usa o barrel
+// `/dynamic`; a seta é fixa no estilo Linear (era o default global do
+// pacote na v1, nunca sobrescrito aqui) e vem direto do subpath `/linear`.
+import * as SolarIcons from '@solar-icons/vue/dynamic'
+import { AltArrowRightIcon as ArrowRight } from '@solar-icons/vue/linear'
 
 import type { MenuItemProps } from './MenuItem.types'
 import type { Component } from 'vue'
@@ -19,8 +23,7 @@ const classList = computed(() => [
   props.pulseDot && `-pulse-${props.pulseDot}`,
 ].filter(Boolean))
 
-const iconComponent  = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
-const ArrowRight     = SolarIcons.AltArrowRight as Component
+const iconComponent  = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[`${props.icon}Icon`] : null)
 </script>
 
 <template>
