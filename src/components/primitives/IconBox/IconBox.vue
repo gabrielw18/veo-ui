@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import * as SolarIcons from '@solar-icons/vue'
+// @solar-icons/vue 2.x: ver comentário equivalente em Icon.vue.
+import * as SolarIcons from '@solar-icons/vue/dynamic'
 
 import type { IconBoxProps } from './IconBox.types'
 import type { Component } from 'vue'
@@ -24,7 +25,7 @@ const classList = computed(() => {
 
 const iconSize = computed(() => props.size === 'sm' ? 20 : 24)
 
-const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[props.icon] : null)
+const iconComponent = computed(() => props.icon ? (SolarIcons as Record<string, Component>)[`${props.icon}Icon`] : null)
 </script>
 
 <template>

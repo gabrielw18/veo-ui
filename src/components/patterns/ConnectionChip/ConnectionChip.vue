@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import * as SolarIcons from '@solar-icons/vue'
+// @solar-icons/vue 2.x: ícone fixo no estilo Linear, então importa direto do
+// subpath `/linear` (tree-shakeable) em vez do barrel dinâmico — não precisa
+// de prop `weight` em runtime.
+import { ShieldWarningIcon as ShieldWarning } from '@solar-icons/vue/linear'
 
 import type { ConnectionChipProps } from './ConnectionChip.types'
-import type { Component } from 'vue'
 
 const props = withDefaults(defineProps<ConnectionChipProps>(), {
   status:       'ok',
@@ -12,8 +14,6 @@ const props = withDefaults(defineProps<ConnectionChipProps>(), {
 })
 
 const classList = computed(() => [`-${props.status}`])
-
-const ShieldWarning = SolarIcons.ShieldWarning as Component
 </script>
 
 <template>
@@ -24,7 +24,6 @@ const ShieldWarning = SolarIcons.ShieldWarning as Component
       :is="ShieldWarning"
       v-if="missingScope"
       :size="12"
-      weight="Linear"
       class="veo-connection-chip__warning"
       :title="scopeHint"
       role="img"

@@ -40,7 +40,13 @@ export default defineConfig({
     rollupOptions: {
       external: [
         'vue',
-        '@solar-icons/vue',
+        // regex (não string exata): desde a 2.x o pacote só expõe ícones via
+        // subpath (`@solar-icons/vue/dynamic`, `/linear`, etc.) — o barrel raiz
+        // não tem mais os ícones. A string exata `'@solar-icons/vue'` só casava
+        // o import antigo; com ela sozinha os subpaths eram bundlados inteiros
+        // no dist (~2500 ícones, 73MB) em vez de resolvidos no node_modules do
+        // consumidor. Mesma classe do bug já corrigido no `maska` abaixo.
+        /^@solar-icons\/vue(\/|$)/,
         'chart.js',
         'vue-chartjs',
         'embla-carousel',
